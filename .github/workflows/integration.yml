@@ -1,0 +1,117 @@
+# 結合テスト（手動実行）。本番と同じ構成（compose.prod.yml）を架空町（SAMPLE）で動かす。
+# - compose：イメージのビルド・Playwright（axe を含む）・負荷試験・自動の復帰・回数制限・ログ・メモリ
+# - otp-tests：OTP を使う pytest
+# - server-setup：サーバーの準備スクリプトを、まっさらに近い Ubuntu で2回流す
+name: integration
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PYTHONUTF8: "1"
+  # CI には Edge が無いので Playwright の Chromium を使う
+  PW_CHANNEL: chromium
+
+jobs:
+  compose:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4.4.0
+      - uses: astral-sh/setup-uv@v6.8.0
+        with:
+          enable-cache: true
+      - uses: actions/setup-node@v4.4.0
+        with:
+          node-version: 22
+          cache: npm
+      - name: 依存を入れる
+        run: |
+          uv sync --locked
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: 架空町の OTP グラフを作る（docker）
+        run: make otp-build-sample OTP_RUNNER=docker
+      - name: 本番の構成を起動して、通しテスト・負荷試験・復帰・回数制限
+        run: make e2e-compose
+      - name: 結果の表
+        if: always()
+        run: |
+          [ ! -f var/compose-check.md ] || cat var/compose-check.md >> "$GITHUB_STEP_SUMMARY"
+          docker stats --no-stream
+          docker images
+      - name: 起動したものの記録
+        if: failure()
+        run: docker compose --env-file deploy/e2e.env -p rehearsal-e2e -f compose.prod.yml logs --no-color --tail 200
+      - name: 止める
+        if: always()
+        run: make e2e-compose-down
+      - uses: actions/upload-artifact@v4.6.2
+        if: always()
+        with:
+          name: e2e-results
+          path: |
+            var/compose-check.md
+            docs/perf.md
+            apps/web/test-results
+
+  otp-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4.4.0
+      - uses: astral-sh/setup-uv@v6.8.0
+        with:
+          enable-cache: true
+      - run: uv sync --locked
+      - run: make otp-build-sample OTP_RUNNER=docker
+      - run: make otp-up OTP_RUNNER=docker
+      - name: OTP を使う統合テスト（pytest）
+        env:
+          OTP_URL: http://127.0.0.1:8080
+        run: make test-integration
+      - run: make otp-down OTP_RUNNER=docker
+        if: always()
+
+  server-setup:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4.4.0
+      - run: shellcheck scripts/server-setup.sh
+      - name: 入っている Docker を外す（空のサーバーに近づける）
+        run: |
+          sudo systemctl stop docker docker.socket
+          sudo apt-get purge -y -q docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+          sudo rm -rf /etc/apt/sources.list.d/docker* /etc/apt/keyrings/docker*
+      - name: ファイアウォールに触らない指定
+        run: |
+          before="$(sudo ufw status verbose)"
+          sudo bash scripts/server-setup.sh --user "$USER" --no-firewall
+          test "$before" = "$(sudo ufw status verbose)"
+      - name: 1回目
+        run: |
+          mkdir -p ~/.ssh && ssh-keygen -q -t ed25519 -N "" -f ~/.ssh/dummy && cat ~/.ssh/dummy.pub >> ~/.ssh/authorized_keys
+          sudo bash scripts/server-setup.sh --user "$USER"
+      - name: 2回目（同じ結果になること。22 を絞る指定も）
+        run: |
+          state() { sudo sh -c 'cat /etc/ssh/sshd_config.d/00-rehearsal.conf /etc/fstab /etc/apt/apt.conf.d/20auto-upgrades /etc/apt/sources.list.d/docker.list; ufw status | sort -u'; }
+          state > /tmp/first
+          sudo bash scripts/server-setup.sh --user "$USER"
+          state > /tmp/second
+          diff /tmp/first /tmp/second
+          sudo bash scripts/server-setup.sh --user "$USER" --ssh-from 203.0.113.10
+          sudo bash scripts/server-setup.sh --user "$USER" --ssh-from 203.0.113.10
+      - name: 確かめる
+        run: |
+          sudo sshd -T | grep -i '^passwordauthentication no$'
+          sudo ufw status | tee /tmp/ufw
+          grep -E '^(80|443)/tcp +ALLOW +Anywhere' /tmp/ufw
+          grep -E '^22/tcp +ALLOW +203\.0\.113\.10' /tmp/ufw
+          ! grep -E '^22/tcp.*Anywhere' /tmp/ufw
+          systemctl is-active docker unattended-upgrades
+          sudo docker run --rm busybox:1.37.0-musl true
+          test -w /opt/rehearsal

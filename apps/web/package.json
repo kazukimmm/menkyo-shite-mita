@@ -1,0 +1,38 @@
+{
+  "name": "@rehearsal/web",
+  "private": true,
+  "version": "0.1.0",
+  "description": "免許返納リハーサル：画面",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -p tsconfig.json && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.node.json",
+    "e2e": "playwright test",
+    "e2e:full": "playwright test -c playwright.full.config.ts",
+    "e2e:prod": "playwright test -c playwright.prod.config.ts"
+  },
+  "dependencies": {
+    "@vis.gl/react-google-maps": "^1.10.2",
+    "maplibre-gl": "^6.23.0",
+    "openapi-fetch": "^0.17.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@testing-library/react": "^16.3.3",
+    "@types/google.maps": "^3.67.1",
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "happy-dom": "^21.0.4",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}

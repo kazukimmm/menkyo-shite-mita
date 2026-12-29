@@ -1,0 +1,767 @@
+{
+ "type": "FeatureCollection",
+ "name": "架空町のメッシュ地図（SAMPLE）",
+ "note": "架空 SAMPLE：色は見本として決めたもので、計算した結果ではない",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "mesh_code": "5033424011",
+    "municipality_code": "99999",
+    "municipality_name": "架空町（SAMPLE）",
+    "status": "YELLOW",
+    "pop_75plus": 18,
+    "is_sample": true
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       133.25,
+       33.7
+      ],
+      [
+       133.253125,
+       33.7
+      ],
+      [
+       133.253125,
+       33.7020833
+      ],
+      [
+       133.25,
+       33.7020833
+      ],
+      [
+       133.25,
+       33.7
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "mesh_code": "5033424012",
+    "municipality_code": "99999",
+    "municipality_name": "架空町（SAMPLE）",
+    "status": "GREEN",
+    "pop_75plus": 32,
+    "is_sample": true
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       133.253125,
+       33.7
+      ],
+      [
+       133.25625,
+       33.7
+      ],
+      [
+       133.25625,
+       33.7020833
+      ],
+      [
+       133.253125,
+       33.7020833
+      ],
+      [
+       133.253125,
+       33.7
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "mesh_code": "5033424021",
+    "municipality_code": "99999",
+    "municipality_name": "架空町（SAMPLE）",
+    "status": "GREEN",
+    "pop_75plus": 45,
+    "is_sample": true
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       133.25625,
+       33.7
+      ],
+      [
+       133.259375,
+       33.7
+      ],
+      [
+       133.259375,
+       33.7020833
+      ],
+      [
+       133.25625,
+       33.7020833
+      ],
+      [
+       133.25625,
+       33.7
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "mesh_code": "5033424022",
+    "municipality_code": "99999",
+    "municipality_name": "架空町（SAMPLE）",
+    "status": "GREEN",
+    "pop_75plus": 60,
+    "is_sample": true
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       133.259375,
+       33.7
+      ],
+      [
+       133.2625,
+       33.7
+      ],
+      [
+       133.2625,
+       33.7020833
+      ],
+      [
+       133.259375,
+       33.7020833
+      ],
+      [
+       133.259375,
+       33.7
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "mesh_code": "5033424111",
+    "municipality_code": "99999",
+    "municipality_name": "架空町（SAMPLE）",
+    "status": "YELLOW",
+    "pop_75plus": 38,
+    "is_sample": true
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       133.2625,
+       33.7
+      ],
+      [
+       133.265625,
+       33.7
+      ],
+      [
+       133.265625,
+       33.7020833
+      ],
+      [
+       133.2625,
+       33.7020833
+      ],
+      [
+       133.2625,
+       33.7
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "mesh_code": "5033424013",
+    "municipality_code": "99999",
+    "municipality_name": "架空町（SAMPLE）",
+    "status": "YELLOW",
+    "pop_75plus": 12,
+    "is_sample": true
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       133.25,
+       33.7020833
+      ],
+      [
+       133.253125,
+       33.7020833
+      ],
+      [
+       133.253125,
+       33.7041667
+      ],
+      [
+       133.25,
+       33.7041667
+      ],
+      [
+       133.25,
+       33.7020833
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "mesh_code": "5033424014",
+    "municipality_code": "99999",
+    "municipality_name": "架空町（SAMPLE）",
+    "status": "GREEN",
+    "pop_75plus": 20,
+    "is_sample": true
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       133.253125,
+       33.7020833
+      ],
+      [
+       133.25625,
+       33.7020833
+      ],
+      [
+       133.25625,
+       33.7041667
+      ],
+      [
+       133.253125,
+       33.7041667
+      ],
+      [
+       133.253125,
+       33.7020833
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "mesh_code": "5033424023",
+    "municipality_code": "99999",
+    "municipality_name": "架空町（SAMPLE）",
+    "status": "GREEN",
+    "pop_75plus": 28,
+    "is_sample": true
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       133.25625,
+       33.7020833
+      ],
+      [
+       133.259375,
+       33.7020833
+      ],
+      [
+       133.259375,
+       33.7041667
+      ],
+      [
+       133.25625,
+       33.7041667
+      ],
+      [
+       133.25625,
+       33.7020833
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "mesh_code": "5033424024",
+    "municipality_code": "99999",
+    "municipality_name": "架空町（SAMPLE）",
+    "status": "GREEN",
+    "pop_75plus": 35,
+    "is_sample": true
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       133.259375,
+       33.7020833
+      ],
+      [
+       133.2625,
+       33.7020833
+      ],
+      [
+       133.2625,
+       33.7041667
+      ],
+      [
+       133.259375,
+       33.7041667
+      ],
+      [
+       133.259375,
+       33.7020833
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "mesh_code": "5033424113",
+    "municipality_code": "99999",
+    "municipality_name": "架空町（SAMPLE）",
+    "status": "GREEN",
+    "pop_75plus": 22,
+    "is_sample": true
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       133.2625,
+       33.7020833
+      ],
+      [
+       133.265625,
+       33.7020833
+      ],
+      [
+       133.265625,
+       33.7041667
+      ],
+      [
+       133.2625,
+       33.7041667
+      ],
+      [
+       133.2625,
+       33.7020833
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "mesh_code": "5033424031",
+    "municipality_code": "99999",
+    "municipality_name": "架空町（SAMPLE）",
+    "status": "RED",
+    "pop_75plus": 6,
+    "is_sample": true
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       133.25,
+       33.7041667
+      ],
+      [
+       133.253125,
+       33.7041667
+      ],
+      [
+       133.253125,
+       33.70625
+      ],
+      [
+       133.25,
+       33.70625
+      ],
+      [
+       133.25,
+       33.7041667
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "mesh_code": "5033424032",
+    "municipality_code": "99999",
+    "municipality_name": "架空町（SAMPLE）",
+    "status": "YELLOW",
+    "pop_75plus": 10,
+    "is_sample": true
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       133.253125,
+       33.7041667
+      ],
+      [
+       133.25625,
+       33.7041667
+      ],
+      [
+       133.25625,
+       33.70625
+      ],
+      [
+       133.253125,
+       33.70625
+      ],
+      [
+       133.253125,
+       33.7041667
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "mesh_code": "5033424041",
+    "municipality_code": "99999",
+    "municipality_name": "架空町（SAMPLE）",
+    "status": "YELLOW",
+    "pop_75plus": 14,
+    "is_sample": true
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       133.25625,
+       33.7041667
+      ],
+      [
+       133.259375,
+       33.7041667
+      ],
+      [
+       133.259375,
+       33.70625
+      ],
+      [
+       133.25625,
+       33.70625
+      ],
+      [
+       133.25625,
+       33.7041667
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "mesh_code": "5033424042",
+    "municipality_code": "99999",
+    "municipality_name": "架空町（SAMPLE）",
+    "status": "YELLOW",
+    "pop_75plus": 9,
+    "is_sample": true
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       133.259375,
+       33.7041667
+      ],
+      [
+       133.2625,
+       33.7041667
+      ],
+      [
+       133.2625,
+       33.70625
+      ],
+      [
+       133.259375,
+       33.70625
+      ],
+      [
+       133.259375,
+       33.7041667
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "mesh_code": "5033424131",
+    "municipality_code": "99999",
+    "municipality_name": "架空町（SAMPLE）",
+    "status": "RED",
+    "pop_75plus": 7,
+    "is_sample": true
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       133.2625,
+       33.7041667
+      ],
+      [
+       133.265625,
+       33.7041667
+      ],
+      [
+       133.265625,
+       33.70625
+      ],
+      [
+       133.2625,
+       33.70625
+      ],
+      [
+       133.2625,
+       33.7041667
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "mesh_code": "5033424033",
+    "municipality_code": "99999",
+    "municipality_name": "架空町（SAMPLE）",
+    "status": "RED",
+    "pop_75plus": 9,
+    "is_sample": true
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       133.25,
+       33.70625
+      ],
+      [
+       133.253125,
+       33.70625
+      ],
+      [
+       133.253125,
+       33.7083333
+      ],
+      [
+       133.25,
+       33.7083333
+      ],
+      [
+       133.25,
+       33.70625
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "mesh_code": "5033424034",
+    "municipality_code": "99999",
+    "municipality_name": "架空町（SAMPLE）",
+    "status": "RED",
+    "pop_75plus": 4,
+    "is_sample": true
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       133.253125,
+       33.70625
+      ],
+      [
+       133.25625,
+       33.70625
+      ],
+      [
+       133.25625,
+       33.7083333
+      ],
+      [
+       133.253125,
+       33.7083333
+      ],
+      [
+       133.253125,
+       33.70625
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "mesh_code": "5033424043",
+    "municipality_code": "99999",
+    "municipality_name": "架空町（SAMPLE）",
+    "status": "YELLOW",
+    "pop_75plus": 3,
+    "is_sample": true
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       133.25625,
+       33.70625
+      ],
+      [
+       133.259375,
+       33.70625
+      ],
+      [
+       133.259375,
+       33.7083333
+      ],
+      [
+       133.25625,
+       33.7083333
+      ],
+      [
+       133.25625,
+       33.70625
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "mesh_code": "5033424044",
+    "municipality_code": "99999",
+    "municipality_name": "架空町（SAMPLE）",
+    "status": "RED",
+    "pop_75plus": 2,
+    "is_sample": true
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       133.259375,
+       33.70625
+      ],
+      [
+       133.2625,
+       33.70625
+      ],
+      [
+       133.2625,
+       33.7083333
+      ],
+      [
+       133.259375,
+       33.7083333
+      ],
+      [
+       133.259375,
+       33.70625
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "mesh_code": "5033424133",
+    "municipality_code": "99999",
+    "municipality_name": "架空町（SAMPLE）",
+    "status": "RED",
+    "pop_75plus": 1,
+    "is_sample": true
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       133.2625,
+       33.70625
+      ],
+      [
+       133.265625,
+       33.70625
+      ],
+      [
+       133.265625,
+       33.7083333
+      ],
+      [
+       133.2625,
+       33.7083333
+      ],
+      [
+       133.2625,
+       33.70625
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}

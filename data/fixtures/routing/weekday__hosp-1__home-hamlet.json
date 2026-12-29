@@ -1,0 +1,3922 @@
+{
+ "is_sample": true,
+ "note": "架空（SAMPLE）：架空町のグラフで OpenTripPlanner が出した経路。手で直さない",
+ "source": "OpenTripPlanner 2.10.0",
+ "day_type": "weekday",
+ "reference_date": "2027-01-13",
+ "origin": {
+  "id": "hosp-1",
+  "label": "架空町中央病院",
+  "lat": 33.7016,
+  "lon": 133.262
+ },
+ "destination": {
+  "id": "home-hamlet",
+  "label": "架空町奥集落7（SAMPLE）",
+  "lat": 33.7076,
+  "lon": 133.2515
+ },
+ "walk_options": {
+  "speed_mps": 1.0,
+  "max_distance_m": 1000.0,
+  "less_walking": false,
+  "walkable_m": null
+ },
+ "transit_itineraries": [
+  {
+   "start_time": "2027-01-13T07:31:58+09:00",
+   "end_time": "2027-01-13T08:01:55+09:00",
+   "legs": [
+    {
+     "id": "leg-0",
+     "mode": "WALK",
+     "from_name": "架空町中央病院",
+     "to_name": "病院前",
+     "from_stop_id": null,
+     "to_stop_id": "S05",
+     "start_time": "2027-01-13T07:31:58+09:00",
+     "end_time": "2027-01-13T07:32:00+09:00",
+     "distance_m": 1.6,
+     "geometry": "{kulEiujlX?@??",
+     "route_id": null,
+     "route_name": null,
+     "agency_id": null,
+     "trip_id": null,
+     "from_municipality_code": null,
+     "to_municipality_code": null,
+     "fare_yen": null,
+     "fare_estimated": false,
+     "fare_parts": [],
+     "fare_with_previous": false,
+     "elevation_profile": [
+      [
+       0.0,
+       121.26
+      ],
+      [
+       1.6,
+       121.3
+      ]
+     ],
+     "engine_slope_seconds": 0.0
+    },
+    {
+     "id": "rO0ABXdRABhTQ0hFRFVMRURfVFJBTlNJVF9MRUdfVjMAETE6UjEtV0VFS0RBWS0xLTAxAAoyMDI3LTAxLTEzAAAAAQAAAAUABTE6UzA1AAUxOlMwMQAA",
+     "mode": "BUS",
+     "from_name": "病院前",
+     "to_name": "西口",
+     "from_stop_id": "S05",
+     "to_stop_id": "S01",
+     "start_time": "2027-01-13T07:32:00+09:00",
+     "end_time": "2027-01-13T07:38:00+09:00",
+     "distance_m": 864.0,
+     "geometry": "{kulEgujlX{@fJRnFHnPHzT",
+     "route_id": "R1",
+     "route_name": "1 架空町線（SAMPLE）",
+     "agency_id": "sample-bus",
+     "trip_id": "R1-WEEKDAY-1-01",
+     "from_municipality_code": null,
+     "to_municipality_code": null,
+     "fare_yen": 200,
+     "fare_estimated": false,
+     "fare_parts": [],
+     "fare_with_previous": false,
+     "elevation_profile": null,
+     "engine_slope_seconds": 0.0
+    },
+    {
+     "id": "leg-2",
+     "mode": "WALK",
+     "from_name": "西口",
+     "to_name": "架空町奥集落7（SAMPLE）",
+     "from_stop_id": "S01",
+     "to_stop_id": null,
+     "start_time": "2027-01-13T07:38:00+09:00",
+     "end_time": "2027-01-13T08:01:55+09:00",
+     "distance_m": 651.1,
+     "geometry": "olulEc{hlX??sNSkMz@_D~C",
+     "route_id": null,
+     "route_name": null,
+     "agency_id": null,
+     "trip_id": null,
+     "from_municipality_code": null,
+     "to_municipality_code": null,
+     "fare_yen": null,
+     "fare_estimated": false,
+     "fare_parts": [],
+     "fare_with_previous": false,
+     "elevation_profile": [
+      [
+       0.0,
+       123.67
+      ],
+      [
+       10.0,
+       124.04
+      ],
+      [
+       20.0,
+       124.8
+      ],
+      [
+       30.0,
+       126.04
+      ],
+      [
+       40.0,
+       127.76
+      ],
+      [
+       50.0,
+       129.78
+      ],
+      [
+       60.0,
+       132.01
+      ],
+      [
+       70.0,
+       134.37
+      ],
+      [
+       80.0,
+       136.7
+      ],
+      [
+       90.0,
+       138.93
+      ],
+      [
+       100.0,
+       141.03
+      ],
+      [
+       110.0,
+       143.04
+      ],
+      [
+       120.0,
+       144.92
+      ],
+      [
+       130.0,
+       146.69
+      ],
+      [
+       140.0,
+       148.42
+      ],
+      [
+       150.0,
+       150.12
+      ],
+      [
+       160.0,
+       151.82
+      ],
+      [
+       170.0,
+       153.52
+      ],
+      [
+       180.0,
+       155.3
+      ],
+      [
+       190.0,
+       157.11
+      ],
+      [
+       200.0,
+       158.98
+      ],
+      [
+       210.0,
+       160.97
+      ],
+      [
+       220.0,
+       163.02
+      ],
+      [
+       230.0,
+       165.1
+      ],
+      [
+       240.0,
+       167.25
+      ],
+      [
+       250.0,
+       169.43
+      ],
+      [
+       260.0,
+       171.74
+      ],
+      [
+       270.0,
+       174.05
+      ],
+      [
+       278.1,
+       176.07
+      ],
+      [
+       556.3,
+       176.07
+      ],
+      [
+       566.3,
+       178.66
+      ],
+      [
+       576.3,
+       181.27
+      ],
+      [
+       586.3,
+       183.96
+      ],
+      [
+       596.3,
+       186.74
+      ],
+      [
+       606.3,
+       189.51
+      ],
+      [
+       616.3,
+       192.4
+      ],
+      [
+       626.3,
+       195.27
+      ],
+      [
+       636.3,
+       198.24
+      ],
+      [
+       646.3,
+       201.24
+      ],
+      [
+       656.3,
+       204.23
+      ],
+      [
+       666.3,
+       207.19
+      ],
+      [
+       676.3,
+       210.18
+      ],
+      [
+       686.3,
+       213.2
+      ],
+      [
+       696.3,
+       216.2
+      ],
+      [
+       706.3,
+       219.19
+      ],
+      [
+       716.3,
+       222.12
+      ],
+      [
+       726.3,
+       225.06
+      ],
+      [
+       736.3,
+       227.92
+      ],
+      [
+       746.3,
+       230.71
+      ],
+      [
+       756.3,
+       233.45
+      ],
+      [
+       766.3,
+       236.11
+      ],
+      [
+       776.3,
+       238.68
+      ],
+      [
+       786.3,
+       241.17
+      ],
+      [
+       796.3,
+       243.56
+      ],
+      [
+       806.3,
+       245.8
+      ],
+      [
+       813.5,
+       247.37
+      ],
+      [
+       823.5,
+       249.88
+      ],
+      [
+       833.5,
+       252.32
+      ],
+      [
+       843.5,
+       254.53
+      ],
+      [
+       853.5,
+       256.6
+      ],
+      [
+       863.5,
+       258.49
+      ],
+      [
+       873.5,
+       260.24
+      ],
+      [
+       883.5,
+       261.73
+      ],
+      [
+       893.5,
+       263.09
+      ],
+      [
+       903.5,
+       264.27
+      ],
+      [
+       913.5,
+       265.18
+      ],
+      [
+       923.5,
+       265.88
+      ],
+      [
+       929.2,
+       266.2
+      ]
+     ],
+     "engine_slope_seconds": 783.0
+    }
+   ]
+  },
+  {
+   "start_time": "2027-01-13T09:01:58+09:00",
+   "end_time": "2027-01-13T09:31:55+09:00",
+   "legs": [
+    {
+     "id": "leg-0",
+     "mode": "WALK",
+     "from_name": "架空町中央病院",
+     "to_name": "病院前",
+     "from_stop_id": null,
+     "to_stop_id": "S05",
+     "start_time": "2027-01-13T09:01:58+09:00",
+     "end_time": "2027-01-13T09:02:00+09:00",
+     "distance_m": 1.6,
+     "geometry": "{kulEiujlX?@??",
+     "route_id": null,
+     "route_name": null,
+     "agency_id": null,
+     "trip_id": null,
+     "from_municipality_code": null,
+     "to_municipality_code": null,
+     "fare_yen": null,
+     "fare_estimated": false,
+     "fare_parts": [],
+     "fare_with_previous": false,
+     "elevation_profile": [
+      [
+       0.0,
+       121.26
+      ],
+      [
+       1.6,
+       121.3
+      ]
+     ],
+     "engine_slope_seconds": 0.0
+    },
+    {
+     "id": "rO0ABXdRABhTQ0hFRFVMRURfVFJBTlNJVF9MRUdfVjMAETE6UjEtV0VFS0RBWS0xLTAyAAoyMDI3LTAxLTEzAAAAAQAAAAUABTE6UzA1AAUxOlMwMQAA",
+     "mode": "BUS",
+     "from_name": "病院前",
+     "to_name": "西口",
+     "from_stop_id": "S05",
+     "to_stop_id": "S01",
+     "start_time": "2027-01-13T09:02:00+09:00",
+     "end_time": "2027-01-13T09:08:00+09:00",
+     "distance_m": 864.0,
+     "geometry": "{kulEgujlX{@fJRnFHnPHzT",
+     "route_id": "R1",
+     "route_name": "1 架空町線（SAMPLE）",
+     "agency_id": "sample-bus",
+     "trip_id": "R1-WEEKDAY-1-02",
+     "from_municipality_code": null,
+     "to_municipality_code": null,
+     "fare_yen": 200,
+     "fare_estimated": false,
+     "fare_parts": [],
+     "fare_with_previous": false,
+     "elevation_profile": null,
+     "engine_slope_seconds": 0.0
+    },
+    {
+     "id": "leg-2",
+     "mode": "WALK",
+     "from_name": "西口",
+     "to_name": "架空町奥集落7（SAMPLE）",
+     "from_stop_id": "S01",
+     "to_stop_id": null,
+     "start_time": "2027-01-13T09:08:00+09:00",
+     "end_time": "2027-01-13T09:31:55+09:00",
+     "distance_m": 651.1,
+     "geometry": "olulEc{hlX??sNSkMz@_D~C",
+     "route_id": null,
+     "route_name": null,
+     "agency_id": null,
+     "trip_id": null,
+     "from_municipality_code": null,
+     "to_municipality_code": null,
+     "fare_yen": null,
+     "fare_estimated": false,
+     "fare_parts": [],
+     "fare_with_previous": false,
+     "elevation_profile": [
+      [
+       0.0,
+       123.67
+      ],
+      [
+       10.0,
+       124.04
+      ],
+      [
+       20.0,
+       124.8
+      ],
+      [
+       30.0,
+       126.04
+      ],
+      [
+       40.0,
+       127.76
+      ],
+      [
+       50.0,
+       129.78
+      ],
+      [
+       60.0,
+       132.01
+      ],
+      [
+       70.0,
+       134.37
+      ],
+      [
+       80.0,
+       136.7
+      ],
+      [
+       90.0,
+       138.93
+      ],
+      [
+       100.0,
+       141.03
+      ],
+      [
+       110.0,
+       143.04
+      ],
+      [
+       120.0,
+       144.92
+      ],
+      [
+       130.0,
+       146.69
+      ],
+      [
+       140.0,
+       148.42
+      ],
+      [
+       150.0,
+       150.12
+      ],
+      [
+       160.0,
+       151.82
+      ],
+      [
+       170.0,
+       153.52
+      ],
+      [
+       180.0,
+       155.3
+      ],
+      [
+       190.0,
+       157.11
+      ],
+      [
+       200.0,
+       158.98
+      ],
+      [
+       210.0,
+       160.97
+      ],
+      [
+       220.0,
+       163.02
+      ],
+      [
+       230.0,
+       165.1
+      ],
+      [
+       240.0,
+       167.25
+      ],
+      [
+       250.0,
+       169.43
+      ],
+      [
+       260.0,
+       171.74
+      ],
+      [
+       270.0,
+       174.05
+      ],
+      [
+       278.1,
+       176.07
+      ],
+      [
+       556.3,
+       176.07
+      ],
+      [
+       566.3,
+       178.66
+      ],
+      [
+       576.3,
+       181.27
+      ],
+      [
+       586.3,
+       183.96
+      ],
+      [
+       596.3,
+       186.74
+      ],
+      [
+       606.3,
+       189.51
+      ],
+      [
+       616.3,
+       192.4
+      ],
+      [
+       626.3,
+       195.27
+      ],
+      [
+       636.3,
+       198.24
+      ],
+      [
+       646.3,
+       201.24
+      ],
+      [
+       656.3,
+       204.23
+      ],
+      [
+       666.3,
+       207.19
+      ],
+      [
+       676.3,
+       210.18
+      ],
+      [
+       686.3,
+       213.2
+      ],
+      [
+       696.3,
+       216.2
+      ],
+      [
+       706.3,
+       219.19
+      ],
+      [
+       716.3,
+       222.12
+      ],
+      [
+       726.3,
+       225.06
+      ],
+      [
+       736.3,
+       227.92
+      ],
+      [
+       746.3,
+       230.71
+      ],
+      [
+       756.3,
+       233.45
+      ],
+      [
+       766.3,
+       236.11
+      ],
+      [
+       776.3,
+       238.68
+      ],
+      [
+       786.3,
+       241.17
+      ],
+      [
+       796.3,
+       243.56
+      ],
+      [
+       806.3,
+       245.8
+      ],
+      [
+       813.5,
+       247.37
+      ],
+      [
+       823.5,
+       249.88
+      ],
+      [
+       833.5,
+       252.32
+      ],
+      [
+       843.5,
+       254.53
+      ],
+      [
+       853.5,
+       256.6
+      ],
+      [
+       863.5,
+       258.49
+      ],
+      [
+       873.5,
+       260.24
+      ],
+      [
+       883.5,
+       261.73
+      ],
+      [
+       893.5,
+       263.09
+      ],
+      [
+       903.5,
+       264.27
+      ],
+      [
+       913.5,
+       265.18
+      ],
+      [
+       923.5,
+       265.88
+      ],
+      [
+       929.2,
+       266.2
+      ]
+     ],
+     "engine_slope_seconds": 783.0
+    }
+   ]
+  },
+  {
+   "start_time": "2027-01-13T10:31:58+09:00",
+   "end_time": "2027-01-13T11:01:55+09:00",
+   "legs": [
+    {
+     "id": "leg-0",
+     "mode": "WALK",
+     "from_name": "架空町中央病院",
+     "to_name": "病院前",
+     "from_stop_id": null,
+     "to_stop_id": "S05",
+     "start_time": "2027-01-13T10:31:58+09:00",
+     "end_time": "2027-01-13T10:32:00+09:00",
+     "distance_m": 1.6,
+     "geometry": "{kulEiujlX?@??",
+     "route_id": null,
+     "route_name": null,
+     "agency_id": null,
+     "trip_id": null,
+     "from_municipality_code": null,
+     "to_municipality_code": null,
+     "fare_yen": null,
+     "fare_estimated": false,
+     "fare_parts": [],
+     "fare_with_previous": false,
+     "elevation_profile": [
+      [
+       0.0,
+       121.26
+      ],
+      [
+       1.6,
+       121.3
+      ]
+     ],
+     "engine_slope_seconds": 0.0
+    },
+    {
+     "id": "rO0ABXdRABhTQ0hFRFVMRURfVFJBTlNJVF9MRUdfVjMAETE6UjEtV0VFS0RBWS0xLTAzAAoyMDI3LTAxLTEzAAAAAQAAAAUABTE6UzA1AAUxOlMwMQAA",
+     "mode": "BUS",
+     "from_name": "病院前",
+     "to_name": "西口",
+     "from_stop_id": "S05",
+     "to_stop_id": "S01",
+     "start_time": "2027-01-13T10:32:00+09:00",
+     "end_time": "2027-01-13T10:38:00+09:00",
+     "distance_m": 864.0,
+     "geometry": "{kulEgujlX{@fJRnFHnPHzT",
+     "route_id": "R1",
+     "route_name": "1 架空町線（SAMPLE）",
+     "agency_id": "sample-bus",
+     "trip_id": "R1-WEEKDAY-1-03",
+     "from_municipality_code": null,
+     "to_municipality_code": null,
+     "fare_yen": 200,
+     "fare_estimated": false,
+     "fare_parts": [],
+     "fare_with_previous": false,
+     "elevation_profile": null,
+     "engine_slope_seconds": 0.0
+    },
+    {
+     "id": "leg-2",
+     "mode": "WALK",
+     "from_name": "西口",
+     "to_name": "架空町奥集落7（SAMPLE）",
+     "from_stop_id": "S01",
+     "to_stop_id": null,
+     "start_time": "2027-01-13T10:38:00+09:00",
+     "end_time": "2027-01-13T11:01:55+09:00",
+     "distance_m": 651.1,
+     "geometry": "olulEc{hlX??sNSkMz@_D~C",
+     "route_id": null,
+     "route_name": null,
+     "agency_id": null,
+     "trip_id": null,
+     "from_municipality_code": null,
+     "to_municipality_code": null,
+     "fare_yen": null,
+     "fare_estimated": false,
+     "fare_parts": [],
+     "fare_with_previous": false,
+     "elevation_profile": [
+      [
+       0.0,
+       123.67
+      ],
+      [
+       10.0,
+       124.04
+      ],
+      [
+       20.0,
+       124.8
+      ],
+      [
+       30.0,
+       126.04
+      ],
+      [
+       40.0,
+       127.76
+      ],
+      [
+       50.0,
+       129.78
+      ],
+      [
+       60.0,
+       132.01
+      ],
+      [
+       70.0,
+       134.37
+      ],
+      [
+       80.0,
+       136.7
+      ],
+      [
+       90.0,
+       138.93
+      ],
+      [
+       100.0,
+       141.03
+      ],
+      [
+       110.0,
+       143.04
+      ],
+      [
+       120.0,
+       144.92
+      ],
+      [
+       130.0,
+       146.69
+      ],
+      [
+       140.0,
+       148.42
+      ],
+      [
+       150.0,
+       150.12
+      ],
+      [
+       160.0,
+       151.82
+      ],
+      [
+       170.0,
+       153.52
+      ],
+      [
+       180.0,
+       155.3
+      ],
+      [
+       190.0,
+       157.11
+      ],
+      [
+       200.0,
+       158.98
+      ],
+      [
+       210.0,
+       160.97
+      ],
+      [
+       220.0,
+       163.02
+      ],
+      [
+       230.0,
+       165.1
+      ],
+      [
+       240.0,
+       167.25
+      ],
+      [
+       250.0,
+       169.43
+      ],
+      [
+       260.0,
+       171.74
+      ],
+      [
+       270.0,
+       174.05
+      ],
+      [
+       278.1,
+       176.07
+      ],
+      [
+       556.3,
+       176.07
+      ],
+      [
+       566.3,
+       178.66
+      ],
+      [
+       576.3,
+       181.27
+      ],
+      [
+       586.3,
+       183.96
+      ],
+      [
+       596.3,
+       186.74
+      ],
+      [
+       606.3,
+       189.51
+      ],
+      [
+       616.3,
+       192.4
+      ],
+      [
+       626.3,
+       195.27
+      ],
+      [
+       636.3,
+       198.24
+      ],
+      [
+       646.3,
+       201.24
+      ],
+      [
+       656.3,
+       204.23
+      ],
+      [
+       666.3,
+       207.19
+      ],
+      [
+       676.3,
+       210.18
+      ],
+      [
+       686.3,
+       213.2
+      ],
+      [
+       696.3,
+       216.2
+      ],
+      [
+       706.3,
+       219.19
+      ],
+      [
+       716.3,
+       222.12
+      ],
+      [
+       726.3,
+       225.06
+      ],
+      [
+       736.3,
+       227.92
+      ],
+      [
+       746.3,
+       230.71
+      ],
+      [
+       756.3,
+       233.45
+      ],
+      [
+       766.3,
+       236.11
+      ],
+      [
+       776.3,
+       238.68
+      ],
+      [
+       786.3,
+       241.17
+      ],
+      [
+       796.3,
+       243.56
+      ],
+      [
+       806.3,
+       245.8
+      ],
+      [
+       813.5,
+       247.37
+      ],
+      [
+       823.5,
+       249.88
+      ],
+      [
+       833.5,
+       252.32
+      ],
+      [
+       843.5,
+       254.53
+      ],
+      [
+       853.5,
+       256.6
+      ],
+      [
+       863.5,
+       258.49
+      ],
+      [
+       873.5,
+       260.24
+      ],
+      [
+       883.5,
+       261.73
+      ],
+      [
+       893.5,
+       263.09
+      ],
+      [
+       903.5,
+       264.27
+      ],
+      [
+       913.5,
+       265.18
+      ],
+      [
+       923.5,
+       265.88
+      ],
+      [
+       929.2,
+       266.2
+      ]
+     ],
+     "engine_slope_seconds": 783.0
+    }
+   ]
+  },
+  {
+   "start_time": "2027-01-13T12:01:58+09:00",
+   "end_time": "2027-01-13T12:31:55+09:00",
+   "legs": [
+    {
+     "id": "leg-0",
+     "mode": "WALK",
+     "from_name": "架空町中央病院",
+     "to_name": "病院前",
+     "from_stop_id": null,
+     "to_stop_id": "S05",
+     "start_time": "2027-01-13T12:01:58+09:00",
+     "end_time": "2027-01-13T12:02:00+09:00",
+     "distance_m": 1.6,
+     "geometry": "{kulEiujlX?@??",
+     "route_id": null,
+     "route_name": null,
+     "agency_id": null,
+     "trip_id": null,
+     "from_municipality_code": null,
+     "to_municipality_code": null,
+     "fare_yen": null,
+     "fare_estimated": false,
+     "fare_parts": [],
+     "fare_with_previous": false,
+     "elevation_profile": [
+      [
+       0.0,
+       121.26
+      ],
+      [
+       1.6,
+       121.3
+      ]
+     ],
+     "engine_slope_seconds": 0.0
+    },
+    {
+     "id": "rO0ABXdRABhTQ0hFRFVMRURfVFJBTlNJVF9MRUdfVjMAETE6UjEtV0VFS0RBWS0xLTA0AAoyMDI3LTAxLTEzAAAAAQAAAAUABTE6UzA1AAUxOlMwMQAA",
+     "mode": "BUS",
+     "from_name": "病院前",
+     "to_name": "西口",
+     "from_stop_id": "S05",
+     "to_stop_id": "S01",
+     "start_time": "2027-01-13T12:02:00+09:00",
+     "end_time": "2027-01-13T12:08:00+09:00",
+     "distance_m": 864.0,
+     "geometry": "{kulEgujlX{@fJRnFHnPHzT",
+     "route_id": "R1",
+     "route_name": "1 架空町線（SAMPLE）",
+     "agency_id": "sample-bus",
+     "trip_id": "R1-WEEKDAY-1-04",
+     "from_municipality_code": null,
+     "to_municipality_code": null,
+     "fare_yen": 200,
+     "fare_estimated": false,
+     "fare_parts": [],
+     "fare_with_previous": false,
+     "elevation_profile": null,
+     "engine_slope_seconds": 0.0
+    },
+    {
+     "id": "leg-2",
+     "mode": "WALK",
+     "from_name": "西口",
+     "to_name": "架空町奥集落7（SAMPLE）",
+     "from_stop_id": "S01",
+     "to_stop_id": null,
+     "start_time": "2027-01-13T12:08:00+09:00",
+     "end_time": "2027-01-13T12:31:55+09:00",
+     "distance_m": 651.1,
+     "geometry": "olulEc{hlX??sNSkMz@_D~C",
+     "route_id": null,
+     "route_name": null,
+     "agency_id": null,
+     "trip_id": null,
+     "from_municipality_code": null,
+     "to_municipality_code": null,
+     "fare_yen": null,
+     "fare_estimated": false,
+     "fare_parts": [],
+     "fare_with_previous": false,
+     "elevation_profile": [
+      [
+       0.0,
+       123.67
+      ],
+      [
+       10.0,
+       124.04
+      ],
+      [
+       20.0,
+       124.8
+      ],
+      [
+       30.0,
+       126.04
+      ],
+      [
+       40.0,
+       127.76
+      ],
+      [
+       50.0,
+       129.78
+      ],
+      [
+       60.0,
+       132.01
+      ],
+      [
+       70.0,
+       134.37
+      ],
+      [
+       80.0,
+       136.7
+      ],
+      [
+       90.0,
+       138.93
+      ],
+      [
+       100.0,
+       141.03
+      ],
+      [
+       110.0,
+       143.04
+      ],
+      [
+       120.0,
+       144.92
+      ],
+      [
+       130.0,
+       146.69
+      ],
+      [
+       140.0,
+       148.42
+      ],
+      [
+       150.0,
+       150.12
+      ],
+      [
+       160.0,
+       151.82
+      ],
+      [
+       170.0,
+       153.52
+      ],
+      [
+       180.0,
+       155.3
+      ],
+      [
+       190.0,
+       157.11
+      ],
+      [
+       200.0,
+       158.98
+      ],
+      [
+       210.0,
+       160.97
+      ],
+      [
+       220.0,
+       163.02
+      ],
+      [
+       230.0,
+       165.1
+      ],
+      [
+       240.0,
+       167.25
+      ],
+      [
+       250.0,
+       169.43
+      ],
+      [
+       260.0,
+       171.74
+      ],
+      [
+       270.0,
+       174.05
+      ],
+      [
+       278.1,
+       176.07
+      ],
+      [
+       556.3,
+       176.07
+      ],
+      [
+       566.3,
+       178.66
+      ],
+      [
+       576.3,
+       181.27
+      ],
+      [
+       586.3,
+       183.96
+      ],
+      [
+       596.3,
+       186.74
+      ],
+      [
+       606.3,
+       189.51
+      ],
+      [
+       616.3,
+       192.4
+      ],
+      [
+       626.3,
+       195.27
+      ],
+      [
+       636.3,
+       198.24
+      ],
+      [
+       646.3,
+       201.24
+      ],
+      [
+       656.3,
+       204.23
+      ],
+      [
+       666.3,
+       207.19
+      ],
+      [
+       676.3,
+       210.18
+      ],
+      [
+       686.3,
+       213.2
+      ],
+      [
+       696.3,
+       216.2
+      ],
+      [
+       706.3,
+       219.19
+      ],
+      [
+       716.3,
+       222.12
+      ],
+      [
+       726.3,
+       225.06
+      ],
+      [
+       736.3,
+       227.92
+      ],
+      [
+       746.3,
+       230.71
+      ],
+      [
+       756.3,
+       233.45
+      ],
+      [
+       766.3,
+       236.11
+      ],
+      [
+       776.3,
+       238.68
+      ],
+      [
+       786.3,
+       241.17
+      ],
+      [
+       796.3,
+       243.56
+      ],
+      [
+       806.3,
+       245.8
+      ],
+      [
+       813.5,
+       247.37
+      ],
+      [
+       823.5,
+       249.88
+      ],
+      [
+       833.5,
+       252.32
+      ],
+      [
+       843.5,
+       254.53
+      ],
+      [
+       853.5,
+       256.6
+      ],
+      [
+       863.5,
+       258.49
+      ],
+      [
+       873.5,
+       260.24
+      ],
+      [
+       883.5,
+       261.73
+      ],
+      [
+       893.5,
+       263.09
+      ],
+      [
+       903.5,
+       264.27
+      ],
+      [
+       913.5,
+       265.18
+      ],
+      [
+       923.5,
+       265.88
+      ],
+      [
+       929.2,
+       266.2
+      ]
+     ],
+     "engine_slope_seconds": 783.0
+    }
+   ]
+  },
+  {
+   "start_time": "2027-01-13T13:31:58+09:00",
+   "end_time": "2027-01-13T14:01:55+09:00",
+   "legs": [
+    {
+     "id": "leg-0",
+     "mode": "WALK",
+     "from_name": "架空町中央病院",
+     "to_name": "病院前",
+     "from_stop_id": null,
+     "to_stop_id": "S05",
+     "start_time": "2027-01-13T13:31:58+09:00",
+     "end_time": "2027-01-13T13:32:00+09:00",
+     "distance_m": 1.6,
+     "geometry": "{kulEiujlX?@??",
+     "route_id": null,
+     "route_name": null,
+     "agency_id": null,
+     "trip_id": null,
+     "from_municipality_code": null,
+     "to_municipality_code": null,
+     "fare_yen": null,
+     "fare_estimated": false,
+     "fare_parts": [],
+     "fare_with_previous": false,
+     "elevation_profile": [
+      [
+       0.0,
+       121.26
+      ],
+      [
+       1.6,
+       121.3
+      ]
+     ],
+     "engine_slope_seconds": 0.0
+    },
+    {
+     "id": "rO0ABXdRABhTQ0hFRFVMRURfVFJBTlNJVF9MRUdfVjMAETE6UjEtV0VFS0RBWS0xLTA1AAoyMDI3LTAxLTEzAAAAAQAAAAUABTE6UzA1AAUxOlMwMQAA",
+     "mode": "BUS",
+     "from_name": "病院前",
+     "to_name": "西口",
+     "from_stop_id": "S05",
+     "to_stop_id": "S01",
+     "start_time": "2027-01-13T13:32:00+09:00",
+     "end_time": "2027-01-13T13:38:00+09:00",
+     "distance_m": 864.0,
+     "geometry": "{kulEgujlX{@fJRnFHnPHzT",
+     "route_id": "R1",
+     "route_name": "1 架空町線（SAMPLE）",
+     "agency_id": "sample-bus",
+     "trip_id": "R1-WEEKDAY-1-05",
+     "from_municipality_code": null,
+     "to_municipality_code": null,
+     "fare_yen": 200,
+     "fare_estimated": false,
+     "fare_parts": [],
+     "fare_with_previous": false,
+     "elevation_profile": null,
+     "engine_slope_seconds": 0.0
+    },
+    {
+     "id": "leg-2",
+     "mode": "WALK",
+     "from_name": "西口",
+     "to_name": "架空町奥集落7（SAMPLE）",
+     "from_stop_id": "S01",
+     "to_stop_id": null,
+     "start_time": "2027-01-13T13:38:00+09:00",
+     "end_time": "2027-01-13T14:01:55+09:00",
+     "distance_m": 651.1,
+     "geometry": "olulEc{hlX??sNSkMz@_D~C",
+     "route_id": null,
+     "route_name": null,
+     "agency_id": null,
+     "trip_id": null,
+     "from_municipality_code": null,
+     "to_municipality_code": null,
+     "fare_yen": null,
+     "fare_estimated": false,
+     "fare_parts": [],
+     "fare_with_previous": false,
+     "elevation_profile": [
+      [
+       0.0,
+       123.67
+      ],
+      [
+       10.0,
+       124.04
+      ],
+      [
+       20.0,
+       124.8
+      ],
+      [
+       30.0,
+       126.04
+      ],
+      [
+       40.0,
+       127.76
+      ],
+      [
+       50.0,
+       129.78
+      ],
+      [
+       60.0,
+       132.01
+      ],
+      [
+       70.0,
+       134.37
+      ],
+      [
+       80.0,
+       136.7
+      ],
+      [
+       90.0,
+       138.93
+      ],
+      [
+       100.0,
+       141.03
+      ],
+      [
+       110.0,
+       143.04
+      ],
+      [
+       120.0,
+       144.92
+      ],
+      [
+       130.0,
+       146.69
+      ],
+      [
+       140.0,
+       148.42
+      ],
+      [
+       150.0,
+       150.12
+      ],
+      [
+       160.0,
+       151.82
+      ],
+      [
+       170.0,
+       153.52
+      ],
+      [
+       180.0,
+       155.3
+      ],
+      [
+       190.0,
+       157.11
+      ],
+      [
+       200.0,
+       158.98
+      ],
+      [
+       210.0,
+       160.97
+      ],
+      [
+       220.0,
+       163.02
+      ],
+      [
+       230.0,
+       165.1
+      ],
+      [
+       240.0,
+       167.25
+      ],
+      [
+       250.0,
+       169.43
+      ],
+      [
+       260.0,
+       171.74
+      ],
+      [
+       270.0,
+       174.05
+      ],
+      [
+       278.1,
+       176.07
+      ],
+      [
+       556.3,
+       176.07
+      ],
+      [
+       566.3,
+       178.66
+      ],
+      [
+       576.3,
+       181.27
+      ],
+      [
+       586.3,
+       183.96
+      ],
+      [
+       596.3,
+       186.74
+      ],
+      [
+       606.3,
+       189.51
+      ],
+      [
+       616.3,
+       192.4
+      ],
+      [
+       626.3,
+       195.27
+      ],
+      [
+       636.3,
+       198.24
+      ],
+      [
+       646.3,
+       201.24
+      ],
+      [
+       656.3,
+       204.23
+      ],
+      [
+       666.3,
+       207.19
+      ],
+      [
+       676.3,
+       210.18
+      ],
+      [
+       686.3,
+       213.2
+      ],
+      [
+       696.3,
+       216.2
+      ],
+      [
+       706.3,
+       219.19
+      ],
+      [
+       716.3,
+       222.12
+      ],
+      [
+       726.3,
+       225.06
+      ],
+      [
+       736.3,
+       227.92
+      ],
+      [
+       746.3,
+       230.71
+      ],
+      [
+       756.3,
+       233.45
+      ],
+      [
+       766.3,
+       236.11
+      ],
+      [
+       776.3,
+       238.68
+      ],
+      [
+       786.3,
+       241.17
+      ],
+      [
+       796.3,
+       243.56
+      ],
+      [
+       806.3,
+       245.8
+      ],
+      [
+       813.5,
+       247.37
+      ],
+      [
+       823.5,
+       249.88
+      ],
+      [
+       833.5,
+       252.32
+      ],
+      [
+       843.5,
+       254.53
+      ],
+      [
+       853.5,
+       256.6
+      ],
+      [
+       863.5,
+       258.49
+      ],
+      [
+       873.5,
+       260.24
+      ],
+      [
+       883.5,
+       261.73
+      ],
+      [
+       893.5,
+       263.09
+      ],
+      [
+       903.5,
+       264.27
+      ],
+      [
+       913.5,
+       265.18
+      ],
+      [
+       923.5,
+       265.88
+      ],
+      [
+       929.2,
+       266.2
+      ]
+     ],
+     "engine_slope_seconds": 783.0
+    }
+   ]
+  },
+  {
+   "start_time": "2027-01-13T15:01:58+09:00",
+   "end_time": "2027-01-13T15:31:55+09:00",
+   "legs": [
+    {
+     "id": "leg-0",
+     "mode": "WALK",
+     "from_name": "架空町中央病院",
+     "to_name": "病院前",
+     "from_stop_id": null,
+     "to_stop_id": "S05",
+     "start_time": "2027-01-13T15:01:58+09:00",
+     "end_time": "2027-01-13T15:02:00+09:00",
+     "distance_m": 1.6,
+     "geometry": "{kulEiujlX?@??",
+     "route_id": null,
+     "route_name": null,
+     "agency_id": null,
+     "trip_id": null,
+     "from_municipality_code": null,
+     "to_municipality_code": null,
+     "fare_yen": null,
+     "fare_estimated": false,
+     "fare_parts": [],
+     "fare_with_previous": false,
+     "elevation_profile": [
+      [
+       0.0,
+       121.26
+      ],
+      [
+       1.6,
+       121.3
+      ]
+     ],
+     "engine_slope_seconds": 0.0
+    },
+    {
+     "id": "rO0ABXdRABhTQ0hFRFVMRURfVFJBTlNJVF9MRUdfVjMAETE6UjEtV0VFS0RBWS0xLTA2AAoyMDI3LTAxLTEzAAAAAQAAAAUABTE6UzA1AAUxOlMwMQAA",
+     "mode": "BUS",
+     "from_name": "病院前",
+     "to_name": "西口",
+     "from_stop_id": "S05",
+     "to_stop_id": "S01",
+     "start_time": "2027-01-13T15:02:00+09:00",
+     "end_time": "2027-01-13T15:08:00+09:00",
+     "distance_m": 864.0,
+     "geometry": "{kulEgujlX{@fJRnFHnPHzT",
+     "route_id": "R1",
+     "route_name": "1 架空町線（SAMPLE）",
+     "agency_id": "sample-bus",
+     "trip_id": "R1-WEEKDAY-1-06",
+     "from_municipality_code": null,
+     "to_municipality_code": null,
+     "fare_yen": 200,
+     "fare_estimated": false,
+     "fare_parts": [],
+     "fare_with_previous": false,
+     "elevation_profile": null,
+     "engine_slope_seconds": 0.0
+    },
+    {
+     "id": "leg-2",
+     "mode": "WALK",
+     "from_name": "西口",
+     "to_name": "架空町奥集落7（SAMPLE）",
+     "from_stop_id": "S01",
+     "to_stop_id": null,
+     "start_time": "2027-01-13T15:08:00+09:00",
+     "end_time": "2027-01-13T15:31:55+09:00",
+     "distance_m": 651.1,
+     "geometry": "olulEc{hlX??sNSkMz@_D~C",
+     "route_id": null,
+     "route_name": null,
+     "agency_id": null,
+     "trip_id": null,
+     "from_municipality_code": null,
+     "to_municipality_code": null,
+     "fare_yen": null,
+     "fare_estimated": false,
+     "fare_parts": [],
+     "fare_with_previous": false,
+     "elevation_profile": [
+      [
+       0.0,
+       123.67
+      ],
+      [
+       10.0,
+       124.04
+      ],
+      [
+       20.0,
+       124.8
+      ],
+      [
+       30.0,
+       126.04
+      ],
+      [
+       40.0,
+       127.76
+      ],
+      [
+       50.0,
+       129.78
+      ],
+      [
+       60.0,
+       132.01
+      ],
+      [
+       70.0,
+       134.37
+      ],
+      [
+       80.0,
+       136.7
+      ],
+      [
+       90.0,
+       138.93
+      ],
+      [
+       100.0,
+       141.03
+      ],
+      [
+       110.0,
+       143.04
+      ],
+      [
+       120.0,
+       144.92
+      ],
+      [
+       130.0,
+       146.69
+      ],
+      [
+       140.0,
+       148.42
+      ],
+      [
+       150.0,
+       150.12
+      ],
+      [
+       160.0,
+       151.82
+      ],
+      [
+       170.0,
+       153.52
+      ],
+      [
+       180.0,
+       155.3
+      ],
+      [
+       190.0,
+       157.11
+      ],
+      [
+       200.0,
+       158.98
+      ],
+      [
+       210.0,
+       160.97
+      ],
+      [
+       220.0,
+       163.02
+      ],
+      [
+       230.0,
+       165.1
+      ],
+      [
+       240.0,
+       167.25
+      ],
+      [
+       250.0,
+       169.43
+      ],
+      [
+       260.0,
+       171.74
+      ],
+      [
+       270.0,
+       174.05
+      ],
+      [
+       278.1,
+       176.07
+      ],
+      [
+       556.3,
+       176.07
+      ],
+      [
+       566.3,
+       178.66
+      ],
+      [
+       576.3,
+       181.27
+      ],
+      [
+       586.3,
+       183.96
+      ],
+      [
+       596.3,
+       186.74
+      ],
+      [
+       606.3,
+       189.51
+      ],
+      [
+       616.3,
+       192.4
+      ],
+      [
+       626.3,
+       195.27
+      ],
+      [
+       636.3,
+       198.24
+      ],
+      [
+       646.3,
+       201.24
+      ],
+      [
+       656.3,
+       204.23
+      ],
+      [
+       666.3,
+       207.19
+      ],
+      [
+       676.3,
+       210.18
+      ],
+      [
+       686.3,
+       213.2
+      ],
+      [
+       696.3,
+       216.2
+      ],
+      [
+       706.3,
+       219.19
+      ],
+      [
+       716.3,
+       222.12
+      ],
+      [
+       726.3,
+       225.06
+      ],
+      [
+       736.3,
+       227.92
+      ],
+      [
+       746.3,
+       230.71
+      ],
+      [
+       756.3,
+       233.45
+      ],
+      [
+       766.3,
+       236.11
+      ],
+      [
+       776.3,
+       238.68
+      ],
+      [
+       786.3,
+       241.17
+      ],
+      [
+       796.3,
+       243.56
+      ],
+      [
+       806.3,
+       245.8
+      ],
+      [
+       813.5,
+       247.37
+      ],
+      [
+       823.5,
+       249.88
+      ],
+      [
+       833.5,
+       252.32
+      ],
+      [
+       843.5,
+       254.53
+      ],
+      [
+       853.5,
+       256.6
+      ],
+      [
+       863.5,
+       258.49
+      ],
+      [
+       873.5,
+       260.24
+      ],
+      [
+       883.5,
+       261.73
+      ],
+      [
+       893.5,
+       263.09
+      ],
+      [
+       903.5,
+       264.27
+      ],
+      [
+       913.5,
+       265.18
+      ],
+      [
+       923.5,
+       265.88
+      ],
+      [
+       929.2,
+       266.2
+      ]
+     ],
+     "engine_slope_seconds": 783.0
+    }
+   ]
+  },
+  {
+   "start_time": "2027-01-13T16:31:58+09:00",
+   "end_time": "2027-01-13T17:01:55+09:00",
+   "legs": [
+    {
+     "id": "leg-0",
+     "mode": "WALK",
+     "from_name": "架空町中央病院",
+     "to_name": "病院前",
+     "from_stop_id": null,
+     "to_stop_id": "S05",
+     "start_time": "2027-01-13T16:31:58+09:00",
+     "end_time": "2027-01-13T16:32:00+09:00",
+     "distance_m": 1.6,
+     "geometry": "{kulEiujlX?@??",
+     "route_id": null,
+     "route_name": null,
+     "agency_id": null,
+     "trip_id": null,
+     "from_municipality_code": null,
+     "to_municipality_code": null,
+     "fare_yen": null,
+     "fare_estimated": false,
+     "fare_parts": [],
+     "fare_with_previous": false,
+     "elevation_profile": [
+      [
+       0.0,
+       121.26
+      ],
+      [
+       1.6,
+       121.3
+      ]
+     ],
+     "engine_slope_seconds": 0.0
+    },
+    {
+     "id": "rO0ABXdRABhTQ0hFRFVMRURfVFJBTlNJVF9MRUdfVjMAETE6UjEtV0VFS0RBWS0xLTA3AAoyMDI3LTAxLTEzAAAAAQAAAAUABTE6UzA1AAUxOlMwMQAA",
+     "mode": "BUS",
+     "from_name": "病院前",
+     "to_name": "西口",
+     "from_stop_id": "S05",
+     "to_stop_id": "S01",
+     "start_time": "2027-01-13T16:32:00+09:00",
+     "end_time": "2027-01-13T16:38:00+09:00",
+     "distance_m": 864.0,
+     "geometry": "{kulEgujlX{@fJRnFHnPHzT",
+     "route_id": "R1",
+     "route_name": "1 架空町線（SAMPLE）",
+     "agency_id": "sample-bus",
+     "trip_id": "R1-WEEKDAY-1-07",
+     "from_municipality_code": null,
+     "to_municipality_code": null,
+     "fare_yen": 200,
+     "fare_estimated": false,
+     "fare_parts": [],
+     "fare_with_previous": false,
+     "elevation_profile": null,
+     "engine_slope_seconds": 0.0
+    },
+    {
+     "id": "leg-2",
+     "mode": "WALK",
+     "from_name": "西口",
+     "to_name": "架空町奥集落7（SAMPLE）",
+     "from_stop_id": "S01",
+     "to_stop_id": null,
+     "start_time": "2027-01-13T16:38:00+09:00",
+     "end_time": "2027-01-13T17:01:55+09:00",
+     "distance_m": 651.1,
+     "geometry": "olulEc{hlX??sNSkMz@_D~C",
+     "route_id": null,
+     "route_name": null,
+     "agency_id": null,
+     "trip_id": null,
+     "from_municipality_code": null,
+     "to_municipality_code": null,
+     "fare_yen": null,
+     "fare_estimated": false,
+     "fare_parts": [],
+     "fare_with_previous": false,
+     "elevation_profile": [
+      [
+       0.0,
+       123.67
+      ],
+      [
+       10.0,
+       124.04
+      ],
+      [
+       20.0,
+       124.8
+      ],
+      [
+       30.0,
+       126.04
+      ],
+      [
+       40.0,
+       127.76
+      ],
+      [
+       50.0,
+       129.78
+      ],
+      [
+       60.0,
+       132.01
+      ],
+      [
+       70.0,
+       134.37
+      ],
+      [
+       80.0,
+       136.7
+      ],
+      [
+       90.0,
+       138.93
+      ],
+      [
+       100.0,
+       141.03
+      ],
+      [
+       110.0,
+       143.04
+      ],
+      [
+       120.0,
+       144.92
+      ],
+      [
+       130.0,
+       146.69
+      ],
+      [
+       140.0,
+       148.42
+      ],
+      [
+       150.0,
+       150.12
+      ],
+      [
+       160.0,
+       151.82
+      ],
+      [
+       170.0,
+       153.52
+      ],
+      [
+       180.0,
+       155.3
+      ],
+      [
+       190.0,
+       157.11
+      ],
+      [
+       200.0,
+       158.98
+      ],
+      [
+       210.0,
+       160.97
+      ],
+      [
+       220.0,
+       163.02
+      ],
+      [
+       230.0,
+       165.1
+      ],
+      [
+       240.0,
+       167.25
+      ],
+      [
+       250.0,
+       169.43
+      ],
+      [
+       260.0,
+       171.74
+      ],
+      [
+       270.0,
+       174.05
+      ],
+      [
+       278.1,
+       176.07
+      ],
+      [
+       556.3,
+       176.07
+      ],
+      [
+       566.3,
+       178.66
+      ],
+      [
+       576.3,
+       181.27
+      ],
+      [
+       586.3,
+       183.96
+      ],
+      [
+       596.3,
+       186.74
+      ],
+      [
+       606.3,
+       189.51
+      ],
+      [
+       616.3,
+       192.4
+      ],
+      [
+       626.3,
+       195.27
+      ],
+      [
+       636.3,
+       198.24
+      ],
+      [
+       646.3,
+       201.24
+      ],
+      [
+       656.3,
+       204.23
+      ],
+      [
+       666.3,
+       207.19
+      ],
+      [
+       676.3,
+       210.18
+      ],
+      [
+       686.3,
+       213.2
+      ],
+      [
+       696.3,
+       216.2
+      ],
+      [
+       706.3,
+       219.19
+      ],
+      [
+       716.3,
+       222.12
+      ],
+      [
+       726.3,
+       225.06
+      ],
+      [
+       736.3,
+       227.92
+      ],
+      [
+       746.3,
+       230.71
+      ],
+      [
+       756.3,
+       233.45
+      ],
+      [
+       766.3,
+       236.11
+      ],
+      [
+       776.3,
+       238.68
+      ],
+      [
+       786.3,
+       241.17
+      ],
+      [
+       796.3,
+       243.56
+      ],
+      [
+       806.3,
+       245.8
+      ],
+      [
+       813.5,
+       247.37
+      ],
+      [
+       823.5,
+       249.88
+      ],
+      [
+       833.5,
+       252.32
+      ],
+      [
+       843.5,
+       254.53
+      ],
+      [
+       853.5,
+       256.6
+      ],
+      [
+       863.5,
+       258.49
+      ],
+      [
+       873.5,
+       260.24
+      ],
+      [
+       883.5,
+       261.73
+      ],
+      [
+       893.5,
+       263.09
+      ],
+      [
+       903.5,
+       264.27
+      ],
+      [
+       913.5,
+       265.18
+      ],
+      [
+       923.5,
+       265.88
+      ],
+      [
+       929.2,
+       266.2
+      ]
+     ],
+     "engine_slope_seconds": 783.0
+    }
+   ]
+  },
+  {
+   "start_time": "2027-01-13T18:01:58+09:00",
+   "end_time": "2027-01-13T18:31:55+09:00",
+   "legs": [
+    {
+     "id": "leg-0",
+     "mode": "WALK",
+     "from_name": "架空町中央病院",
+     "to_name": "病院前",
+     "from_stop_id": null,
+     "to_stop_id": "S05",
+     "start_time": "2027-01-13T18:01:58+09:00",
+     "end_time": "2027-01-13T18:02:00+09:00",
+     "distance_m": 1.6,
+     "geometry": "{kulEiujlX?@??",
+     "route_id": null,
+     "route_name": null,
+     "agency_id": null,
+     "trip_id": null,
+     "from_municipality_code": null,
+     "to_municipality_code": null,
+     "fare_yen": null,
+     "fare_estimated": false,
+     "fare_parts": [],
+     "fare_with_previous": false,
+     "elevation_profile": [
+      [
+       0.0,
+       121.26
+      ],
+      [
+       1.6,
+       121.3
+      ]
+     ],
+     "engine_slope_seconds": 0.0
+    },
+    {
+     "id": "rO0ABXdRABhTQ0hFRFVMRURfVFJBTlNJVF9MRUdfVjMAETE6UjEtV0VFS0RBWS0xLTA4AAoyMDI3LTAxLTEzAAAAAQAAAAUABTE6UzA1AAUxOlMwMQAA",
+     "mode": "BUS",
+     "from_name": "病院前",
+     "to_name": "西口",
+     "from_stop_id": "S05",
+     "to_stop_id": "S01",
+     "start_time": "2027-01-13T18:02:00+09:00",
+     "end_time": "2027-01-13T18:08:00+09:00",
+     "distance_m": 864.0,
+     "geometry": "{kulEgujlX{@fJRnFHnPHzT",
+     "route_id": "R1",
+     "route_name": "1 架空町線（SAMPLE）",
+     "agency_id": "sample-bus",
+     "trip_id": "R1-WEEKDAY-1-08",
+     "from_municipality_code": null,
+     "to_municipality_code": null,
+     "fare_yen": 200,
+     "fare_estimated": false,
+     "fare_parts": [],
+     "fare_with_previous": false,
+     "elevation_profile": null,
+     "engine_slope_seconds": 0.0
+    },
+    {
+     "id": "leg-2",
+     "mode": "WALK",
+     "from_name": "西口",
+     "to_name": "架空町奥集落7（SAMPLE）",
+     "from_stop_id": "S01",
+     "to_stop_id": null,
+     "start_time": "2027-01-13T18:08:00+09:00",
+     "end_time": "2027-01-13T18:31:55+09:00",
+     "distance_m": 651.1,
+     "geometry": "olulEc{hlX??sNSkMz@_D~C",
+     "route_id": null,
+     "route_name": null,
+     "agency_id": null,
+     "trip_id": null,
+     "from_municipality_code": null,
+     "to_municipality_code": null,
+     "fare_yen": null,
+     "fare_estimated": false,
+     "fare_parts": [],
+     "fare_with_previous": false,
+     "elevation_profile": [
+      [
+       0.0,
+       123.67
+      ],
+      [
+       10.0,
+       124.04
+      ],
+      [
+       20.0,
+       124.8
+      ],
+      [
+       30.0,
+       126.04
+      ],
+      [
+       40.0,
+       127.76
+      ],
+      [
+       50.0,
+       129.78
+      ],
+      [
+       60.0,
+       132.01
+      ],
+      [
+       70.0,
+       134.37
+      ],
+      [
+       80.0,
+       136.7
+      ],
+      [
+       90.0,
+       138.93
+      ],
+      [
+       100.0,
+       141.03
+      ],
+      [
+       110.0,
+       143.04
+      ],
+      [
+       120.0,
+       144.92
+      ],
+      [
+       130.0,
+       146.69
+      ],
+      [
+       140.0,
+       148.42
+      ],
+      [
+       150.0,
+       150.12
+      ],
+      [
+       160.0,
+       151.82
+      ],
+      [
+       170.0,
+       153.52
+      ],
+      [
+       180.0,
+       155.3
+      ],
+      [
+       190.0,
+       157.11
+      ],
+      [
+       200.0,
+       158.98
+      ],
+      [
+       210.0,
+       160.97
+      ],
+      [
+       220.0,
+       163.02
+      ],
+      [
+       230.0,
+       165.1
+      ],
+      [
+       240.0,
+       167.25
+      ],
+      [
+       250.0,
+       169.43
+      ],
+      [
+       260.0,
+       171.74
+      ],
+      [
+       270.0,
+       174.05
+      ],
+      [
+       278.1,
+       176.07
+      ],
+      [
+       556.3,
+       176.07
+      ],
+      [
+       566.3,
+       178.66
+      ],
+      [
+       576.3,
+       181.27
+      ],
+      [
+       586.3,
+       183.96
+      ],
+      [
+       596.3,
+       186.74
+      ],
+      [
+       606.3,
+       189.51
+      ],
+      [
+       616.3,
+       192.4
+      ],
+      [
+       626.3,
+       195.27
+      ],
+      [
+       636.3,
+       198.24
+      ],
+      [
+       646.3,
+       201.24
+      ],
+      [
+       656.3,
+       204.23
+      ],
+      [
+       666.3,
+       207.19
+      ],
+      [
+       676.3,
+       210.18
+      ],
+      [
+       686.3,
+       213.2
+      ],
+      [
+       696.3,
+       216.2
+      ],
+      [
+       706.3,
+       219.19
+      ],
+      [
+       716.3,
+       222.12
+      ],
+      [
+       726.3,
+       225.06
+      ],
+      [
+       736.3,
+       227.92
+      ],
+      [
+       746.3,
+       230.71
+      ],
+      [
+       756.3,
+       233.45
+      ],
+      [
+       766.3,
+       236.11
+      ],
+      [
+       776.3,
+       238.68
+      ],
+      [
+       786.3,
+       241.17
+      ],
+      [
+       796.3,
+       243.56
+      ],
+      [
+       806.3,
+       245.8
+      ],
+      [
+       813.5,
+       247.37
+      ],
+      [
+       823.5,
+       249.88
+      ],
+      [
+       833.5,
+       252.32
+      ],
+      [
+       843.5,
+       254.53
+      ],
+      [
+       853.5,
+       256.6
+      ],
+      [
+       863.5,
+       258.49
+      ],
+      [
+       873.5,
+       260.24
+      ],
+      [
+       883.5,
+       261.73
+      ],
+      [
+       893.5,
+       263.09
+      ],
+      [
+       903.5,
+       264.27
+      ],
+      [
+       913.5,
+       265.18
+      ],
+      [
+       923.5,
+       265.88
+      ],
+      [
+       929.2,
+       266.2
+      ]
+     ],
+     "engine_slope_seconds": 783.0
+    }
+   ]
+  },
+  {
+   "start_time": "2027-01-13T18:01:58+09:00",
+   "end_time": "2027-01-13T19:24:30+09:00",
+   "legs": [
+    {
+     "id": "leg-0",
+     "mode": "WALK",
+     "from_name": "架空町中央病院",
+     "to_name": "病院前",
+     "from_stop_id": null,
+     "to_stop_id": "S05",
+     "start_time": "2027-01-13T18:01:58+09:00",
+     "end_time": "2027-01-13T18:02:00+09:00",
+     "distance_m": 1.6,
+     "geometry": "{kulEiujlX?@??",
+     "route_id": null,
+     "route_name": null,
+     "agency_id": null,
+     "trip_id": null,
+     "from_municipality_code": null,
+     "to_municipality_code": null,
+     "fare_yen": null,
+     "fare_estimated": false,
+     "fare_parts": [],
+     "fare_with_previous": false,
+     "elevation_profile": [
+      [
+       0.0,
+       121.26
+      ],
+      [
+       1.6,
+       121.3
+      ]
+     ],
+     "engine_slope_seconds": 0.0
+    },
+    {
+     "id": "rO0ABXdRABhTQ0hFRFVMRURfVFJBTlNJVF9MRUdfVjMAETE6UjEtV0VFS0RBWS0xLTA4AAoyMDI3LTAxLTEzAAAAAQAAAAIABTE6UzA1AAUxOlMwNAAA",
+     "mode": "BUS",
+     "from_name": "病院前",
+     "to_name": "架空町駅前",
+     "from_stop_id": "S05",
+     "to_stop_id": "S04",
+     "start_time": "2027-01-13T18:02:00+09:00",
+     "end_time": "2027-01-13T18:03:00+09:00",
+     "distance_m": 169.0,
+     "geometry": "{kulEgujlX{@fJ",
+     "route_id": "R1",
+     "route_name": "1 架空町線（SAMPLE）",
+     "agency_id": "sample-bus",
+     "trip_id": "R1-WEEKDAY-1-08",
+     "from_municipality_code": null,
+     "to_municipality_code": null,
+     "fare_yen": 200,
+     "fare_estimated": false,
+     "fare_parts": [],
+     "fare_with_previous": false,
+     "elevation_profile": null,
+     "engine_slope_seconds": 0.0
+    },
+    {
+     "id": "rO0ABXdRABhTQ0hFRFVMRURfVFJBTlNJVF9MRUdfVjMAETE6UjItV0VFS0RBWS0xLTAxAAoyMDI3LTAxLTEzAAAAAAAAAAUABTE6UzA0AAUxOlMwNwAA",
+     "mode": "BUS",
+     "from_name": "架空町駅前",
+     "to_name": "奥集落",
+     "from_stop_id": "S04",
+     "to_stop_id": "S07",
+     "start_time": "2027-01-13T19:10:00+09:00",
+     "end_time": "2027-01-13T19:21:00+09:00",
+     "distance_m": 1230.0,
+     "geometry": "wmulE_jjlXRnFHnPHzTsNSkMz@",
+     "route_id": "R2",
+     "route_name": "2 奥集落線（SAMPLE）",
+     "agency_id": "sample-bus",
+     "trip_id": "R2-WEEKDAY-1-01",
+     "from_municipality_code": null,
+     "to_municipality_code": null,
+     "fare_yen": 300,
+     "fare_estimated": false,
+     "fare_parts": [],
+     "fare_with_previous": false,
+     "elevation_profile": null,
+     "engine_slope_seconds": 0.0
+    },
+    {
+     "id": "leg-3",
+     "mode": "WALK",
+     "from_name": "奥集落",
+     "to_name": "架空町奥集落7（SAMPLE）",
+     "from_stop_id": "S07",
+     "to_stop_id": null,
+     "start_time": "2027-01-13T19:21:00+09:00",
+     "end_time": "2027-01-13T19:24:30+09:00",
+     "distance_m": 115.7,
+     "geometry": "ojvlE{yhlX??_D~C",
+     "route_id": null,
+     "route_name": null,
+     "agency_id": null,
+     "trip_id": null,
+     "from_municipality_code": null,
+     "to_municipality_code": null,
+     "fare_yen": null,
+     "fare_estimated": false,
+     "fare_parts": [],
+     "fare_with_previous": false,
+     "elevation_profile": [
+      [
+       0.0,
+       247.37
+      ],
+      [
+       10.0,
+       249.88
+      ],
+      [
+       20.0,
+       252.32
+      ],
+      [
+       30.0,
+       254.53
+      ],
+      [
+       40.0,
+       256.6
+      ],
+      [
+       50.0,
+       258.49
+      ],
+      [
+       60.0,
+       260.24
+      ],
+      [
+       70.0,
+       261.73
+      ],
+      [
+       80.0,
+       263.09
+      ],
+      [
+       90.0,
+       264.27
+      ],
+      [
+       100.0,
+       265.18
+      ],
+      [
+       110.0,
+       265.88
+      ],
+      [
+       115.7,
+       266.2
+      ]
+     ],
+     "engine_slope_seconds": 94.0
+    }
+   ]
+  },
+  {
+   "start_time": "2027-01-13T19:06:54+09:00",
+   "end_time": "2027-01-13T19:24:30+09:00",
+   "legs": [
+    {
+     "id": "leg-0",
+     "mode": "WALK",
+     "from_name": "架空町中央病院",
+     "to_name": "架空町駅前",
+     "from_stop_id": null,
+     "to_stop_id": "S04",
+     "start_time": "2027-01-13T19:06:54+09:00",
+     "end_time": "2027-01-13T19:10:00+09:00",
+     "distance_m": 171.4,
+     "geometry": "{kulEiujlX?@{@fJ??",
+     "route_id": null,
+     "route_name": null,
+     "agency_id": null,
+     "trip_id": null,
+     "from_municipality_code": null,
+     "to_municipality_code": null,
+     "fare_yen": null,
+     "fare_estimated": false,
+     "fare_parts": [],
+     "fare_with_previous": false,
+     "elevation_profile": [
+      [
+       0.0,
+       121.26
+      ],
+      [
+       1.6,
+       121.3
+      ],
+      [
+       13.2,
+       121.3
+      ],
+      [
+       23.2,
+       121.31
+      ],
+      [
+       33.2,
+       121.38
+      ],
+      [
+       43.2,
+       121.46
+      ],
+      [
+       53.2,
+       121.59
+      ],
+      [
+       63.2,
+       121.69
+      ],
+      [
+       73.2,
+       121.8
+      ],
+      [
+       83.2,
+       122.03
+      ],
+      [
+       93.2,
+       122.27
+      ],
+      [
+       103.2,
+       122.54
+      ],
+      [
+       113.2,
+       122.84
+      ],
+      [
+       123.2,
+       123.14
+      ],
+      [
+       133.2,
+       123.43
+      ],
+      [
+       143.2,
+       123.82
+      ],
+      [
+       153.2,
+       124.26
+      ],
+      [
+       163.2,
+       124.68
+      ],
+      [
+       173.0,
+       125.1
+      ]
+     ],
+     "engine_slope_seconds": 14.0
+    },
+    {
+     "id": "rO0ABXdRABhTQ0hFRFVMRURfVFJBTlNJVF9MRUdfVjMAETE6UjItV0VFS0RBWS0xLTAxAAoyMDI3LTAxLTEzAAAAAAAAAAUABTE6UzA0AAUxOlMwNwAA",
+     "mode": "BUS",
+     "from_name": "架空町駅前",
+     "to_name": "奥集落",
+     "from_stop_id": "S04",
+     "to_stop_id": "S07",
+     "start_time": "2027-01-13T19:10:00+09:00",
+     "end_time": "2027-01-13T19:21:00+09:00",
+     "distance_m": 1230.0,
+     "geometry": "wmulE_jjlXRnFHnPHzTsNSkMz@",
+     "route_id": "R2",
+     "route_name": "2 奥集落線（SAMPLE）",
+     "agency_id": "sample-bus",
+     "trip_id": "R2-WEEKDAY-1-01",
+     "from_municipality_code": null,
+     "to_municipality_code": null,
+     "fare_yen": 300,
+     "fare_estimated": false,
+     "fare_parts": [],
+     "fare_with_previous": false,
+     "elevation_profile": null,
+     "engine_slope_seconds": 0.0
+    },
+    {
+     "id": "leg-2",
+     "mode": "WALK",
+     "from_name": "奥集落",
+     "to_name": "架空町奥集落7（SAMPLE）",
+     "from_stop_id": "S07",
+     "to_stop_id": null,
+     "start_time": "2027-01-13T19:21:00+09:00",
+     "end_time": "2027-01-13T19:24:30+09:00",
+     "distance_m": 115.7,
+     "geometry": "ojvlE{yhlX??_D~C",
+     "route_id": null,
+     "route_name": null,
+     "agency_id": null,
+     "trip_id": null,
+     "from_municipality_code": null,
+     "to_municipality_code": null,
+     "fare_yen": null,
+     "fare_estimated": false,
+     "fare_parts": [],
+     "fare_with_previous": false,
+     "elevation_profile": [
+      [
+       0.0,
+       247.37
+      ],
+      [
+       10.0,
+       249.88
+      ],
+      [
+       20.0,
+       252.32
+      ],
+      [
+       30.0,
+       254.53
+      ],
+      [
+       40.0,
+       256.6
+      ],
+      [
+       50.0,
+       258.49
+      ],
+      [
+       60.0,
+       260.24
+      ],
+      [
+       70.0,
+       261.73
+      ],
+      [
+       80.0,
+       263.09
+      ],
+      [
+       90.0,
+       264.27
+      ],
+      [
+       100.0,
+       265.18
+      ],
+      [
+       110.0,
+       265.88
+      ],
+      [
+       115.7,
+       266.2
+      ]
+     ],
+     "engine_slope_seconds": 94.0
+    }
+   ]
+  }
+ ],
+ "walk_only": {
+  "start_time": "2027-01-13T04:00:00+09:00",
+  "end_time": "2027-01-13T04:38:36+09:00",
+  "legs": [
+   {
+    "id": "leg-0",
+    "mode": "WALK",
+    "from_name": "架空町中央病院",
+    "to_name": "架空町奥集落7（SAMPLE）",
+    "from_stop_id": null,
+    "to_stop_id": null,
+    "start_time": "2027-01-13T04:00:00+09:00",
+    "end_time": "2027-01-13T04:38:36+09:00",
+    "distance_m": 1517.0,
+    "geometry": "{kulEiujlX?@{@fJRnFHnPHzTsNSkMz@_D~C",
+    "route_id": null,
+    "route_name": null,
+    "agency_id": null,
+    "trip_id": null,
+    "from_municipality_code": null,
+    "to_municipality_code": null,
+    "fare_yen": null,
+    "fare_estimated": false,
+    "fare_parts": [],
+    "fare_with_previous": false,
+    "elevation_profile": [
+     [
+      0.0,
+      121.26
+     ],
+     [
+      1.6,
+      121.3
+     ],
+     [
+      13.2,
+      121.3
+     ],
+     [
+      23.2,
+      121.31
+     ],
+     [
+      33.2,
+      121.38
+     ],
+     [
+      43.2,
+      121.46
+     ],
+     [
+      53.2,
+      121.59
+     ],
+     [
+      63.2,
+      121.69
+     ],
+     [
+      73.2,
+      121.8
+     ],
+     [
+      83.2,
+      122.03
+     ],
+     [
+      93.2,
+      122.27
+     ],
+     [
+      103.2,
+      122.54
+     ],
+     [
+      113.2,
+      122.84
+     ],
+     [
+      123.2,
+      123.14
+     ],
+     [
+      133.2,
+      123.43
+     ],
+     [
+      143.2,
+      123.82
+     ],
+     [
+      153.2,
+      124.26
+     ],
+     [
+      163.2,
+      124.68
+     ],
+     [
+      173.0,
+      125.1
+     ],
+     [
+      183.0,
+      125.27
+     ],
+     [
+      193.0,
+      125.36
+     ],
+     [
+      203.0,
+      125.46
+     ],
+     [
+      213.0,
+      125.56
+     ],
+     [
+      223.0,
+      125.63
+     ],
+     [
+      233.0,
+      125.67
+     ],
+     [
+      243.0,
+      125.71
+     ],
+     [
+      253.0,
+      125.72
+     ],
+     [
+      263.0,
+      125.81
+     ],
+     [
+      273.0,
+      125.81
+     ],
+     [
+      284.6,
+      125.83
+     ],
+     [
+      294.6,
+      125.89
+     ],
+     [
+      304.6,
+      125.91
+     ],
+     [
+      314.6,
+      125.95
+     ],
+     [
+      324.6,
+      125.91
+     ],
+     [
+      334.6,
+      125.84
+     ],
+     [
+      344.6,
+      125.8
+     ],
+     [
+      354.6,
+      125.72
+     ],
+     [
+      364.6,
+      125.63
+     ],
+     [
+      374.6,
+      125.52
+     ],
+     [
+      384.6,
+      125.4
+     ],
+     [
+      394.6,
+      125.27
+     ],
+     [
+      404.6,
+      125.05
+     ],
+     [
+      414.6,
+      124.93
+     ],
+     [
+      424.6,
+      124.75
+     ],
+     [
+      434.6,
+      124.54
+     ],
+     [
+      444.6,
+      124.39
+     ],
+     [
+      454.6,
+      124.19
+     ],
+     [
+      464.6,
+      124.0
+     ],
+     [
+      474.6,
+      123.79
+     ],
+     [
+      484.6,
+      123.62
+     ],
+     [
+      494.6,
+      123.42
+     ],
+     [
+      504.6,
+      123.25
+     ],
+     [
+      514.6,
+      123.06
+     ],
+     [
+      524.6,
+      122.91
+     ],
+     [
+      534.6,
+      122.79
+     ],
+     [
+      543.7,
+      122.67
+     ],
+     [
+      553.7,
+      122.47
+     ],
+     [
+      563.7,
+      122.35
+     ],
+     [
+      573.7,
+      122.26
+     ],
+     [
+      583.7,
+      122.21
+     ],
+     [
+      593.7,
+      122.1
+     ],
+     [
+      603.7,
+      122.03
+     ],
+     [
+      613.7,
+      122.02
+     ],
+     [
+      623.7,
+      121.95
+     ],
+     [
+      633.7,
+      121.91
+     ],
+     [
+      643.7,
+      121.9
+     ],
+     [
+      663.7,
+      121.9
+     ],
+     [
+      673.7,
+      122.0
+     ],
+     [
+      683.7,
+      122.01
+     ],
+     [
+      693.7,
+      122.03
+     ],
+     [
+      703.7,
+      122.14
+     ],
+     [
+      713.7,
+      122.21
+     ],
+     [
+      723.7,
+      122.26
+     ],
+     [
+      733.7,
+      122.37
+     ],
+     [
+      743.7,
+      122.48
+     ],
+     [
+      753.7,
+      122.57
+     ],
+     [
+      763.7,
+      122.68
+     ],
+     [
+      773.7,
+      122.79
+     ],
+     [
+      783.7,
+      122.89
+     ],
+     [
+      793.7,
+      123.0
+     ],
+     [
+      803.7,
+      123.03
+     ],
+     [
+      813.7,
+      123.14
+     ],
+     [
+      823.7,
+      123.23
+     ],
+     [
+      833.7,
+      123.33
+     ],
+     [
+      843.7,
+      123.44
+     ],
+     [
+      853.7,
+      123.55
+     ],
+     [
+      867.5,
+      123.67
+     ],
+     [
+      875.9,
+      124.04
+     ],
+     [
+      885.9,
+      124.8
+     ],
+     [
+      895.9,
+      126.04
+     ],
+     [
+      905.9,
+      127.76
+     ],
+     [
+      915.9,
+      129.78
+     ],
+     [
+      925.9,
+      132.01
+     ],
+     [
+      935.9,
+      134.37
+     ],
+     [
+      945.9,
+      136.7
+     ],
+     [
+      955.9,
+      138.93
+     ],
+     [
+      965.9,
+      141.03
+     ],
+     [
+      975.9,
+      143.04
+     ],
+     [
+      985.9,
+      144.92
+     ],
+     [
+      995.9,
+      146.69
+     ],
+     [
+      1005.9,
+      148.42
+     ],
+     [
+      1015.9,
+      150.12
+     ],
+     [
+      1025.9,
+      151.82
+     ],
+     [
+      1035.9,
+      153.52
+     ],
+     [
+      1045.9,
+      155.3
+     ],
+     [
+      1055.9,
+      157.11
+     ],
+     [
+      1065.9,
+      158.98
+     ],
+     [
+      1075.9,
+      160.97
+     ],
+     [
+      1085.9,
+      163.02
+     ],
+     [
+      1095.9,
+      165.1
+     ],
+     [
+      1105.9,
+      167.25
+     ],
+     [
+      1115.9,
+      169.43
+     ],
+     [
+      1125.9,
+      171.74
+     ],
+     [
+      1135.9,
+      174.05
+     ],
+     [
+      1144.0,
+      176.07
+     ],
+     [
+      1154.0,
+      178.66
+     ],
+     [
+      1164.0,
+      181.27
+     ],
+     [
+      1174.0,
+      183.96
+     ],
+     [
+      1184.0,
+      186.74
+     ],
+     [
+      1194.0,
+      189.51
+     ],
+     [
+      1204.0,
+      192.4
+     ],
+     [
+      1214.0,
+      195.27
+     ],
+     [
+      1224.0,
+      198.24
+     ],
+     [
+      1234.0,
+      201.24
+     ],
+     [
+      1244.0,
+      204.23
+     ],
+     [
+      1254.0,
+      207.19
+     ],
+     [
+      1264.0,
+      210.18
+     ],
+     [
+      1274.0,
+      213.2
+     ],
+     [
+      1284.0,
+      216.2
+     ],
+     [
+      1294.0,
+      219.19
+     ],
+     [
+      1304.0,
+      222.12
+     ],
+     [
+      1314.0,
+      225.06
+     ],
+     [
+      1324.0,
+      227.92
+     ],
+     [
+      1334.0,
+      230.71
+     ],
+     [
+      1344.0,
+      233.45
+     ],
+     [
+      1354.0,
+      236.11
+     ],
+     [
+      1364.0,
+      238.68
+     ],
+     [
+      1374.0,
+      241.17
+     ],
+     [
+      1384.0,
+      243.56
+     ],
+     [
+      1394.0,
+      245.8
+     ],
+     [
+      1401.3,
+      247.37
+     ],
+     [
+      1411.3,
+      249.88
+     ],
+     [
+      1421.3,
+      252.32
+     ],
+     [
+      1431.3,
+      254.53
+     ],
+     [
+      1441.3,
+      256.6
+     ],
+     [
+      1451.3,
+      258.49
+     ],
+     [
+      1461.3,
+      260.24
+     ],
+     [
+      1471.3,
+      261.73
+     ],
+     [
+      1481.3,
+      263.09
+     ],
+     [
+      1491.3,
+      264.27
+     ],
+     [
+      1501.3,
+      265.18
+     ],
+     [
+      1511.3,
+      265.88
+     ],
+     [
+      1517.0,
+      266.2
+     ]
+    ],
+    "engine_slope_seconds": 793.0
+   }
+  ]
+ }
+}

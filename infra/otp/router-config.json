@@ -1,0 +1,39 @@
+{
+  "configVersion": "rehearsal-1",
+  "server": {
+    "apiProcessingTimeout": "5s"
+  },
+  "routingDefaults": {
+    "accessEgress": {
+      "maxDuration": "30m"
+    },
+    "itineraryFilters": {
+      "transitGeneralizedCostLimit": {
+        "costLimitFunction": "4h + 4.0 t",
+        "intervalRelaxFactor": 0.0
+      },
+      "removeTransitWithHigherCostThanBestOnStreetOnly": "100h + 4.0 t",
+      "groupSimilarityKeepOne": 0.0,
+      "groupSimilarityKeepThree": 0.0
+    },
+    "wheelchairAccessibility": {
+      "trip": {
+        "onlyConsiderAccessible": false,
+        "unknownCost": 0,
+        "inaccessibleCost": 0
+      },
+      "stop": {
+        "onlyConsiderAccessible": false,
+        "unknownCost": 0,
+        "inaccessibleCost": 0
+      },
+      "elevator": {
+        "onlyConsiderAccessible": false
+      },
+      "inaccessibleStreetReluctance": 1,
+      "stairsReluctance": 2,
+      "maxSlope": 0.1,
+      "slopeExceededReluctance": 0.25
+    }
+  }
+}

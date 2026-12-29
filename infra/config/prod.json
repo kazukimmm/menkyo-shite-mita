@@ -1,0 +1,29 @@
+{
+  "environment": "prod",
+  "account": "",
+  "region": "ap-northeast-1",
+  "domainName": "",
+  "certificateArn": "",
+  "reviewPeriod": { "start": "2027-01-11", "end": "2027-02-20" },
+  "desiredCountDuringReview": 2,
+  "desiredCountOtherwise": 0,
+  "budgetMonthlyUsd": 150,
+  "budgetEmail": "",
+  "allowedOrigins": [],
+  "natGateways": 1,
+  "logRetentionDays": 14,
+  "wafRateLimitPer5Minutes": 300,
+  "scheduleTimezone": "Asia/Tokyo",
+  "weeklyUpdate": "cron(0 3 ? * MON *)",
+  "imageTag": "0.1.0",
+  "awsCliImage": "public.ecr.aws/aws-cli/aws-cli:2.44.5",
+  "app": {
+    "region": "kochi",
+    "dataMode": "real",
+    "storage": "local",
+    "supportRulesSource": "csv",
+    "geocoder": "gsi"
+  },
+  "apiTask": { "cpu": 1024, "memoryMiB": 6144, "otpJavaOptions": "-Xmx4g" },
+  "pipelineTask": { "cpu": 2048, "memoryMiB": 8192, "ephemeralStorageGiB": 40 }
+}

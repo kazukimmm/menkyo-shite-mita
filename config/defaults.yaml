@@ -1,0 +1,4 @@
+# REGION が空欄のときに使う地域（DATA_MODE ごと）
+default_region:
+  fixture: sample
+  real: kochi

@@ -1,0 +1,73 @@
+[project]
+name = "menkyo-henno-rehearsal"
+version = "0.1.0"
+description = "免許返納リハーサル（モノレポのルート。Python は uv workspace で管理）"
+requires-python = ">=3.12,<3.13"
+dependencies = []
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["services/api", "pipeline"]
+
+[tool.uv.sources]
+rehearsal = { workspace = true }
+rehearsal-pipeline = { workspace = true }
+
+[dependency-groups]
+dev = [
+    "rehearsal",
+    "rehearsal-pipeline",
+    "pytest>=8.3",
+    "pytest-cov>=6.0",
+    "hypothesis>=6.100",
+    "httpx>=0.27",
+    "mypy>=1.13",
+    "ruff>=0.8",
+    "types-PyYAML>=6.0",
+    "jsonschema>=4.23",
+    "types-jsonschema>=4.23",
+    "types-shapely>=2.0",
+]
+
+# --- ruff（整形とリント） ---
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["services/api/src", "services/api/tests", "pipeline/src", "pipeline/tests", "scripts", "deploy"]
+extend-exclude = ["node_modules", "apps", "infra", "packages"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "N", "SIM", "RUF"]
+# 日本語の全角記号を文字列・コメントで使うため
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+# --- mypy（型チェック） ---
+[tool.mypy]
+python_version = "3.12"
+strict = true
+mypy_path = ["services/api/src", "pipeline/src", "services/api/tests"]
+files = ["services/api/src", "pipeline/src", "services/api/tests", "pipeline/tests", "scripts", "deploy"]
+plugins = ["pydantic.mypy"]
+
+# rasterio は型情報を持たない（標高のサンプルを作るときだけ使う）
+[[tool.mypy.overrides]]
+module = ["rasterio", "rasterio.*"]
+ignore_missing_imports = true
+
+# --- pytest ---
+[tool.pytest.ini_options]
+testpaths = ["services/api/tests", "pipeline/tests"]
+# テストの部品（services/api/tests/rehearsal_testkit.py）を import できるように
+pythonpath = ["services/api/tests"]
+# integration（OTP などを動かして確かめるテスト）は普段は動かさない。make test-integration で動かす
+addopts = "--import-mode=importlib -m 'not integration'"
+markers = [
+    "integration: OTP などを起動して確かめるテスト（make test-integration）",
+]
+filterwarnings = [
+    # starlette の TestClient が httpx の将来の置き換えを予告する警告（動作には影響しない）
+    "ignore::DeprecationWarning:fastapi.testclient",
+    "ignore:Using `httpx` with `starlette.testclient`",
+]

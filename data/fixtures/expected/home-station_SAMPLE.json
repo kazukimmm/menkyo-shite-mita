@@ -1,0 +1,4849 @@
+{
+ "is_sample": true,
+ "note": "架空（SAMPLE）：架空町の見本の住所で計算した期待値。手で直さない（make expected）",
+ "home_id": "home-station",
+ "expected": "緑が多い（駅前から1番のバスで行ける）",
+ "request": {
+  "home": {
+   "lat": 33.70245,
+   "lon": 133.25985
+  },
+  "errands": [
+   {
+    "category": "hospital",
+    "times_per_week": 1,
+    "place_id": null,
+    "stay_minutes": null,
+    "window": null,
+    "weekdays": null
+   },
+   {
+    "category": "supermarket",
+    "times_per_week": 2,
+    "place_id": null,
+    "stay_minutes": null,
+    "window": null,
+    "weekdays": null
+   },
+   {
+    "category": "clinic",
+    "times_per_week": 1,
+    "place_id": null,
+    "stay_minutes": null,
+    "window": {
+     "start": "15:00",
+     "end": "18:00"
+    },
+    "weekdays": null
+   }
+  ],
+  "walk": {
+   "max_meters": 1000.0,
+   "avoid_steep": false
+  },
+  "age_group": "75_84",
+  "family_pickup_days": []
+ },
+ "result": {
+  "base_week": {
+   "start": "2027-01-18",
+   "end": "2027-01-24",
+   "skipped": [
+    {
+     "monday": "2027-01-11",
+     "reason": "祝日を含む"
+    }
+   ],
+   "uses_service_calendar": true
+  },
+  "week": [
+   {
+    "date": "2027-01-18",
+    "weekday": "mon",
+    "family_pickup": false,
+    "visits": [
+     {
+      "errand_id": "e3",
+      "category": "clinic",
+      "place_id": "clinic-1",
+      "place_name": "架空なかまち診療所",
+      "status": "GREEN",
+      "reasons": [],
+      "errand_start": "2027-01-18T15:01:17+09:00",
+      "errand_end": "2027-01-18T16:01:17+09:00",
+      "outbound_by": "transit",
+      "return_by": "transit",
+      "outbound": {
+       "direction": "outbound",
+       "leg_ids": [
+        "e3-clinic-1-20270118-out-0"
+       ],
+       "start_time": "2027-01-18T14:52:42+09:00",
+       "end_time": "2027-01-18T15:01:17+09:00",
+       "walk_distance_m": 444.2,
+       "wait_minutes": 0.0,
+       "fare_yen": 0,
+       "fare_unknown": false,
+       "extra_walk_seconds": 59.0,
+       "steep_sections": [
+        {
+         "leg_id": "e3-clinic-1-20270118-out-0",
+         "start_m": 421.7,
+         "end_m": 444.2,
+         "grade_percent": 16.5,
+         "max_grade_percent": 20.4
+        }
+       ]
+      },
+      "return_trip": {
+       "direction": "return",
+       "leg_ids": [
+        "e3-clinic-1-20270118-ret-0",
+        "e3-clinic-1-20270118-ret-1",
+        "e3-clinic-1-20270118-ret-2"
+       ],
+       "start_time": "2027-01-18T16:01:17+09:00",
+       "end_time": "2027-01-18T16:06:24+09:00",
+       "walk_distance_m": 73.6,
+       "wait_minutes": 0.0,
+       "fare_yen": 200,
+       "fare_unknown": false,
+       "extra_walk_seconds": 52.0,
+       "steep_sections": [
+        {
+         "leg_id": "e3-clinic-1-20270118-ret-2",
+         "start_m": 0.0,
+         "end_m": 30.0,
+         "grade_percent": 17.2,
+         "max_grade_percent": 20.2
+        }
+       ]
+      },
+      "outbound_taxi_leg_id": null,
+      "return_taxi_leg_id": null
+     }
+    ]
+   },
+   {
+    "date": "2027-01-19",
+    "weekday": "tue",
+    "family_pickup": false,
+    "visits": [
+     {
+      "errand_id": "e1",
+      "category": "hospital",
+      "place_id": "hosp-1",
+      "place_name": "架空町中央病院",
+      "status": "GREEN",
+      "reasons": [],
+      "errand_start": "2027-01-19T08:31:58+09:00",
+      "errand_end": "2027-01-19T10:31:58+09:00",
+      "outbound_by": "transit",
+      "return_by": "transit",
+      "outbound": {
+       "direction": "outbound",
+       "leg_ids": [
+        "e1-hosp-1-20270119-out-0"
+       ],
+       "start_time": "2027-01-19T08:28:32+09:00",
+       "end_time": "2027-01-19T08:31:58+09:00",
+       "walk_distance_m": 202.5,
+       "wait_minutes": 0.0,
+       "fare_yen": 0,
+       "fare_unknown": false,
+       "extra_walk_seconds": 0.0,
+       "steep_sections": []
+      },
+      "return_trip": {
+       "direction": "return",
+       "leg_ids": [
+        "e1-hosp-1-20270119-ret-0",
+        "e1-hosp-1-20270119-ret-1",
+        "e1-hosp-1-20270119-ret-2"
+       ],
+       "start_time": "2027-01-19T10:31:58+09:00",
+       "end_time": "2027-01-19T10:34:24+09:00",
+       "walk_distance_m": 32.7,
+       "wait_minutes": 0.0,
+       "fare_yen": 200,
+       "fare_unknown": false,
+       "extra_walk_seconds": 52.0,
+       "steep_sections": [
+        {
+         "leg_id": "e1-hosp-1-20270119-ret-2",
+         "start_m": 0.0,
+         "end_m": 30.0,
+         "grade_percent": 17.2,
+         "max_grade_percent": 20.2
+        }
+       ]
+      },
+      "outbound_taxi_leg_id": null,
+      "return_taxi_leg_id": null
+     }
+    ]
+   },
+   {
+    "date": "2027-01-20",
+    "weekday": "wed",
+    "family_pickup": false,
+    "visits": [
+     {
+      "errand_id": "e2",
+      "category": "supermarket",
+      "place_id": "super-1",
+      "place_name": "架空マート駅前店",
+      "status": "GREEN",
+      "reasons": [],
+      "errand_start": "2027-01-20T09:00:00+09:00",
+      "errand_end": "2027-01-20T09:40:00+09:00",
+      "outbound_by": "transit",
+      "return_by": "transit",
+      "outbound": {
+       "direction": "outbound",
+       "leg_ids": [
+        "e2-super-1-20270120-out-0"
+       ],
+       "start_time": "2027-01-20T08:58:37+09:00",
+       "end_time": "2027-01-20T09:00:00+09:00",
+       "walk_distance_m": 72.3,
+       "wait_minutes": 0.0,
+       "fare_yen": 0,
+       "fare_unknown": false,
+       "extra_walk_seconds": 5.0,
+       "steep_sections": []
+      },
+      "return_trip": {
+       "direction": "return",
+       "leg_ids": [
+        "e2-super-1-20270120-ret-0"
+       ],
+       "start_time": "2027-01-20T09:40:00+09:00",
+       "end_time": "2027-01-20T09:42:11+09:00",
+       "walk_distance_m": 72.3,
+       "wait_minutes": 0.0,
+       "fare_yen": 0,
+       "fare_unknown": false,
+       "extra_walk_seconds": 52.0,
+       "steep_sections": [
+        {
+         "leg_id": "e2-super-1-20270120-ret-0",
+         "start_m": 41.2,
+         "end_m": 71.2,
+         "grade_percent": 17.2,
+         "max_grade_percent": 20.2
+        }
+       ]
+      },
+      "outbound_taxi_leg_id": null,
+      "return_taxi_leg_id": null
+     }
+    ]
+   },
+   {
+    "date": "2027-01-21",
+    "weekday": "thu",
+    "family_pickup": false,
+    "visits": []
+   },
+   {
+    "date": "2027-01-22",
+    "weekday": "fri",
+    "family_pickup": false,
+    "visits": []
+   },
+   {
+    "date": "2027-01-23",
+    "weekday": "sat",
+    "family_pickup": false,
+    "visits": []
+   },
+   {
+    "date": "2027-01-24",
+    "weekday": "sun",
+    "family_pickup": false,
+    "visits": [
+     {
+      "errand_id": "e2",
+      "category": "supermarket",
+      "place_id": "super-1",
+      "place_name": "架空マート駅前店",
+      "status": "GREEN",
+      "reasons": [],
+      "errand_start": "2027-01-24T09:00:00+09:00",
+      "errand_end": "2027-01-24T09:40:00+09:00",
+      "outbound_by": "transit",
+      "return_by": "transit",
+      "outbound": {
+       "direction": "outbound",
+       "leg_ids": [
+        "e2-super-1-20270124-out-0"
+       ],
+       "start_time": "2027-01-24T08:58:37+09:00",
+       "end_time": "2027-01-24T09:00:00+09:00",
+       "walk_distance_m": 72.3,
+       "wait_minutes": 0.0,
+       "fare_yen": 0,
+       "fare_unknown": false,
+       "extra_walk_seconds": 5.0,
+       "steep_sections": []
+      },
+      "return_trip": {
+       "direction": "return",
+       "leg_ids": [
+        "e2-super-1-20270124-ret-0"
+       ],
+       "start_time": "2027-01-24T09:40:00+09:00",
+       "end_time": "2027-01-24T09:42:11+09:00",
+       "walk_distance_m": 72.3,
+       "wait_minutes": 0.0,
+       "fare_yen": 0,
+       "fare_unknown": false,
+       "extra_walk_seconds": 52.0,
+       "steep_sections": [
+        {
+         "leg_id": "e2-super-1-20270124-ret-0",
+         "start_m": 41.2,
+         "end_m": 71.2,
+         "grade_percent": 17.2,
+         "max_grade_percent": 20.2
+        }
+       ]
+      },
+      "outbound_taxi_leg_id": null,
+      "return_taxi_leg_id": null
+     }
+    ]
+   }
+  ],
+  "errands": [
+   {
+    "errand_id": "e1",
+    "category": "hospital",
+    "place_id": "hosp-1",
+    "place_name": "架空町中央病院",
+    "distance_m": 220.2,
+    "place_location": {
+     "lat": 33.7016,
+     "lon": 133.262
+    },
+    "candidate_place_ids": [
+     "hosp-1",
+     "hosp-2"
+    ],
+    "times_per_week": 1,
+    "days": [
+     {
+      "date": "2027-01-18",
+      "weekday": "mon",
+      "available": true,
+      "status": "GREEN",
+      "reasons": [],
+      "errand_start": "2027-01-18T08:31:58+09:00",
+      "errand_end": "2027-01-18T10:31:58+09:00",
+      "outbound": {
+       "direction": "outbound",
+       "leg_ids": [
+        "e1-hosp-1-20270118-out-0"
+       ],
+       "start_time": "2027-01-18T08:28:32+09:00",
+       "end_time": "2027-01-18T08:31:58+09:00",
+       "walk_distance_m": 202.5,
+       "wait_minutes": 0.0,
+       "fare_yen": 0,
+       "fare_unknown": false,
+       "extra_walk_seconds": 0.0,
+       "steep_sections": []
+      },
+      "return_trip": {
+       "direction": "return",
+       "leg_ids": [
+        "e1-hosp-1-20270118-ret-0",
+        "e1-hosp-1-20270118-ret-1",
+        "e1-hosp-1-20270118-ret-2"
+       ],
+       "start_time": "2027-01-18T10:31:58+09:00",
+       "end_time": "2027-01-18T10:34:24+09:00",
+       "walk_distance_m": 32.7,
+       "wait_minutes": 0.0,
+       "fare_yen": 200,
+       "fare_unknown": false,
+       "extra_walk_seconds": 52.0,
+       "steep_sections": [
+        {
+         "leg_id": "e1-hosp-1-20270118-ret-2",
+         "start_m": 0.0,
+         "end_m": 30.0,
+         "grade_percent": 17.2,
+         "max_grade_percent": 20.2
+        }
+       ]
+      }
+     },
+     {
+      "date": "2027-01-19",
+      "weekday": "tue",
+      "available": true,
+      "status": "GREEN",
+      "reasons": [],
+      "errand_start": "2027-01-19T08:31:58+09:00",
+      "errand_end": "2027-01-19T10:31:58+09:00",
+      "outbound": {
+       "direction": "outbound",
+       "leg_ids": [
+        "e1-hosp-1-20270119-out-0"
+       ],
+       "start_time": "2027-01-19T08:28:32+09:00",
+       "end_time": "2027-01-19T08:31:58+09:00",
+       "walk_distance_m": 202.5,
+       "wait_minutes": 0.0,
+       "fare_yen": 0,
+       "fare_unknown": false,
+       "extra_walk_seconds": 0.0,
+       "steep_sections": []
+      },
+      "return_trip": {
+       "direction": "return",
+       "leg_ids": [
+        "e1-hosp-1-20270119-ret-0",
+        "e1-hosp-1-20270119-ret-1",
+        "e1-hosp-1-20270119-ret-2"
+       ],
+       "start_time": "2027-01-19T10:31:58+09:00",
+       "end_time": "2027-01-19T10:34:24+09:00",
+       "walk_distance_m": 32.7,
+       "wait_minutes": 0.0,
+       "fare_yen": 200,
+       "fare_unknown": false,
+       "extra_walk_seconds": 52.0,
+       "steep_sections": [
+        {
+         "leg_id": "e1-hosp-1-20270119-ret-2",
+         "start_m": 0.0,
+         "end_m": 30.0,
+         "grade_percent": 17.2,
+         "max_grade_percent": 20.2
+        }
+       ]
+      }
+     },
+     {
+      "date": "2027-01-20",
+      "weekday": "wed",
+      "available": true,
+      "status": "GREEN",
+      "reasons": [],
+      "errand_start": "2027-01-20T08:31:58+09:00",
+      "errand_end": "2027-01-20T10:31:58+09:00",
+      "outbound": {
+       "direction": "outbound",
+       "leg_ids": [
+        "e1-hosp-1-20270120-out-0"
+       ],
+       "start_time": "2027-01-20T08:28:32+09:00",
+       "end_time": "2027-01-20T08:31:58+09:00",
+       "walk_distance_m": 202.5,
+       "wait_minutes": 0.0,
+       "fare_yen": 0,
+       "fare_unknown": false,
+       "extra_walk_seconds": 0.0,
+       "steep_sections": []
+      },
+      "return_trip": {
+       "direction": "return",
+       "leg_ids": [
+        "e1-hosp-1-20270120-ret-0",
+        "e1-hosp-1-20270120-ret-1",
+        "e1-hosp-1-20270120-ret-2"
+       ],
+       "start_time": "2027-01-20T10:31:58+09:00",
+       "end_time": "2027-01-20T10:34:24+09:00",
+       "walk_distance_m": 32.7,
+       "wait_minutes": 0.0,
+       "fare_yen": 200,
+       "fare_unknown": false,
+       "extra_walk_seconds": 52.0,
+       "steep_sections": [
+        {
+         "leg_id": "e1-hosp-1-20270120-ret-2",
+         "start_m": 0.0,
+         "end_m": 30.0,
+         "grade_percent": 17.2,
+         "max_grade_percent": 20.2
+        }
+       ]
+      }
+     },
+     {
+      "date": "2027-01-21",
+      "weekday": "thu",
+      "available": true,
+      "status": "GREEN",
+      "reasons": [],
+      "errand_start": "2027-01-21T08:31:58+09:00",
+      "errand_end": "2027-01-21T10:31:58+09:00",
+      "outbound": {
+       "direction": "outbound",
+       "leg_ids": [
+        "e1-hosp-1-20270121-out-0"
+       ],
+       "start_time": "2027-01-21T08:28:32+09:00",
+       "end_time": "2027-01-21T08:31:58+09:00",
+       "walk_distance_m": 202.5,
+       "wait_minutes": 0.0,
+       "fare_yen": 0,
+       "fare_unknown": false,
+       "extra_walk_seconds": 0.0,
+       "steep_sections": []
+      },
+      "return_trip": {
+       "direction": "return",
+       "leg_ids": [
+        "e1-hosp-1-20270121-ret-0",
+        "e1-hosp-1-20270121-ret-1",
+        "e1-hosp-1-20270121-ret-2"
+       ],
+       "start_time": "2027-01-21T10:31:58+09:00",
+       "end_time": "2027-01-21T10:34:24+09:00",
+       "walk_distance_m": 32.7,
+       "wait_minutes": 0.0,
+       "fare_yen": 200,
+       "fare_unknown": false,
+       "extra_walk_seconds": 52.0,
+       "steep_sections": [
+        {
+         "leg_id": "e1-hosp-1-20270121-ret-2",
+         "start_m": 0.0,
+         "end_m": 30.0,
+         "grade_percent": 17.2,
+         "max_grade_percent": 20.2
+        }
+       ]
+      }
+     },
+     {
+      "date": "2027-01-22",
+      "weekday": "fri",
+      "available": true,
+      "status": "GREEN",
+      "reasons": [],
+      "errand_start": "2027-01-22T08:31:58+09:00",
+      "errand_end": "2027-01-22T10:31:58+09:00",
+      "outbound": {
+       "direction": "outbound",
+       "leg_ids": [
+        "e1-hosp-1-20270122-out-0"
+       ],
+       "start_time": "2027-01-22T08:28:32+09:00",
+       "end_time": "2027-01-22T08:31:58+09:00",
+       "walk_distance_m": 202.5,
+       "wait_minutes": 0.0,
+       "fare_yen": 0,
+       "fare_unknown": false,
+       "extra_walk_seconds": 0.0,
+       "steep_sections": []
+      },
+      "return_trip": {
+       "direction": "return",
+       "leg_ids": [
+        "e1-hosp-1-20270122-ret-0",
+        "e1-hosp-1-20270122-ret-1",
+        "e1-hosp-1-20270122-ret-2"
+       ],
+       "start_time": "2027-01-22T10:31:58+09:00",
+       "end_time": "2027-01-22T10:34:24+09:00",
+       "walk_distance_m": 32.7,
+       "wait_minutes": 0.0,
+       "fare_yen": 200,
+       "fare_unknown": false,
+       "extra_walk_seconds": 52.0,
+       "steep_sections": [
+        {
+         "leg_id": "e1-hosp-1-20270122-ret-2",
+         "start_m": 0.0,
+         "end_m": 30.0,
+         "grade_percent": 17.2,
+         "max_grade_percent": 20.2
+        }
+       ]
+      }
+     },
+     {
+      "date": "2027-01-23",
+      "weekday": "sat",
+      "available": true,
+      "status": "GREEN",
+      "reasons": [],
+      "errand_start": "2027-01-23T08:36:02+09:00",
+      "errand_end": "2027-01-23T10:36:02+09:00",
+      "outbound": {
+       "direction": "outbound",
+       "leg_ids": [
+        "e1-hosp-1-20270123-out-0",
+        "e1-hosp-1-20270123-out-1",
+        "e1-hosp-1-20270123-out-2"
+       ],
+       "start_time": "2027-01-23T08:34:28+09:00",
+       "end_time": "2027-01-23T08:36:02+09:00",
+       "walk_distance_m": 32.7,
+       "wait_minutes": 0.0,
+       "fare_yen": 200,
+       "fare_unknown": false,
+       "extra_walk_seconds": 0.0,
+       "steep_sections": []
+      },
+      "return_trip": {
+       "direction": "return",
+       "leg_ids": [
+        "e1-hosp-1-20270123-ret-0"
+       ],
+       "start_time": "2027-01-23T10:36:02+09:00",
+       "end_time": "2027-01-23T10:40:57+09:00",
+       "walk_distance_m": 202.5,
+       "wait_minutes": 0.0,
+       "fare_yen": 0,
+       "fare_unknown": false,
+       "extra_walk_seconds": 90.0,
+       "steep_sections": [
+        {
+         "leg_id": "e1-hosp-1-20270123-ret-0",
+         "start_m": 173.0,
+         "end_m": 201.4,
+         "grade_percent": 18.1,
+         "max_grade_percent": 20.2
+        }
+       ]
+      }
+     },
+     {
+      "date": "2027-01-24",
+      "weekday": "sun",
+      "available": false,
+      "status": "RED",
+      "reasons": [
+       "PLACE_CLOSED"
+      ],
+      "errand_start": null,
+      "errand_end": null,
+      "outbound": null,
+      "return_trip": null
+     }
+    ],
+    "assigned_days": [
+     "2027-01-19"
+    ],
+    "unassigned": 0
+   },
+   {
+    "errand_id": "e2",
+    "category": "supermarket",
+    "place_id": "super-1",
+    "place_name": "架空マート駅前店",
+    "distance_m": 75.9,
+    "place_location": {
+     "lat": 33.7018,
+     "lon": 133.2596
+    },
+    "candidate_place_ids": [
+     "super-1",
+     "super-2"
+    ],
+    "times_per_week": 2,
+    "days": [
+     {
+      "date": "2027-01-18",
+      "weekday": "mon",
+      "available": true,
+      "status": "GREEN",
+      "reasons": [],
+      "errand_start": "2027-01-18T09:00:00+09:00",
+      "errand_end": "2027-01-18T09:40:00+09:00",
+      "outbound": {
+       "direction": "outbound",
+       "leg_ids": [
+        "e2-super-1-20270118-out-0"
+       ],
+       "start_time": "2027-01-18T08:58:37+09:00",
+       "end_time": "2027-01-18T09:00:00+09:00",
+       "walk_distance_m": 72.3,
+       "wait_minutes": 0.0,
+       "fare_yen": 0,
+       "fare_unknown": false,
+       "extra_walk_seconds": 5.0,
+       "steep_sections": []
+      },
+      "return_trip": {
+       "direction": "return",
+       "leg_ids": [
+        "e2-super-1-20270118-ret-0"
+       ],
+       "start_time": "2027-01-18T09:40:00+09:00",
+       "end_time": "2027-01-18T09:42:11+09:00",
+       "walk_distance_m": 72.3,
+       "wait_minutes": 0.0,
+       "fare_yen": 0,
+       "fare_unknown": false,
+       "extra_walk_seconds": 52.0,
+       "steep_sections": [
+        {
+         "leg_id": "e2-super-1-20270118-ret-0",
+         "start_m": 41.2,
+         "end_m": 71.2,
+         "grade_percent": 17.2,
+         "max_grade_percent": 20.2
+        }
+       ]
+      }
+     },
+     {
+      "date": "2027-01-19",
+      "weekday": "tue",
+      "available": true,
+      "status": "GREEN",
+      "reasons": [],
+      "errand_start": "2027-01-19T09:00:00+09:00",
+      "errand_end": "2027-01-19T09:40:00+09:00",
+      "outbound": {
+       "direction": "outbound",
+       "leg_ids": [
+        "e2-super-1-20270119-out-0"
+       ],
+       "start_time": "2027-01-19T08:58:37+09:00",
+       "end_time": "2027-01-19T09:00:00+09:00",
+       "walk_distance_m": 72.3,
+       "wait_minutes": 0.0,
+       "fare_yen": 0,
+       "fare_unknown": false,
+       "extra_walk_seconds": 5.0,
+       "steep_sections": []
+      },
+      "return_trip": {
+       "direction": "return",
+       "leg_ids": [
+        "e2-super-1-20270119-ret-0"
+       ],
+       "start_time": "2027-01-19T09:40:00+09:00",
+       "end_time": "2027-01-19T09:42:11+09:00",
+       "walk_distance_m": 72.3,
+       "wait_minutes": 0.0,
+       "fare_yen": 0,
+       "fare_unknown": false,
+       "extra_walk_seconds": 52.0,
+       "steep_sections": [
+        {
+         "leg_id": "e2-super-1-20270119-ret-0",
+         "start_m": 41.2,
+         "end_m": 71.2,
+         "grade_percent": 17.2,
+         "max_grade_percent": 20.2
+        }
+       ]
+      }
+     },
+     {
+      "date": "2027-01-20",
+      "weekday": "wed",
+      "available": true,
+      "status": "GREEN",
+      "reasons": [],
+      "errand_start": "2027-01-20T09:00:00+09:00",
+      "errand_end": "2027-01-20T09:40:00+09:00",
+      "outbound": {
+       "direction": "outbound",
+       "leg_ids": [
+        "e2-super-1-20270120-out-0"
+       ],
+       "start_time": "2027-01-20T08:58:37+09:00",
+       "end_time": "2027-01-20T09:00:00+09:00",
+       "walk_distance_m": 72.3,
+       "wait_minutes": 0.0,
+       "fare_yen": 0,
+       "fare_unknown": false,
+       "extra_walk_seconds": 5.0,
+       "steep_sections": []
+      },
+      "return_trip": {
+       "direction": "return",
+       "leg_ids": [
+        "e2-super-1-20270120-ret-0"
+       ],
+       "start_time": "2027-01-20T09:40:00+09:00",
+       "end_time": "2027-01-20T09:42:11+09:00",
+       "walk_distance_m": 72.3,
+       "wait_minutes": 0.0,
+       "fare_yen": 0,
+       "fare_unknown": false,
+       "extra_walk_seconds": 52.0,
+       "steep_sections": [
+        {
+         "leg_id": "e2-super-1-20270120-ret-0",
+         "start_m": 41.2,
+         "end_m": 71.2,
+         "grade_percent": 17.2,
+         "max_grade_percent": 20.2
+        }
+       ]
+      }
+     },
+     {
+      "date": "2027-01-21",
+      "weekday": "thu",
+      "available": true,
+      "status": "GREEN",
+      "reasons": [],
+      "errand_start": "2027-01-21T09:00:00+09:00",
+      "errand_end": "2027-01-21T09:40:00+09:00",
+      "outbound": {
+       "direction": "outbound",
+       "leg_ids": [
+        "e2-super-1-20270121-out-0"
+       ],
+       "start_time": "2027-01-21T08:58:37+09:00",
+       "end_time": "2027-01-21T09:00:00+09:00",
+       "walk_distance_m": 72.3,
+       "wait_minutes": 0.0,
+       "fare_yen": 0,
+       "fare_unknown": false,
+       "extra_walk_seconds": 5.0,
+       "steep_sections": []
+      },
+      "return_trip": {
+       "direction": "return",
+       "leg_ids": [
+        "e2-super-1-20270121-ret-0"
+       ],
+       "start_time": "2027-01-21T09:40:00+09:00",
+       "end_time": "2027-01-21T09:42:11+09:00",
+       "walk_distance_m": 72.3,
+       "wait_minutes": 0.0,
+       "fare_yen": 0,
+       "fare_unknown": false,
+       "extra_walk_seconds": 52.0,
+       "steep_sections": [
+        {
+         "leg_id": "e2-super-1-20270121-ret-0",
+         "start_m": 41.2,
+         "end_m": 71.2,
+         "grade_percent": 17.2,
+         "max_grade_percent": 20.2
+        }
+       ]
+      }
+     },
+     {
+      "date": "2027-01-22",
+      "weekday": "fri",
+      "available": true,
+      "status": "GREEN",
+      "reasons": [],
+      "errand_start": "2027-01-22T09:00:00+09:00",
+      "errand_end": "2027-01-22T09:40:00+09:00",
+      "outbound": {
+       "direction": "outbound",
+       "leg_ids": [
+        "e2-super-1-20270122-out-0"
+       ],
+       "start_time": "2027-01-22T08:58:37+09:00",
+       "end_time": "2027-01-22T09:00:00+09:00",
+       "walk_distance_m": 72.3,
+       "wait_minutes": 0.0,
+       "fare_yen": 0,
+       "fare_unknown": false,
+       "extra_walk_seconds": 5.0,
+       "steep_sections": []
+      },
+      "return_trip": {
+       "direction": "return",
+       "leg_ids": [
+        "e2-super-1-20270122-ret-0"
+       ],
+       "start_time": "2027-01-22T09:40:00+09:00",
+       "end_time": "2027-01-22T09:42:11+09:00",
+       "walk_distance_m": 72.3,
+       "wait_minutes": 0.0,
+       "fare_yen": 0,
+       "fare_unknown": false,
+       "extra_walk_seconds": 52.0,
+       "steep_sections": [
+        {
+         "leg_id": "e2-super-1-20270122-ret-0",
+         "start_m": 41.2,
+         "end_m": 71.2,
+         "grade_percent": 17.2,
+         "max_grade_percent": 20.2
+        }
+       ]
+      }
+     },
+     {
+      "date": "2027-01-23",
+      "weekday": "sat",
+      "available": true,
+      "status": "GREEN",
+      "reasons": [],
+      "errand_start": "2027-01-23T09:00:00+09:00",
+      "errand_end": "2027-01-23T09:40:00+09:00",
+      "outbound": {
+       "direction": "outbound",
+       "leg_ids": [
+        "e2-super-1-20270123-out-0"
+       ],
+       "start_time": "2027-01-23T08:58:37+09:00",
+       "end_time": "2027-01-23T09:00:00+09:00",
+       "walk_distance_m": 72.3,
+       "wait_minutes": 0.0,
+       "fare_yen": 0,
+       "fare_unknown": false,
+       "extra_walk_seconds": 5.0,
+       "steep_sections": []
+      },
+      "return_trip": {
+       "direction": "return",
+       "leg_ids": [
+        "e2-super-1-20270123-ret-0"
+       ],
+       "start_time": "2027-01-23T09:40:00+09:00",
+       "end_time": "2027-01-23T09:42:11+09:00",
+       "walk_distance_m": 72.3,
+       "wait_minutes": 0.0,
+       "fare_yen": 0,
+       "fare_unknown": false,
+       "extra_walk_seconds": 52.0,
+       "steep_sections": [
+        {
+         "leg_id": "e2-super-1-20270123-ret-0",
+         "start_m": 41.2,
+         "end_m": 71.2,
+         "grade_percent": 17.2,
+         "max_grade_percent": 20.2
+        }
+       ]
+      }
+     },
+     {
+      "date": "2027-01-24",
+      "weekday": "sun",
+      "available": true,
+      "status": "GREEN",
+      "reasons": [],
+      "errand_start": "2027-01-24T09:00:00+09:00",
+      "errand_end": "2027-01-24T09:40:00+09:00",
+      "outbound": {
+       "direction": "outbound",
+       "leg_ids": [
+        "e2-super-1-20270124-out-0"
+       ],
+       "start_time": "2027-01-24T08:58:37+09:00",
+       "end_time": "2027-01-24T09:00:00+09:00",
+       "walk_distance_m": 72.3,
+       "wait_minutes": 0.0,
+       "fare_yen": 0,
+       "fare_unknown": false,
+       "extra_walk_seconds": 5.0,
+       "steep_sections": []
+      },
+      "return_trip": {
+       "direction": "return",
+       "leg_ids": [
+        "e2-super-1-20270124-ret-0"
+       ],
+       "start_time": "2027-01-24T09:40:00+09:00",
+       "end_time": "2027-01-24T09:42:11+09:00",
+       "walk_distance_m": 72.3,
+       "wait_minutes": 0.0,
+       "fare_yen": 0,
+       "fare_unknown": false,
+       "extra_walk_seconds": 52.0,
+       "steep_sections": [
+        {
+         "leg_id": "e2-super-1-20270124-ret-0",
+         "start_m": 41.2,
+         "end_m": 71.2,
+         "grade_percent": 17.2,
+         "max_grade_percent": 20.2
+        }
+       ]
+      }
+     }
+    ],
+    "assigned_days": [
+     "2027-01-20",
+     "2027-01-24"
+    ],
+    "unassigned": 0
+   },
+   {
+    "errand_id": "e3",
+    "category": "clinic",
+    "place_id": "clinic-1",
+    "place_name": "架空なかまち診療所",
+    "distance_m": 337.7,
+    "place_location": {
+     "lat": 33.7024,
+     "lon": 133.2562
+    },
+    "candidate_place_ids": [
+     "clinic-1"
+    ],
+    "times_per_week": 1,
+    "days": [
+     {
+      "date": "2027-01-18",
+      "weekday": "mon",
+      "available": true,
+      "status": "GREEN",
+      "reasons": [],
+      "errand_start": "2027-01-18T15:01:17+09:00",
+      "errand_end": "2027-01-18T16:01:17+09:00",
+      "outbound": {
+       "direction": "outbound",
+       "leg_ids": [
+        "e3-clinic-1-20270118-out-0"
+       ],
+       "start_time": "2027-01-18T14:52:42+09:00",
+       "end_time": "2027-01-18T15:01:17+09:00",
+       "walk_distance_m": 444.2,
+       "wait_minutes": 0.0,
+       "fare_yen": 0,
+       "fare_unknown": false,
+       "extra_walk_seconds": 59.0,
+       "steep_sections": [
+        {
+         "leg_id": "e3-clinic-1-20270118-out-0",
+         "start_m": 421.7,
+         "end_m": 444.2,
+         "grade_percent": 16.5,
+         "max_grade_percent": 20.4
+        }
+       ]
+      },
+      "return_trip": {
+       "direction": "return",
+       "leg_ids": [
+        "e3-clinic-1-20270118-ret-0",
+        "e3-clinic-1-20270118-ret-1",
+        "e3-clinic-1-20270118-ret-2"
+       ],
+       "start_time": "2027-01-18T16:01:17+09:00",
+       "end_time": "2027-01-18T16:06:24+09:00",
+       "walk_distance_m": 73.6,
+       "wait_minutes": 0.0,
+       "fare_yen": 200,
+       "fare_unknown": false,
+       "extra_walk_seconds": 52.0,
+       "steep_sections": [
+        {
+         "leg_id": "e3-clinic-1-20270118-ret-2",
+         "start_m": 0.0,
+         "end_m": 30.0,
+         "grade_percent": 17.2,
+         "max_grade_percent": 20.2
+        }
+       ]
+      }
+     },
+     {
+      "date": "2027-01-19",
+      "weekday": "tue",
+      "available": true,
+      "status": "GREEN",
+      "reasons": [],
+      "errand_start": "2027-01-19T15:01:17+09:00",
+      "errand_end": "2027-01-19T16:01:17+09:00",
+      "outbound": {
+       "direction": "outbound",
+       "leg_ids": [
+        "e3-clinic-1-20270119-out-0"
+       ],
+       "start_time": "2027-01-19T14:52:42+09:00",
+       "end_time": "2027-01-19T15:01:17+09:00",
+       "walk_distance_m": 444.2,
+       "wait_minutes": 0.0,
+       "fare_yen": 0,
+       "fare_unknown": false,
+       "extra_walk_seconds": 59.0,
+       "steep_sections": [
+        {
+         "leg_id": "e3-clinic-1-20270119-out-0",
+         "start_m": 421.7,
+         "end_m": 444.2,
+         "grade_percent": 16.5,
+         "max_grade_percent": 20.4
+        }
+       ]
+      },
+      "return_trip": {
+       "direction": "return",
+       "leg_ids": [
+        "e3-clinic-1-20270119-ret-0",
+        "e3-clinic-1-20270119-ret-1",
+        "e3-clinic-1-20270119-ret-2"
+       ],
+       "start_time": "2027-01-19T16:01:17+09:00",
+       "end_time": "2027-01-19T16:06:24+09:00",
+       "walk_distance_m": 73.6,
+       "wait_minutes": 0.0,
+       "fare_yen": 200,
+       "fare_unknown": false,
+       "extra_walk_seconds": 52.0,
+       "steep_sections": [
+        {
+         "leg_id": "e3-clinic-1-20270119-ret-2",
+         "start_m": 0.0,
+         "end_m": 30.0,
+         "grade_percent": 17.2,
+         "max_grade_percent": 20.2
+        }
+       ]
+      }
+     },
+     {
+      "date": "2027-01-20",
+      "weekday": "wed",
+      "available": false,
+      "status": "RED",
+      "reasons": [
+       "PLACE_CLOSED"
+      ],
+      "errand_start": null,
+      "errand_end": null,
+      "outbound": null,
+      "return_trip": null
+     },
+     {
+      "date": "2027-01-21",
+      "weekday": "thu",
+      "available": true,
+      "status": "GREEN",
+      "reasons": [],
+      "errand_start": "2027-01-21T15:01:17+09:00",
+      "errand_end": "2027-01-21T16:01:17+09:00",
+      "outbound": {
+       "direction": "outbound",
+       "leg_ids": [
+        "e3-clinic-1-20270121-out-0"
+       ],
+       "start_time": "2027-01-21T14:52:42+09:00",
+       "end_time": "2027-01-21T15:01:17+09:00",
+       "walk_distance_m": 444.2,
+       "wait_minutes": 0.0,
+       "fare_yen": 0,
+       "fare_unknown": false,
+       "extra_walk_seconds": 59.0,
+       "steep_sections": [
+        {
+         "leg_id": "e3-clinic-1-20270121-out-0",
+         "start_m": 421.7,
+         "end_m": 444.2,
+         "grade_percent": 16.5,
+         "max_grade_percent": 20.4
+        }
+       ]
+      },
+      "return_trip": {
+       "direction": "return",
+       "leg_ids": [
+        "e3-clinic-1-20270121-ret-0",
+        "e3-clinic-1-20270121-ret-1",
+        "e3-clinic-1-20270121-ret-2"
+       ],
+       "start_time": "2027-01-21T16:01:17+09:00",
+       "end_time": "2027-01-21T16:06:24+09:00",
+       "walk_distance_m": 73.6,
+       "wait_minutes": 0.0,
+       "fare_yen": 200,
+       "fare_unknown": false,
+       "extra_walk_seconds": 52.0,
+       "steep_sections": [
+        {
+         "leg_id": "e3-clinic-1-20270121-ret-2",
+         "start_m": 0.0,
+         "end_m": 30.0,
+         "grade_percent": 17.2,
+         "max_grade_percent": 20.2
+        }
+       ]
+      }
+     },
+     {
+      "date": "2027-01-22",
+      "weekday": "fri",
+      "available": true,
+      "status": "GREEN",
+      "reasons": [],
+      "errand_start": "2027-01-22T15:01:17+09:00",
+      "errand_end": "2027-01-22T16:01:17+09:00",
+      "outbound": {
+       "direction": "outbound",
+       "leg_ids": [
+        "e3-clinic-1-20270122-out-0"
+       ],
+       "start_time": "2027-01-22T14:52:42+09:00",
+       "end_time": "2027-01-22T15:01:17+09:00",
+       "walk_distance_m": 444.2,
+       "wait_minutes": 0.0,
+       "fare_yen": 0,
+       "fare_unknown": false,
+       "extra_walk_seconds": 59.0,
+       "steep_sections": [
+        {
+         "leg_id": "e3-clinic-1-20270122-out-0",
+         "start_m": 421.7,
+         "end_m": 444.2,
+         "grade_percent": 16.5,
+         "max_grade_percent": 20.4
+        }
+       ]
+      },
+      "return_trip": {
+       "direction": "return",
+       "leg_ids": [
+        "e3-clinic-1-20270122-ret-0",
+        "e3-clinic-1-20270122-ret-1",
+        "e3-clinic-1-20270122-ret-2"
+       ],
+       "start_time": "2027-01-22T16:01:17+09:00",
+       "end_time": "2027-01-22T16:06:24+09:00",
+       "walk_distance_m": 73.6,
+       "wait_minutes": 0.0,
+       "fare_yen": 200,
+       "fare_unknown": false,
+       "extra_walk_seconds": 52.0,
+       "steep_sections": [
+        {
+         "leg_id": "e3-clinic-1-20270122-ret-2",
+         "start_m": 0.0,
+         "end_m": 30.0,
+         "grade_percent": 17.2,
+         "max_grade_percent": 20.2
+        }
+       ]
+      }
+     },
+     {
+      "date": "2027-01-23",
+      "weekday": "sat",
+      "available": false,
+      "status": "RED",
+      "reasons": [
+       "PLACE_CLOSED"
+      ],
+      "errand_start": null,
+      "errand_end": null,
+      "outbound": null,
+      "return_trip": null
+     },
+     {
+      "date": "2027-01-24",
+      "weekday": "sun",
+      "available": false,
+      "status": "RED",
+      "reasons": [
+       "PLACE_CLOSED"
+      ],
+      "errand_start": null,
+      "errand_end": null,
+      "outbound": null,
+      "return_trip": null
+     }
+    ],
+    "assigned_days": [
+     "2027-01-18"
+    ],
+    "unassigned": 0
+   }
+  ],
+  "legs": [
+   {
+    "id": "e1-hosp-1-20270119-out-0",
+    "mode": "WALK",
+    "from_name": "架空町本町1-2（SAMPLE）",
+    "to_name": "架空町中央病院",
+    "from_stop_id": null,
+    "to_stop_id": null,
+    "start_time": "2027-01-19T08:28:32+09:00",
+    "end_time": "2027-01-19T08:31:58+09:00",
+    "distance_m": 202.5,
+    "geometry": "ioulEaijlXp@]z@gJ?A",
+    "route_id": null,
+    "route_name": null,
+    "agency_id": null,
+    "trip_id": null,
+    "from_municipality_code": null,
+    "to_municipality_code": null,
+    "fare_yen": null,
+    "fare_estimated": false,
+    "fare_parts": [],
+    "fare_with_previous": false,
+    "elevation_profile": [
+     [
+      0.0,
+      130.27
+     ],
+     [
+      8.8,
+      128.67
+     ],
+     [
+      18.8,
+      126.88
+     ],
+     [
+      31.1,
+      125.1
+     ],
+     [
+      41.1,
+      124.68
+     ],
+     [
+      51.1,
+      124.25
+     ],
+     [
+      61.1,
+      123.81
+     ],
+     [
+      71.1,
+      123.43
+     ],
+     [
+      81.1,
+      123.13
+     ],
+     [
+      91.1,
+      122.83
+     ],
+     [
+      101.1,
+      122.53
+     ],
+     [
+      111.1,
+      122.27
+     ],
+     [
+      121.1,
+      122.02
+     ],
+     [
+      131.1,
+      121.8
+     ],
+     [
+      141.1,
+      121.69
+     ],
+     [
+      151.1,
+      121.59
+     ],
+     [
+      161.1,
+      121.46
+     ],
+     [
+      171.1,
+      121.38
+     ],
+     [
+      181.1,
+      121.31
+     ],
+     [
+      191.1,
+      121.3
+     ],
+     [
+      200.9,
+      121.3
+     ],
+     [
+      202.5,
+      121.25
+     ]
+    ],
+    "engine_slope_seconds": -5.0
+   },
+   {
+    "id": "e1-hosp-1-20270119-ret-0",
+    "mode": "WALK",
+    "from_name": "架空町中央病院",
+    "to_name": "病院前",
+    "from_stop_id": null,
+    "to_stop_id": "S05",
+    "start_time": "2027-01-19T10:31:58+09:00",
+    "end_time": "2027-01-19T10:32:00+09:00",
+    "distance_m": 1.6,
+    "geometry": "{kulEiujlX?@??",
+    "route_id": null,
+    "route_name": null,
+    "agency_id": null,
+    "trip_id": null,
+    "from_municipality_code": null,
+    "to_municipality_code": null,
+    "fare_yen": null,
+    "fare_estimated": false,
+    "fare_parts": [],
+    "fare_with_previous": false,
+    "elevation_profile": [
+     [
+      0.0,
+      121.26
+     ],
+     [
+      1.6,
+      121.3
+     ]
+    ],
+    "engine_slope_seconds": 0.0
+   },
+   {
+    "id": "e1-hosp-1-20270119-ret-1",
+    "mode": "BUS",
+    "from_name": "病院前",
+    "to_name": "架空町駅前",
+    "from_stop_id": "S05",
+    "to_stop_id": "S04",
+    "start_time": "2027-01-19T10:32:00+09:00",
+    "end_time": "2027-01-19T10:33:00+09:00",
+    "distance_m": 169.0,
+    "geometry": "{kulEgujlX{@fJ",
+    "route_id": "R1",
+    "route_name": "1 架空町線（SAMPLE）",
+    "agency_id": "sample-bus",
+    "trip_id": "R1-WEEKDAY-1-03",
+    "from_municipality_code": null,
+    "to_municipality_code": null,
+    "fare_yen": 200,
+    "fare_estimated": false,
+    "fare_parts": [],
+    "fare_with_previous": false,
+    "elevation_profile": null,
+    "engine_slope_seconds": 0.0
+   },
+   {
+    "id": "e1-hosp-1-20270119-ret-2",
+    "mode": "WALK",
+    "from_name": "架空町駅前",
+    "to_name": "架空町本町1-2（SAMPLE）",
+    "from_stop_id": "S04",
+    "to_stop_id": null,
+    "start_time": "2027-01-19T10:33:00+09:00",
+    "end_time": "2027-01-19T10:34:24+09:00",
+    "distance_m": 31.1,
+    "geometry": "wmulE_jjlX??q@\\",
+    "route_id": null,
+    "route_name": null,
+    "agency_id": null,
+    "trip_id": null,
+    "from_municipality_code": null,
+    "to_municipality_code": null,
+    "fare_yen": null,
+    "fare_estimated": false,
+    "fare_parts": [],
+    "fare_with_previous": false,
+    "elevation_profile": [
+     [
+      0.0,
+      125.1
+     ],
+     [
+      10.0,
+      126.52
+     ],
+     [
+      20.0,
+      128.23
+     ],
+     [
+      30.0,
+      130.25
+     ],
+     [
+      31.1,
+      130.27
+     ]
+    ],
+    "engine_slope_seconds": 25.0
+   },
+   {
+    "id": "e2-super-1-20270120-out-0",
+    "mode": "WALK",
+    "from_name": "架空町本町1-2（SAMPLE）",
+    "to_name": "架空マート駅前店",
+    "from_stop_id": null,
+    "to_stop_id": null,
+    "start_time": "2027-01-20T08:58:37+09:00",
+    "end_time": "2027-01-20T09:00:00+09:00",
+    "distance_m": 72.3,
+    "geometry": "ioulEaijlXp@]FxA",
+    "route_id": null,
+    "route_name": null,
+    "agency_id": null,
+    "trip_id": null,
+    "from_municipality_code": null,
+    "to_municipality_code": null,
+    "fare_yen": null,
+    "fare_estimated": false,
+    "fare_parts": [],
+    "fare_with_previous": false,
+    "elevation_profile": [
+     [
+      0.0,
+      130.27
+     ],
+     [
+      8.8,
+      128.67
+     ],
+     [
+      18.8,
+      126.88
+     ],
+     [
+      31.1,
+      125.1
+     ],
+     [
+      41.1,
+      125.27
+     ],
+     [
+      51.1,
+      125.36
+     ],
+     [
+      61.1,
+      125.46
+     ],
+     [
+      71.1,
+      125.56
+     ],
+     [
+      72.3,
+      125.57
+     ]
+    ],
+    "engine_slope_seconds": 10.0
+   },
+   {
+    "id": "e2-super-1-20270120-ret-0",
+    "mode": "WALK",
+    "from_name": "架空マート駅前店",
+    "to_name": "架空町本町1-2（SAMPLE）",
+    "from_stop_id": null,
+    "to_stop_id": null,
+    "start_time": "2027-01-20T09:40:00+09:00",
+    "end_time": "2027-01-20T09:42:11+09:00",
+    "distance_m": 72.3,
+    "geometry": "omulEegjlXGyAq@\\",
+    "route_id": null,
+    "route_name": null,
+    "agency_id": null,
+    "trip_id": null,
+    "from_municipality_code": null,
+    "to_municipality_code": null,
+    "fare_yen": null,
+    "fare_estimated": false,
+    "fare_parts": [],
+    "fare_with_previous": false,
+    "elevation_profile": [
+     [
+      0.0,
+      125.58
+     ],
+     [
+      9.7,
+      125.48
+     ],
+     [
+      19.7,
+      125.38
+     ],
+     [
+      29.7,
+      125.28
+     ],
+     [
+      41.2,
+      125.1
+     ],
+     [
+      51.2,
+      126.52
+     ],
+     [
+      61.2,
+      128.23
+     ],
+     [
+      71.2,
+      130.25
+     ],
+     [
+      72.3,
+      130.27
+     ]
+    ],
+    "engine_slope_seconds": 23.0
+   },
+   {
+    "id": "e2-super-1-20270124-out-0",
+    "mode": "WALK",
+    "from_name": "架空町本町1-2（SAMPLE）",
+    "to_name": "架空マート駅前店",
+    "from_stop_id": null,
+    "to_stop_id": null,
+    "start_time": "2027-01-24T08:58:37+09:00",
+    "end_time": "2027-01-24T09:00:00+09:00",
+    "distance_m": 72.3,
+    "geometry": "ioulEaijlXp@]FxA",
+    "route_id": null,
+    "route_name": null,
+    "agency_id": null,
+    "trip_id": null,
+    "from_municipality_code": null,
+    "to_municipality_code": null,
+    "fare_yen": null,
+    "fare_estimated": false,
+    "fare_parts": [],
+    "fare_with_previous": false,
+    "elevation_profile": [
+     [
+      0.0,
+      130.27
+     ],
+     [
+      8.8,
+      128.67
+     ],
+     [
+      18.8,
+      126.88
+     ],
+     [
+      31.1,
+      125.1
+     ],
+     [
+      41.1,
+      125.27
+     ],
+     [
+      51.1,
+      125.36
+     ],
+     [
+      61.1,
+      125.46
+     ],
+     [
+      71.1,
+      125.56
+     ],
+     [
+      72.3,
+      125.57
+     ]
+    ],
+    "engine_slope_seconds": 10.0
+   },
+   {
+    "id": "e2-super-1-20270124-ret-0",
+    "mode": "WALK",
+    "from_name": "架空マート駅前店",
+    "to_name": "架空町本町1-2（SAMPLE）",
+    "from_stop_id": null,
+    "to_stop_id": null,
+    "start_time": "2027-01-24T09:40:00+09:00",
+    "end_time": "2027-01-24T09:42:11+09:00",
+    "distance_m": 72.3,
+    "geometry": "omulEegjlXGyAq@\\",
+    "route_id": null,
+    "route_name": null,
+    "agency_id": null,
+    "trip_id": null,
+    "from_municipality_code": null,
+    "to_municipality_code": null,
+    "fare_yen": null,
+    "fare_estimated": false,
+    "fare_parts": [],
+    "fare_with_previous": false,
+    "elevation_profile": [
+     [
+      0.0,
+      125.58
+     ],
+     [
+      9.7,
+      125.48
+     ],
+     [
+      19.7,
+      125.38
+     ],
+     [
+      29.7,
+      125.28
+     ],
+     [
+      41.2,
+      125.1
+     ],
+     [
+      51.2,
+      126.52
+     ],
+     [
+      61.2,
+      128.23
+     ],
+     [
+      71.2,
+      130.25
+     ],
+     [
+      72.3,
+      130.27
+     ]
+    ],
+    "engine_slope_seconds": 23.0
+   },
+   {
+    "id": "e3-clinic-1-20270118-out-0",
+    "mode": "WALK",
+    "from_name": "架空町本町1-2（SAMPLE）",
+    "to_name": "架空なかまち診療所",
+    "from_stop_id": null,
+    "to_stop_id": null,
+    "start_time": "2027-01-18T14:52:42+09:00",
+    "end_time": "2027-01-18T15:01:17+09:00",
+    "distance_m": 444.2,
+    "geometry": "ioulEaijlXp@]RnFHnPgAW",
+    "route_id": null,
+    "route_name": null,
+    "agency_id": null,
+    "trip_id": null,
+    "from_municipality_code": null,
+    "to_municipality_code": null,
+    "fare_yen": null,
+    "fare_estimated": false,
+    "fare_parts": [],
+    "fare_with_previous": false,
+    "elevation_profile": [
+     [
+      0.0,
+      130.27
+     ],
+     [
+      8.8,
+      128.67
+     ],
+     [
+      18.8,
+      126.88
+     ],
+     [
+      31.1,
+      125.1
+     ],
+     [
+      41.1,
+      125.27
+     ],
+     [
+      51.1,
+      125.36
+     ],
+     [
+      61.1,
+      125.46
+     ],
+     [
+      71.1,
+      125.56
+     ],
+     [
+      81.1,
+      125.63
+     ],
+     [
+      91.1,
+      125.67
+     ],
+     [
+      101.1,
+      125.71
+     ],
+     [
+      111.1,
+      125.72
+     ],
+     [
+      121.1,
+      125.81
+     ],
+     [
+      131.1,
+      125.81
+     ],
+     [
+      142.6,
+      125.83
+     ],
+     [
+      152.6,
+      125.89
+     ],
+     [
+      162.6,
+      125.91
+     ],
+     [
+      172.6,
+      125.95
+     ],
+     [
+      182.6,
+      125.91
+     ],
+     [
+      192.6,
+      125.84
+     ],
+     [
+      202.6,
+      125.8
+     ],
+     [
+      212.6,
+      125.72
+     ],
+     [
+      222.6,
+      125.63
+     ],
+     [
+      232.6,
+      125.52
+     ],
+     [
+      242.6,
+      125.4
+     ],
+     [
+      252.6,
+      125.27
+     ],
+     [
+      262.6,
+      125.05
+     ],
+     [
+      272.6,
+      124.93
+     ],
+     [
+      282.6,
+      124.75
+     ],
+     [
+      292.6,
+      124.54
+     ],
+     [
+      302.6,
+      124.39
+     ],
+     [
+      312.6,
+      124.19
+     ],
+     [
+      322.6,
+      124.0
+     ],
+     [
+      332.6,
+      123.79
+     ],
+     [
+      342.6,
+      123.62
+     ],
+     [
+      352.6,
+      123.42
+     ],
+     [
+      362.6,
+      123.25
+     ],
+     [
+      372.6,
+      123.06
+     ],
+     [
+      382.6,
+      122.91
+     ],
+     [
+      392.6,
+      122.79
+     ],
+     [
+      401.7,
+      122.67
+     ],
+     [
+      411.7,
+      123.09
+     ],
+     [
+      421.7,
+      124.05
+     ],
+     [
+      431.7,
+      125.47
+     ],
+     [
+      441.7,
+      127.25
+     ],
+     [
+      444.2,
+      127.76
+     ]
+    ],
+    "engine_slope_seconds": 23.0
+   },
+   {
+    "id": "e3-clinic-1-20270118-ret-0",
+    "mode": "WALK",
+    "from_name": "架空なかまち診療所",
+    "to_name": "中町",
+    "from_stop_id": null,
+    "to_stop_id": "S02",
+    "start_time": "2027-01-18T16:01:17+09:00",
+    "end_time": "2027-01-18T16:02:00+09:00",
+    "distance_m": 42.5,
+    "geometry": "aoulEwqilXfAV??",
+    "route_id": null,
+    "route_name": null,
+    "agency_id": null,
+    "trip_id": null,
+    "from_municipality_code": null,
+    "to_municipality_code": null,
+    "fare_yen": null,
+    "fare_estimated": false,
+    "fare_parts": [],
+    "fare_with_previous": false,
+    "elevation_profile": [
+     [
+      0.0,
+      127.76
+     ],
+     [
+      5.1,
+      126.77
+     ],
+     [
+      15.1,
+      125.08
+     ],
+     [
+      25.1,
+      123.81
+     ],
+     [
+      35.1,
+      122.96
+     ],
+     [
+      42.5,
+      122.67
+     ]
+    ],
+    "engine_slope_seconds": 4.0
+   },
+   {
+    "id": "e3-clinic-1-20270118-ret-1",
+    "mode": "BUS",
+    "from_name": "中町",
+    "to_name": "架空町駅前",
+    "from_stop_id": "S02",
+    "to_stop_id": "S04",
+    "start_time": "2027-01-18T16:02:00+09:00",
+    "end_time": "2027-01-18T16:05:00+09:00",
+    "distance_m": 370.0,
+    "geometry": "ylulE_qilXIoPSoF",
+    "route_id": "R1",
+    "route_name": "1 架空町線（SAMPLE）",
+    "agency_id": "sample-bus",
+    "trip_id": "R1-WEEKDAY-0-07",
+    "from_municipality_code": null,
+    "to_municipality_code": null,
+    "fare_yen": 200,
+    "fare_estimated": false,
+    "fare_parts": [],
+    "fare_with_previous": false,
+    "elevation_profile": null,
+    "engine_slope_seconds": 0.0
+   },
+   {
+    "id": "e3-clinic-1-20270118-ret-2",
+    "mode": "WALK",
+    "from_name": "架空町駅前",
+    "to_name": "架空町本町1-2（SAMPLE）",
+    "from_stop_id": "S04",
+    "to_stop_id": null,
+    "start_time": "2027-01-18T16:05:00+09:00",
+    "end_time": "2027-01-18T16:06:24+09:00",
+    "distance_m": 31.1,
+    "geometry": "wmulE_jjlX??q@\\",
+    "route_id": null,
+    "route_name": null,
+    "agency_id": null,
+    "trip_id": null,
+    "from_municipality_code": null,
+    "to_municipality_code": null,
+    "fare_yen": null,
+    "fare_estimated": false,
+    "fare_parts": [],
+    "fare_with_previous": false,
+    "elevation_profile": [
+     [
+      0.0,
+      125.1
+     ],
+     [
+      10.0,
+      126.52
+     ],
+     [
+      20.0,
+      128.23
+     ],
+     [
+      30.0,
+      130.25
+     ],
+     [
+      31.1,
+      130.27
+     ]
+    ],
+    "engine_slope_seconds": 25.0
+   },
+   {
+    "id": "e1-hosp-1-20270118-out-0",
+    "mode": "WALK",
+    "from_name": "架空町本町1-2（SAMPLE）",
+    "to_name": "架空町中央病院",
+    "from_stop_id": null,
+    "to_stop_id": null,
+    "start_time": "2027-01-18T08:28:32+09:00",
+    "end_time": "2027-01-18T08:31:58+09:00",
+    "distance_m": 202.5,
+    "geometry": "ioulEaijlXp@]z@gJ?A",
+    "route_id": null,
+    "route_name": null,
+    "agency_id": null,
+    "trip_id": null,
+    "from_municipality_code": null,
+    "to_municipality_code": null,
+    "fare_yen": null,
+    "fare_estimated": false,
+    "fare_parts": [],
+    "fare_with_previous": false,
+    "elevation_profile": [
+     [
+      0.0,
+      130.27
+     ],
+     [
+      8.8,
+      128.67
+     ],
+     [
+      18.8,
+      126.88
+     ],
+     [
+      31.1,
+      125.1
+     ],
+     [
+      41.1,
+      124.68
+     ],
+     [
+      51.1,
+      124.25
+     ],
+     [
+      61.1,
+      123.81
+     ],
+     [
+      71.1,
+      123.43
+     ],
+     [
+      81.1,
+      123.13
+     ],
+     [
+      91.1,
+      122.83
+     ],
+     [
+      101.1,
+      122.53
+     ],
+     [
+      111.1,
+      122.27
+     ],
+     [
+      121.1,
+      122.02
+     ],
+     [
+      131.1,
+      121.8
+     ],
+     [
+      141.1,
+      121.69
+     ],
+     [
+      151.1,
+      121.59
+     ],
+     [
+      161.1,
+      121.46
+     ],
+     [
+      171.1,
+      121.38
+     ],
+     [
+      181.1,
+      121.31
+     ],
+     [
+      191.1,
+      121.3
+     ],
+     [
+      200.9,
+      121.3
+     ],
+     [
+      202.5,
+      121.25
+     ]
+    ],
+    "engine_slope_seconds": -5.0
+   },
+   {
+    "id": "e1-hosp-1-20270118-ret-0",
+    "mode": "WALK",
+    "from_name": "架空町中央病院",
+    "to_name": "病院前",
+    "from_stop_id": null,
+    "to_stop_id": "S05",
+    "start_time": "2027-01-18T10:31:58+09:00",
+    "end_time": "2027-01-18T10:32:00+09:00",
+    "distance_m": 1.6,
+    "geometry": "{kulEiujlX?@??",
+    "route_id": null,
+    "route_name": null,
+    "agency_id": null,
+    "trip_id": null,
+    "from_municipality_code": null,
+    "to_municipality_code": null,
+    "fare_yen": null,
+    "fare_estimated": false,
+    "fare_parts": [],
+    "fare_with_previous": false,
+    "elevation_profile": [
+     [
+      0.0,
+      121.26
+     ],
+     [
+      1.6,
+      121.3
+     ]
+    ],
+    "engine_slope_seconds": 0.0
+   },
+   {
+    "id": "e1-hosp-1-20270118-ret-1",
+    "mode": "BUS",
+    "from_name": "病院前",
+    "to_name": "架空町駅前",
+    "from_stop_id": "S05",
+    "to_stop_id": "S04",
+    "start_time": "2027-01-18T10:32:00+09:00",
+    "end_time": "2027-01-18T10:33:00+09:00",
+    "distance_m": 169.0,
+    "geometry": "{kulEgujlX{@fJ",
+    "route_id": "R1",
+    "route_name": "1 架空町線（SAMPLE）",
+    "agency_id": "sample-bus",
+    "trip_id": "R1-WEEKDAY-1-03",
+    "from_municipality_code": null,
+    "to_municipality_code": null,
+    "fare_yen": 200,
+    "fare_estimated": false,
+    "fare_parts": [],
+    "fare_with_previous": false,
+    "elevation_profile": null,
+    "engine_slope_seconds": 0.0
+   },
+   {
+    "id": "e1-hosp-1-20270118-ret-2",
+    "mode": "WALK",
+    "from_name": "架空町駅前",
+    "to_name": "架空町本町1-2（SAMPLE）",
+    "from_stop_id": "S04",
+    "to_stop_id": null,
+    "start_time": "2027-01-18T10:33:00+09:00",
+    "end_time": "2027-01-18T10:34:24+09:00",
+    "distance_m": 31.1,
+    "geometry": "wmulE_jjlX??q@\\",
+    "route_id": null,
+    "route_name": null,
+    "agency_id": null,
+    "trip_id": null,
+    "from_municipality_code": null,
+    "to_municipality_code": null,
+    "fare_yen": null,
+    "fare_estimated": false,
+    "fare_parts": [],
+    "fare_with_previous": false,
+    "elevation_profile": [
+     [
+      0.0,
+      125.1
+     ],
+     [
+      10.0,
+      126.52
+     ],
+     [
+      20.0,
+      128.23
+     ],
+     [
+      30.0,
+      130.25
+     ],
+     [
+      31.1,
+      130.27
+     ]
+    ],
+    "engine_slope_seconds": 25.0
+   },
+   {
+    "id": "e1-hosp-1-20270120-out-0",
+    "mode": "WALK",
+    "from_name": "架空町本町1-2（SAMPLE）",
+    "to_name": "架空町中央病院",
+    "from_stop_id": null,
+    "to_stop_id": null,
+    "start_time": "2027-01-20T08:28:32+09:00",
+    "end_time": "2027-01-20T08:31:58+09:00",
+    "distance_m": 202.5,
+    "geometry": "ioulEaijlXp@]z@gJ?A",
+    "route_id": null,
+    "route_name": null,
+    "agency_id": null,
+    "trip_id": null,
+    "from_municipality_code": null,
+    "to_municipality_code": null,
+    "fare_yen": null,
+    "fare_estimated": false,
+    "fare_parts": [],
+    "fare_with_previous": false,
+    "elevation_profile": [
+     [
+      0.0,
+      130.27
+     ],
+     [
+      8.8,
+      128.67
+     ],
+     [
+      18.8,
+      126.88
+     ],
+     [
+      31.1,
+      125.1
+     ],
+     [
+      41.1,
+      124.68
+     ],
+     [
+      51.1,
+      124.25
+     ],
+     [
+      61.1,
+      123.81
+     ],
+     [
+      71.1,
+      123.43
+     ],
+     [
+      81.1,
+      123.13
+     ],
+     [
+      91.1,
+      122.83
+     ],
+     [
+      101.1,
+      122.53
+     ],
+     [
+      111.1,
+      122.27
+     ],
+     [
+      121.1,
+      122.02
+     ],
+     [
+      131.1,
+      121.8
+     ],
+     [
+      141.1,
+      121.69
+     ],
+     [
+      151.1,
+      121.59
+     ],
+     [
+      161.1,
+      121.46
+     ],
+     [
+      171.1,
+      121.38
+     ],
+     [
+      181.1,
+      121.31
+     ],
+     [
+      191.1,
+      121.3
+     ],
+     [
+      200.9,
+      121.3
+     ],
+     [
+      202.5,
+      121.25
+     ]
+    ],
+    "engine_slope_seconds": -5.0
+   },
+   {
+    "id": "e1-hosp-1-20270120-ret-0",
+    "mode": "WALK",
+    "from_name": "架空町中央病院",
+    "to_name": "病院前",
+    "from_stop_id": null,
+    "to_stop_id": "S05",
+    "start_time": "2027-01-20T10:31:58+09:00",
+    "end_time": "2027-01-20T10:32:00+09:00",
+    "distance_m": 1.6,
+    "geometry": "{kulEiujlX?@??",
+    "route_id": null,
+    "route_name": null,
+    "agency_id": null,
+    "trip_id": null,
+    "from_municipality_code": null,
+    "to_municipality_code": null,
+    "fare_yen": null,
+    "fare_estimated": false,
+    "fare_parts": [],
+    "fare_with_previous": false,
+    "elevation_profile": [
+     [
+      0.0,
+      121.26
+     ],
+     [
+      1.6,
+      121.3
+     ]
+    ],
+    "engine_slope_seconds": 0.0
+   },
+   {
+    "id": "e1-hosp-1-20270120-ret-1",
+    "mode": "BUS",
+    "from_name": "病院前",
+    "to_name": "架空町駅前",
+    "from_stop_id": "S05",
+    "to_stop_id": "S04",
+    "start_time": "2027-01-20T10:32:00+09:00",
+    "end_time": "2027-01-20T10:33:00+09:00",
+    "distance_m": 169.0,
+    "geometry": "{kulEgujlX{@fJ",
+    "route_id": "R1",
+    "route_name": "1 架空町線（SAMPLE）",
+    "agency_id": "sample-bus",
+    "trip_id": "R1-WEEKDAY-1-03",
+    "from_municipality_code": null,
+    "to_municipality_code": null,
+    "fare_yen": 200,
+    "fare_estimated": false,
+    "fare_parts": [],
+    "fare_with_previous": false,
+    "elevation_profile": null,
+    "engine_slope_seconds": 0.0
+   },
+   {
+    "id": "e1-hosp-1-20270120-ret-2",
+    "mode": "WALK",
+    "from_name": "架空町駅前",
+    "to_name": "架空町本町1-2（SAMPLE）",
+    "from_stop_id": "S04",
+    "to_stop_id": null,
+    "start_time": "2027-01-20T10:33:00+09:00",
+    "end_time": "2027-01-20T10:34:24+09:00",
+    "distance_m": 31.1,
+    "geometry": "wmulE_jjlX??q@\\",
+    "route_id": null,
+    "route_name": null,
+    "agency_id": null,
+    "trip_id": null,
+    "from_municipality_code": null,
+    "to_municipality_code": null,
+    "fare_yen": null,
+    "fare_estimated": false,
+    "fare_parts": [],
+    "fare_with_previous": false,
+    "elevation_profile": [
+     [
+      0.0,
+      125.1
+     ],
+     [
+      10.0,
+      126.52
+     ],
+     [
+      20.0,
+      128.23
+     ],
+     [
+      30.0,
+      130.25
+     ],
+     [
+      31.1,
+      130.27
+     ]
+    ],
+    "engine_slope_seconds": 25.0
+   },
+   {
+    "id": "e1-hosp-1-20270121-out-0",
+    "mode": "WALK",
+    "from_name": "架空町本町1-2（SAMPLE）",
+    "to_name": "架空町中央病院",
+    "from_stop_id": null,
+    "to_stop_id": null,
+    "start_time": "2027-01-21T08:28:32+09:00",
+    "end_time": "2027-01-21T08:31:58+09:00",
+    "distance_m": 202.5,
+    "geometry": "ioulEaijlXp@]z@gJ?A",
+    "route_id": null,
+    "route_name": null,
+    "agency_id": null,
+    "trip_id": null,
+    "from_municipality_code": null,
+    "to_municipality_code": null,
+    "fare_yen": null,
+    "fare_estimated": false,
+    "fare_parts": [],
+    "fare_with_previous": false,
+    "elevation_profile": [
+     [
+      0.0,
+      130.27
+     ],
+     [
+      8.8,
+      128.67
+     ],
+     [
+      18.8,
+      126.88
+     ],
+     [
+      31.1,
+      125.1
+     ],
+     [
+      41.1,
+      124.68
+     ],
+     [
+      51.1,
+      124.25
+     ],
+     [
+      61.1,
+      123.81
+     ],
+     [
+      71.1,
+      123.43
+     ],
+     [
+      81.1,
+      123.13
+     ],
+     [
+      91.1,
+      122.83
+     ],
+     [
+      101.1,
+      122.53
+     ],
+     [
+      111.1,
+      122.27
+     ],
+     [
+      121.1,
+      122.02
+     ],
+     [
+      131.1,
+      121.8
+     ],
+     [
+      141.1,
+      121.69
+     ],
+     [
+      151.1,
+      121.59
+     ],
+     [
+      161.1,
+      121.46
+     ],
+     [
+      171.1,
+      121.38
+     ],
+     [
+      181.1,
+      121.31
+     ],
+     [
+      191.1,
+      121.3
+     ],
+     [
+      200.9,
+      121.3
+     ],
+     [
+      202.5,
+      121.25
+     ]
+    ],
+    "engine_slope_seconds": -5.0
+   },
+   {
+    "id": "e1-hosp-1-20270121-ret-0",
+    "mode": "WALK",
+    "from_name": "架空町中央病院",
+    "to_name": "病院前",
+    "from_stop_id": null,
+    "to_stop_id": "S05",
+    "start_time": "2027-01-21T10:31:58+09:00",
+    "end_time": "2027-01-21T10:32:00+09:00",
+    "distance_m": 1.6,
+    "geometry": "{kulEiujlX?@??",
+    "route_id": null,
+    "route_name": null,
+    "agency_id": null,
+    "trip_id": null,
+    "from_municipality_code": null,
+    "to_municipality_code": null,
+    "fare_yen": null,
+    "fare_estimated": false,
+    "fare_parts": [],
+    "fare_with_previous": false,
+    "elevation_profile": [
+     [
+      0.0,
+      121.26
+     ],
+     [
+      1.6,
+      121.3
+     ]
+    ],
+    "engine_slope_seconds": 0.0
+   },
+   {
+    "id": "e1-hosp-1-20270121-ret-1",
+    "mode": "BUS",
+    "from_name": "病院前",
+    "to_name": "架空町駅前",
+    "from_stop_id": "S05",
+    "to_stop_id": "S04",
+    "start_time": "2027-01-21T10:32:00+09:00",
+    "end_time": "2027-01-21T10:33:00+09:00",
+    "distance_m": 169.0,
+    "geometry": "{kulEgujlX{@fJ",
+    "route_id": "R1",
+    "route_name": "1 架空町線（SAMPLE）",
+    "agency_id": "sample-bus",
+    "trip_id": "R1-WEEKDAY-1-03",
+    "from_municipality_code": null,
+    "to_municipality_code": null,
+    "fare_yen": 200,
+    "fare_estimated": false,
+    "fare_parts": [],
+    "fare_with_previous": false,
+    "elevation_profile": null,
+    "engine_slope_seconds": 0.0
+   },
+   {
+    "id": "e1-hosp-1-20270121-ret-2",
+    "mode": "WALK",
+    "from_name": "架空町駅前",
+    "to_name": "架空町本町1-2（SAMPLE）",
+    "from_stop_id": "S04",
+    "to_stop_id": null,
+    "start_time": "2027-01-21T10:33:00+09:00",
+    "end_time": "2027-01-21T10:34:24+09:00",
+    "distance_m": 31.1,
+    "geometry": "wmulE_jjlX??q@\\",
+    "route_id": null,
+    "route_name": null,
+    "agency_id": null,
+    "trip_id": null,
+    "from_municipality_code": null,
+    "to_municipality_code": null,
+    "fare_yen": null,
+    "fare_estimated": false,
+    "fare_parts": [],
+    "fare_with_previous": false,
+    "elevation_profile": [
+     [
+      0.0,
+      125.1
+     ],
+     [
+      10.0,
+      126.52
+     ],
+     [
+      20.0,
+      128.23
+     ],
+     [
+      30.0,
+      130.25
+     ],
+     [
+      31.1,
+      130.27
+     ]
+    ],
+    "engine_slope_seconds": 25.0
+   },
+   {
+    "id": "e1-hosp-1-20270122-out-0",
+    "mode": "WALK",
+    "from_name": "架空町本町1-2（SAMPLE）",
+    "to_name": "架空町中央病院",
+    "from_stop_id": null,
+    "to_stop_id": null,
+    "start_time": "2027-01-22T08:28:32+09:00",
+    "end_time": "2027-01-22T08:31:58+09:00",
+    "distance_m": 202.5,
+    "geometry": "ioulEaijlXp@]z@gJ?A",
+    "route_id": null,
+    "route_name": null,
+    "agency_id": null,
+    "trip_id": null,
+    "from_municipality_code": null,
+    "to_municipality_code": null,
+    "fare_yen": null,
+    "fare_estimated": false,
+    "fare_parts": [],
+    "fare_with_previous": false,
+    "elevation_profile": [
+     [
+      0.0,
+      130.27
+     ],
+     [
+      8.8,
+      128.67
+     ],
+     [
+      18.8,
+      126.88
+     ],
+     [
+      31.1,
+      125.1
+     ],
+     [
+      41.1,
+      124.68
+     ],
+     [
+      51.1,
+      124.25
+     ],
+     [
+      61.1,
+      123.81
+     ],
+     [
+      71.1,
+      123.43
+     ],
+     [
+      81.1,
+      123.13
+     ],
+     [
+      91.1,
+      122.83
+     ],
+     [
+      101.1,
+      122.53
+     ],
+     [
+      111.1,
+      122.27
+     ],
+     [
+      121.1,
+      122.02
+     ],
+     [
+      131.1,
+      121.8
+     ],
+     [
+      141.1,
+      121.69
+     ],
+     [
+      151.1,
+      121.59
+     ],
+     [
+      161.1,
+      121.46
+     ],
+     [
+      171.1,
+      121.38
+     ],
+     [
+      181.1,
+      121.31
+     ],
+     [
+      191.1,
+      121.3
+     ],
+     [
+      200.9,
+      121.3
+     ],
+     [
+      202.5,
+      121.25
+     ]
+    ],
+    "engine_slope_seconds": -5.0
+   },
+   {
+    "id": "e1-hosp-1-20270122-ret-0",
+    "mode": "WALK",
+    "from_name": "架空町中央病院",
+    "to_name": "病院前",
+    "from_stop_id": null,
+    "to_stop_id": "S05",
+    "start_time": "2027-01-22T10:31:58+09:00",
+    "end_time": "2027-01-22T10:32:00+09:00",
+    "distance_m": 1.6,
+    "geometry": "{kulEiujlX?@??",
+    "route_id": null,
+    "route_name": null,
+    "agency_id": null,
+    "trip_id": null,
+    "from_municipality_code": null,
+    "to_municipality_code": null,
+    "fare_yen": null,
+    "fare_estimated": false,
+    "fare_parts": [],
+    "fare_with_previous": false,
+    "elevation_profile": [
+     [
+      0.0,
+      121.26
+     ],
+     [
+      1.6,
+      121.3
+     ]
+    ],
+    "engine_slope_seconds": 0.0
+   },
+   {
+    "id": "e1-hosp-1-20270122-ret-1",
+    "mode": "BUS",
+    "from_name": "病院前",
+    "to_name": "架空町駅前",
+    "from_stop_id": "S05",
+    "to_stop_id": "S04",
+    "start_time": "2027-01-22T10:32:00+09:00",
+    "end_time": "2027-01-22T10:33:00+09:00",
+    "distance_m": 169.0,
+    "geometry": "{kulEgujlX{@fJ",
+    "route_id": "R1",
+    "route_name": "1 架空町線（SAMPLE）",
+    "agency_id": "sample-bus",
+    "trip_id": "R1-WEEKDAY-1-03",
+    "from_municipality_code": null,
+    "to_municipality_code": null,
+    "fare_yen": 200,
+    "fare_estimated": false,
+    "fare_parts": [],
+    "fare_with_previous": false,
+    "elevation_profile": null,
+    "engine_slope_seconds": 0.0
+   },
+   {
+    "id": "e1-hosp-1-20270122-ret-2",
+    "mode": "WALK",
+    "from_name": "架空町駅前",
+    "to_name": "架空町本町1-2（SAMPLE）",
+    "from_stop_id": "S04",
+    "to_stop_id": null,
+    "start_time": "2027-01-22T10:33:00+09:00",
+    "end_time": "2027-01-22T10:34:24+09:00",
+    "distance_m": 31.1,
+    "geometry": "wmulE_jjlX??q@\\",
+    "route_id": null,
+    "route_name": null,
+    "agency_id": null,
+    "trip_id": null,
+    "from_municipality_code": null,
+    "to_municipality_code": null,
+    "fare_yen": null,
+    "fare_estimated": false,
+    "fare_parts": [],
+    "fare_with_previous": false,
+    "elevation_profile": [
+     [
+      0.0,
+      125.1
+     ],
+     [
+      10.0,
+      126.52
+     ],
+     [
+      20.0,
+      128.23
+     ],
+     [
+      30.0,
+      130.25
+     ],
+     [
+      31.1,
+      130.27
+     ]
+    ],
+    "engine_slope_seconds": 25.0
+   },
+   {
+    "id": "e1-hosp-1-20270123-out-0",
+    "mode": "WALK",
+    "from_name": "架空町本町1-2（SAMPLE）",
+    "to_name": "架空町駅前",
+    "from_stop_id": null,
+    "to_stop_id": "S04",
+    "start_time": "2027-01-23T08:34:28+09:00",
+    "end_time": "2027-01-23T08:35:00+09:00",
+    "distance_m": 31.1,
+    "geometry": "ioulEaijlXp@]??",
+    "route_id": null,
+    "route_name": null,
+    "agency_id": null,
+    "trip_id": null,
+    "from_municipality_code": null,
+    "to_municipality_code": null,
+    "fare_yen": null,
+    "fare_estimated": false,
+    "fare_parts": [],
+    "fare_with_previous": false,
+    "elevation_profile": [
+     [
+      0.0,
+      130.27
+     ],
+     [
+      8.8,
+      128.67
+     ],
+     [
+      18.8,
+      126.88
+     ],
+     [
+      31.1,
+      125.1
+     ]
+    ],
+    "engine_slope_seconds": 8.0
+   },
+   {
+    "id": "e1-hosp-1-20270123-out-1",
+    "mode": "BUS",
+    "from_name": "架空町駅前",
+    "to_name": "病院前",
+    "from_stop_id": "S04",
+    "to_stop_id": "S05",
+    "start_time": "2027-01-23T08:35:00+09:00",
+    "end_time": "2027-01-23T08:36:00+09:00",
+    "distance_m": 170.0,
+    "geometry": "wmulE_jjlXz@gJ",
+    "route_id": "R1",
+    "route_name": "1 架空町線（SAMPLE）",
+    "agency_id": "sample-bus",
+    "trip_id": "R1-WEEKEND-0-01",
+    "from_municipality_code": null,
+    "to_municipality_code": null,
+    "fare_yen": 200,
+    "fare_estimated": false,
+    "fare_parts": [],
+    "fare_with_previous": false,
+    "elevation_profile": null,
+    "engine_slope_seconds": 0.0
+   },
+   {
+    "id": "e1-hosp-1-20270123-out-2",
+    "mode": "WALK",
+    "from_name": "病院前",
+    "to_name": "架空町中央病院",
+    "from_stop_id": "S05",
+    "to_stop_id": null,
+    "start_time": "2027-01-23T08:36:00+09:00",
+    "end_time": "2027-01-23T08:36:02+09:00",
+    "distance_m": 1.6,
+    "geometry": "{kulEgujlX???A",
+    "route_id": null,
+    "route_name": null,
+    "agency_id": null,
+    "trip_id": null,
+    "from_municipality_code": null,
+    "to_municipality_code": null,
+    "fare_yen": null,
+    "fare_estimated": false,
+    "fare_parts": [],
+    "fare_with_previous": false,
+    "elevation_profile": [
+     [
+      0.0,
+      121.3
+     ],
+     [
+      1.6,
+      121.25
+     ]
+    ],
+    "engine_slope_seconds": 0.0
+   },
+   {
+    "id": "e1-hosp-1-20270123-ret-0",
+    "mode": "WALK",
+    "from_name": "架空町中央病院",
+    "to_name": "架空町本町1-2（SAMPLE）",
+    "from_stop_id": null,
+    "to_stop_id": null,
+    "start_time": "2027-01-23T10:36:02+09:00",
+    "end_time": "2027-01-23T10:40:57+09:00",
+    "distance_m": 202.5,
+    "geometry": "{kulEiujlX?@{@fJq@\\",
+    "route_id": null,
+    "route_name": null,
+    "agency_id": null,
+    "trip_id": null,
+    "from_municipality_code": null,
+    "to_municipality_code": null,
+    "fare_yen": null,
+    "fare_estimated": false,
+    "fare_parts": [],
+    "fare_with_previous": false,
+    "elevation_profile": [
+     [
+      0.0,
+      121.26
+     ],
+     [
+      1.6,
+      121.3
+     ],
+     [
+      13.2,
+      121.3
+     ],
+     [
+      23.2,
+      121.31
+     ],
+     [
+      33.2,
+      121.38
+     ],
+     [
+      43.2,
+      121.46
+     ],
+     [
+      53.2,
+      121.59
+     ],
+     [
+      63.2,
+      121.69
+     ],
+     [
+      73.2,
+      121.8
+     ],
+     [
+      83.2,
+      122.03
+     ],
+     [
+      93.2,
+      122.27
+     ],
+     [
+      103.2,
+      122.54
+     ],
+     [
+      113.2,
+      122.84
+     ],
+     [
+      123.2,
+      123.14
+     ],
+     [
+      133.2,
+      123.43
+     ],
+     [
+      143.2,
+      123.82
+     ],
+     [
+      153.2,
+      124.26
+     ],
+     [
+      163.2,
+      124.68
+     ],
+     [
+      173.0,
+      125.1
+     ],
+     [
+      181.4,
+      126.52
+     ],
+     [
+      191.4,
+      128.23
+     ],
+     [
+      201.4,
+      130.25
+     ],
+     [
+      202.5,
+      130.27
+     ]
+    ],
+    "engine_slope_seconds": 40.0
+   },
+   {
+    "id": "e2-super-1-20270118-out-0",
+    "mode": "WALK",
+    "from_name": "架空町本町1-2（SAMPLE）",
+    "to_name": "架空マート駅前店",
+    "from_stop_id": null,
+    "to_stop_id": null,
+    "start_time": "2027-01-18T08:58:37+09:00",
+    "end_time": "2027-01-18T09:00:00+09:00",
+    "distance_m": 72.3,
+    "geometry": "ioulEaijlXp@]FxA",
+    "route_id": null,
+    "route_name": null,
+    "agency_id": null,
+    "trip_id": null,
+    "from_municipality_code": null,
+    "to_municipality_code": null,
+    "fare_yen": null,
+    "fare_estimated": false,
+    "fare_parts": [],
+    "fare_with_previous": false,
+    "elevation_profile": [
+     [
+      0.0,
+      130.27
+     ],
+     [
+      8.8,
+      128.67
+     ],
+     [
+      18.8,
+      126.88
+     ],
+     [
+      31.1,
+      125.1
+     ],
+     [
+      41.1,
+      125.27
+     ],
+     [
+      51.1,
+      125.36
+     ],
+     [
+      61.1,
+      125.46
+     ],
+     [
+      71.1,
+      125.56
+     ],
+     [
+      72.3,
+      125.57
+     ]
+    ],
+    "engine_slope_seconds": 10.0
+   },
+   {
+    "id": "e2-super-1-20270118-ret-0",
+    "mode": "WALK",
+    "from_name": "架空マート駅前店",
+    "to_name": "架空町本町1-2（SAMPLE）",
+    "from_stop_id": null,
+    "to_stop_id": null,
+    "start_time": "2027-01-18T09:40:00+09:00",
+    "end_time": "2027-01-18T09:42:11+09:00",
+    "distance_m": 72.3,
+    "geometry": "omulEegjlXGyAq@\\",
+    "route_id": null,
+    "route_name": null,
+    "agency_id": null,
+    "trip_id": null,
+    "from_municipality_code": null,
+    "to_municipality_code": null,
+    "fare_yen": null,
+    "fare_estimated": false,
+    "fare_parts": [],
+    "fare_with_previous": false,
+    "elevation_profile": [
+     [
+      0.0,
+      125.58
+     ],
+     [
+      9.7,
+      125.48
+     ],
+     [
+      19.7,
+      125.38
+     ],
+     [
+      29.7,
+      125.28
+     ],
+     [
+      41.2,
+      125.1
+     ],
+     [
+      51.2,
+      126.52
+     ],
+     [
+      61.2,
+      128.23
+     ],
+     [
+      71.2,
+      130.25
+     ],
+     [
+      72.3,
+      130.27
+     ]
+    ],
+    "engine_slope_seconds": 23.0
+   },
+   {
+    "id": "e2-super-1-20270119-out-0",
+    "mode": "WALK",
+    "from_name": "架空町本町1-2（SAMPLE）",
+    "to_name": "架空マート駅前店",
+    "from_stop_id": null,
+    "to_stop_id": null,
+    "start_time": "2027-01-19T08:58:37+09:00",
+    "end_time": "2027-01-19T09:00:00+09:00",
+    "distance_m": 72.3,
+    "geometry": "ioulEaijlXp@]FxA",
+    "route_id": null,
+    "route_name": null,
+    "agency_id": null,
+    "trip_id": null,
+    "from_municipality_code": null,
+    "to_municipality_code": null,
+    "fare_yen": null,
+    "fare_estimated": false,
+    "fare_parts": [],
+    "fare_with_previous": false,
+    "elevation_profile": [
+     [
+      0.0,
+      130.27
+     ],
+     [
+      8.8,
+      128.67
+     ],
+     [
+      18.8,
+      126.88
+     ],
+     [
+      31.1,
+      125.1
+     ],
+     [
+      41.1,
+      125.27
+     ],
+     [
+      51.1,
+      125.36
+     ],
+     [
+      61.1,
+      125.46
+     ],
+     [
+      71.1,
+      125.56
+     ],
+     [
+      72.3,
+      125.57
+     ]
+    ],
+    "engine_slope_seconds": 10.0
+   },
+   {
+    "id": "e2-super-1-20270119-ret-0",
+    "mode": "WALK",
+    "from_name": "架空マート駅前店",
+    "to_name": "架空町本町1-2（SAMPLE）",
+    "from_stop_id": null,
+    "to_stop_id": null,
+    "start_time": "2027-01-19T09:40:00+09:00",
+    "end_time": "2027-01-19T09:42:11+09:00",
+    "distance_m": 72.3,
+    "geometry": "omulEegjlXGyAq@\\",
+    "route_id": null,
+    "route_name": null,
+    "agency_id": null,
+    "trip_id": null,
+    "from_municipality_code": null,
+    "to_municipality_code": null,
+    "fare_yen": null,
+    "fare_estimated": false,
+    "fare_parts": [],
+    "fare_with_previous": false,
+    "elevation_profile": [
+     [
+      0.0,
+      125.58
+     ],
+     [
+      9.7,
+      125.48
+     ],
+     [
+      19.7,
+      125.38
+     ],
+     [
+      29.7,
+      125.28
+     ],
+     [
+      41.2,
+      125.1
+     ],
+     [
+      51.2,
+      126.52
+     ],
+     [
+      61.2,
+      128.23
+     ],
+     [
+      71.2,
+      130.25
+     ],
+     [
+      72.3,
+      130.27
+     ]
+    ],
+    "engine_slope_seconds": 23.0
+   },
+   {
+    "id": "e2-super-1-20270121-out-0",
+    "mode": "WALK",
+    "from_name": "架空町本町1-2（SAMPLE）",
+    "to_name": "架空マート駅前店",
+    "from_stop_id": null,
+    "to_stop_id": null,
+    "start_time": "2027-01-21T08:58:37+09:00",
+    "end_time": "2027-01-21T09:00:00+09:00",
+    "distance_m": 72.3,
+    "geometry": "ioulEaijlXp@]FxA",
+    "route_id": null,
+    "route_name": null,
+    "agency_id": null,
+    "trip_id": null,
+    "from_municipality_code": null,
+    "to_municipality_code": null,
+    "fare_yen": null,
+    "fare_estimated": false,
+    "fare_parts": [],
+    "fare_with_previous": false,
+    "elevation_profile": [
+     [
+      0.0,
+      130.27
+     ],
+     [
+      8.8,
+      128.67
+     ],
+     [
+      18.8,
+      126.88
+     ],
+     [
+      31.1,
+      125.1
+     ],
+     [
+      41.1,
+      125.27
+     ],
+     [
+      51.1,
+      125.36
+     ],
+     [
+      61.1,
+      125.46
+     ],
+     [
+      71.1,
+      125.56
+     ],
+     [
+      72.3,
+      125.57
+     ]
+    ],
+    "engine_slope_seconds": 10.0
+   },
+   {
+    "id": "e2-super-1-20270121-ret-0",
+    "mode": "WALK",
+    "from_name": "架空マート駅前店",
+    "to_name": "架空町本町1-2（SAMPLE）",
+    "from_stop_id": null,
+    "to_stop_id": null,
+    "start_time": "2027-01-21T09:40:00+09:00",
+    "end_time": "2027-01-21T09:42:11+09:00",
+    "distance_m": 72.3,
+    "geometry": "omulEegjlXGyAq@\\",
+    "route_id": null,
+    "route_name": null,
+    "agency_id": null,
+    "trip_id": null,
+    "from_municipality_code": null,
+    "to_municipality_code": null,
+    "fare_yen": null,
+    "fare_estimated": false,
+    "fare_parts": [],
+    "fare_with_previous": false,
+    "elevation_profile": [
+     [
+      0.0,
+      125.58
+     ],
+     [
+      9.7,
+      125.48
+     ],
+     [
+      19.7,
+      125.38
+     ],
+     [
+      29.7,
+      125.28
+     ],
+     [
+      41.2,
+      125.1
+     ],
+     [
+      51.2,
+      126.52
+     ],
+     [
+      61.2,
+      128.23
+     ],
+     [
+      71.2,
+      130.25
+     ],
+     [
+      72.3,
+      130.27
+     ]
+    ],
+    "engine_slope_seconds": 23.0
+   },
+   {
+    "id": "e2-super-1-20270122-out-0",
+    "mode": "WALK",
+    "from_name": "架空町本町1-2（SAMPLE）",
+    "to_name": "架空マート駅前店",
+    "from_stop_id": null,
+    "to_stop_id": null,
+    "start_time": "2027-01-22T08:58:37+09:00",
+    "end_time": "2027-01-22T09:00:00+09:00",
+    "distance_m": 72.3,
+    "geometry": "ioulEaijlXp@]FxA",
+    "route_id": null,
+    "route_name": null,
+    "agency_id": null,
+    "trip_id": null,
+    "from_municipality_code": null,
+    "to_municipality_code": null,
+    "fare_yen": null,
+    "fare_estimated": false,
+    "fare_parts": [],
+    "fare_with_previous": false,
+    "elevation_profile": [
+     [
+      0.0,
+      130.27
+     ],
+     [
+      8.8,
+      128.67
+     ],
+     [
+      18.8,
+      126.88
+     ],
+     [
+      31.1,
+      125.1
+     ],
+     [
+      41.1,
+      125.27
+     ],
+     [
+      51.1,
+      125.36
+     ],
+     [
+      61.1,
+      125.46
+     ],
+     [
+      71.1,
+      125.56
+     ],
+     [
+      72.3,
+      125.57
+     ]
+    ],
+    "engine_slope_seconds": 10.0
+   },
+   {
+    "id": "e2-super-1-20270122-ret-0",
+    "mode": "WALK",
+    "from_name": "架空マート駅前店",
+    "to_name": "架空町本町1-2（SAMPLE）",
+    "from_stop_id": null,
+    "to_stop_id": null,
+    "start_time": "2027-01-22T09:40:00+09:00",
+    "end_time": "2027-01-22T09:42:11+09:00",
+    "distance_m": 72.3,
+    "geometry": "omulEegjlXGyAq@\\",
+    "route_id": null,
+    "route_name": null,
+    "agency_id": null,
+    "trip_id": null,
+    "from_municipality_code": null,
+    "to_municipality_code": null,
+    "fare_yen": null,
+    "fare_estimated": false,
+    "fare_parts": [],
+    "fare_with_previous": false,
+    "elevation_profile": [
+     [
+      0.0,
+      125.58
+     ],
+     [
+      9.7,
+      125.48
+     ],
+     [
+      19.7,
+      125.38
+     ],
+     [
+      29.7,
+      125.28
+     ],
+     [
+      41.2,
+      125.1
+     ],
+     [
+      51.2,
+      126.52
+     ],
+     [
+      61.2,
+      128.23
+     ],
+     [
+      71.2,
+      130.25
+     ],
+     [
+      72.3,
+      130.27
+     ]
+    ],
+    "engine_slope_seconds": 23.0
+   },
+   {
+    "id": "e2-super-1-20270123-out-0",
+    "mode": "WALK",
+    "from_name": "架空町本町1-2（SAMPLE）",
+    "to_name": "架空マート駅前店",
+    "from_stop_id": null,
+    "to_stop_id": null,
+    "start_time": "2027-01-23T08:58:37+09:00",
+    "end_time": "2027-01-23T09:00:00+09:00",
+    "distance_m": 72.3,
+    "geometry": "ioulEaijlXp@]FxA",
+    "route_id": null,
+    "route_name": null,
+    "agency_id": null,
+    "trip_id": null,
+    "from_municipality_code": null,
+    "to_municipality_code": null,
+    "fare_yen": null,
+    "fare_estimated": false,
+    "fare_parts": [],
+    "fare_with_previous": false,
+    "elevation_profile": [
+     [
+      0.0,
+      130.27
+     ],
+     [
+      8.8,
+      128.67
+     ],
+     [
+      18.8,
+      126.88
+     ],
+     [
+      31.1,
+      125.1
+     ],
+     [
+      41.1,
+      125.27
+     ],
+     [
+      51.1,
+      125.36
+     ],
+     [
+      61.1,
+      125.46
+     ],
+     [
+      71.1,
+      125.56
+     ],
+     [
+      72.3,
+      125.57
+     ]
+    ],
+    "engine_slope_seconds": 10.0
+   },
+   {
+    "id": "e2-super-1-20270123-ret-0",
+    "mode": "WALK",
+    "from_name": "架空マート駅前店",
+    "to_name": "架空町本町1-2（SAMPLE）",
+    "from_stop_id": null,
+    "to_stop_id": null,
+    "start_time": "2027-01-23T09:40:00+09:00",
+    "end_time": "2027-01-23T09:42:11+09:00",
+    "distance_m": 72.3,
+    "geometry": "omulEegjlXGyAq@\\",
+    "route_id": null,
+    "route_name": null,
+    "agency_id": null,
+    "trip_id": null,
+    "from_municipality_code": null,
+    "to_municipality_code": null,
+    "fare_yen": null,
+    "fare_estimated": false,
+    "fare_parts": [],
+    "fare_with_previous": false,
+    "elevation_profile": [
+     [
+      0.0,
+      125.58
+     ],
+     [
+      9.7,
+      125.48
+     ],
+     [
+      19.7,
+      125.38
+     ],
+     [
+      29.7,
+      125.28
+     ],
+     [
+      41.2,
+      125.1
+     ],
+     [
+      51.2,
+      126.52
+     ],
+     [
+      61.2,
+      128.23
+     ],
+     [
+      71.2,
+      130.25
+     ],
+     [
+      72.3,
+      130.27
+     ]
+    ],
+    "engine_slope_seconds": 23.0
+   },
+   {
+    "id": "e3-clinic-1-20270119-out-0",
+    "mode": "WALK",
+    "from_name": "架空町本町1-2（SAMPLE）",
+    "to_name": "架空なかまち診療所",
+    "from_stop_id": null,
+    "to_stop_id": null,
+    "start_time": "2027-01-19T14:52:42+09:00",
+    "end_time": "2027-01-19T15:01:17+09:00",
+    "distance_m": 444.2,
+    "geometry": "ioulEaijlXp@]RnFHnPgAW",
+    "route_id": null,
+    "route_name": null,
+    "agency_id": null,
+    "trip_id": null,
+    "from_municipality_code": null,
+    "to_municipality_code": null,
+    "fare_yen": null,
+    "fare_estimated": false,
+    "fare_parts": [],
+    "fare_with_previous": false,
+    "elevation_profile": [
+     [
+      0.0,
+      130.27
+     ],
+     [
+      8.8,
+      128.67
+     ],
+     [
+      18.8,
+      126.88
+     ],
+     [
+      31.1,
+      125.1
+     ],
+     [
+      41.1,
+      125.27
+     ],
+     [
+      51.1,
+      125.36
+     ],
+     [
+      61.1,
+      125.46
+     ],
+     [
+      71.1,
+      125.56
+     ],
+     [
+      81.1,
+      125.63
+     ],
+     [
+      91.1,
+      125.67
+     ],
+     [
+      101.1,
+      125.71
+     ],
+     [
+      111.1,
+      125.72
+     ],
+     [
+      121.1,
+      125.81
+     ],
+     [
+      131.1,
+      125.81
+     ],
+     [
+      142.6,
+      125.83
+     ],
+     [
+      152.6,
+      125.89
+     ],
+     [
+      162.6,
+      125.91
+     ],
+     [
+      172.6,
+      125.95
+     ],
+     [
+      182.6,
+      125.91
+     ],
+     [
+      192.6,
+      125.84
+     ],
+     [
+      202.6,
+      125.8
+     ],
+     [
+      212.6,
+      125.72
+     ],
+     [
+      222.6,
+      125.63
+     ],
+     [
+      232.6,
+      125.52
+     ],
+     [
+      242.6,
+      125.4
+     ],
+     [
+      252.6,
+      125.27
+     ],
+     [
+      262.6,
+      125.05
+     ],
+     [
+      272.6,
+      124.93
+     ],
+     [
+      282.6,
+      124.75
+     ],
+     [
+      292.6,
+      124.54
+     ],
+     [
+      302.6,
+      124.39
+     ],
+     [
+      312.6,
+      124.19
+     ],
+     [
+      322.6,
+      124.0
+     ],
+     [
+      332.6,
+      123.79
+     ],
+     [
+      342.6,
+      123.62
+     ],
+     [
+      352.6,
+      123.42
+     ],
+     [
+      362.6,
+      123.25
+     ],
+     [
+      372.6,
+      123.06
+     ],
+     [
+      382.6,
+      122.91
+     ],
+     [
+      392.6,
+      122.79
+     ],
+     [
+      401.7,
+      122.67
+     ],
+     [
+      411.7,
+      123.09
+     ],
+     [
+      421.7,
+      124.05
+     ],
+     [
+      431.7,
+      125.47
+     ],
+     [
+      441.7,
+      127.25
+     ],
+     [
+      444.2,
+      127.76
+     ]
+    ],
+    "engine_slope_seconds": 23.0
+   },
+   {
+    "id": "e3-clinic-1-20270119-ret-0",
+    "mode": "WALK",
+    "from_name": "架空なかまち診療所",
+    "to_name": "中町",
+    "from_stop_id": null,
+    "to_stop_id": "S02",
+    "start_time": "2027-01-19T16:01:17+09:00",
+    "end_time": "2027-01-19T16:02:00+09:00",
+    "distance_m": 42.5,
+    "geometry": "aoulEwqilXfAV??",
+    "route_id": null,
+    "route_name": null,
+    "agency_id": null,
+    "trip_id": null,
+    "from_municipality_code": null,
+    "to_municipality_code": null,
+    "fare_yen": null,
+    "fare_estimated": false,
+    "fare_parts": [],
+    "fare_with_previous": false,
+    "elevation_profile": [
+     [
+      0.0,
+      127.76
+     ],
+     [
+      5.1,
+      126.77
+     ],
+     [
+      15.1,
+      125.08
+     ],
+     [
+      25.1,
+      123.81
+     ],
+     [
+      35.1,
+      122.96
+     ],
+     [
+      42.5,
+      122.67
+     ]
+    ],
+    "engine_slope_seconds": 4.0
+   },
+   {
+    "id": "e3-clinic-1-20270119-ret-1",
+    "mode": "BUS",
+    "from_name": "中町",
+    "to_name": "架空町駅前",
+    "from_stop_id": "S02",
+    "to_stop_id": "S04",
+    "start_time": "2027-01-19T16:02:00+09:00",
+    "end_time": "2027-01-19T16:05:00+09:00",
+    "distance_m": 370.0,
+    "geometry": "ylulE_qilXIoPSoF",
+    "route_id": "R1",
+    "route_name": "1 架空町線（SAMPLE）",
+    "agency_id": "sample-bus",
+    "trip_id": "R1-WEEKDAY-0-07",
+    "from_municipality_code": null,
+    "to_municipality_code": null,
+    "fare_yen": 200,
+    "fare_estimated": false,
+    "fare_parts": [],
+    "fare_with_previous": false,
+    "elevation_profile": null,
+    "engine_slope_seconds": 0.0
+   },
+   {
+    "id": "e3-clinic-1-20270119-ret-2",
+    "mode": "WALK",
+    "from_name": "架空町駅前",
+    "to_name": "架空町本町1-2（SAMPLE）",
+    "from_stop_id": "S04",
+    "to_stop_id": null,
+    "start_time": "2027-01-19T16:05:00+09:00",
+    "end_time": "2027-01-19T16:06:24+09:00",
+    "distance_m": 31.1,
+    "geometry": "wmulE_jjlX??q@\\",
+    "route_id": null,
+    "route_name": null,
+    "agency_id": null,
+    "trip_id": null,
+    "from_municipality_code": null,
+    "to_municipality_code": null,
+    "fare_yen": null,
+    "fare_estimated": false,
+    "fare_parts": [],
+    "fare_with_previous": false,
+    "elevation_profile": [
+     [
+      0.0,
+      125.1
+     ],
+     [
+      10.0,
+      126.52
+     ],
+     [
+      20.0,
+      128.23
+     ],
+     [
+      30.0,
+      130.25
+     ],
+     [
+      31.1,
+      130.27
+     ]
+    ],
+    "engine_slope_seconds": 25.0
+   },
+   {
+    "id": "e3-clinic-1-20270121-out-0",
+    "mode": "WALK",
+    "from_name": "架空町本町1-2（SAMPLE）",
+    "to_name": "架空なかまち診療所",
+    "from_stop_id": null,
+    "to_stop_id": null,
+    "start_time": "2027-01-21T14:52:42+09:00",
+    "end_time": "2027-01-21T15:01:17+09:00",
+    "distance_m": 444.2,
+    "geometry": "ioulEaijlXp@]RnFHnPgAW",
+    "route_id": null,
+    "route_name": null,
+    "agency_id": null,
+    "trip_id": null,
+    "from_municipality_code": null,
+    "to_municipality_code": null,
+    "fare_yen": null,
+    "fare_estimated": false,
+    "fare_parts": [],
+    "fare_with_previous": false,
+    "elevation_profile": [
+     [
+      0.0,
+      130.27
+     ],
+     [
+      8.8,
+      128.67
+     ],
+     [
+      18.8,
+      126.88
+     ],
+     [
+      31.1,
+      125.1
+     ],
+     [
+      41.1,
+      125.27
+     ],
+     [
+      51.1,
+      125.36
+     ],
+     [
+      61.1,
+      125.46
+     ],
+     [
+      71.1,
+      125.56
+     ],
+     [
+      81.1,
+      125.63
+     ],
+     [
+      91.1,
+      125.67
+     ],
+     [
+      101.1,
+      125.71
+     ],
+     [
+      111.1,
+      125.72
+     ],
+     [
+      121.1,
+      125.81
+     ],
+     [
+      131.1,
+      125.81
+     ],
+     [
+      142.6,
+      125.83
+     ],
+     [
+      152.6,
+      125.89
+     ],
+     [
+      162.6,
+      125.91
+     ],
+     [
+      172.6,
+      125.95
+     ],
+     [
+      182.6,
+      125.91
+     ],
+     [
+      192.6,
+      125.84
+     ],
+     [
+      202.6,
+      125.8
+     ],
+     [
+      212.6,
+      125.72
+     ],
+     [
+      222.6,
+      125.63
+     ],
+     [
+      232.6,
+      125.52
+     ],
+     [
+      242.6,
+      125.4
+     ],
+     [
+      252.6,
+      125.27
+     ],
+     [
+      262.6,
+      125.05
+     ],
+     [
+      272.6,
+      124.93
+     ],
+     [
+      282.6,
+      124.75
+     ],
+     [
+      292.6,
+      124.54
+     ],
+     [
+      302.6,
+      124.39
+     ],
+     [
+      312.6,
+      124.19
+     ],
+     [
+      322.6,
+      124.0
+     ],
+     [
+      332.6,
+      123.79
+     ],
+     [
+      342.6,
+      123.62
+     ],
+     [
+      352.6,
+      123.42
+     ],
+     [
+      362.6,
+      123.25
+     ],
+     [
+      372.6,
+      123.06
+     ],
+     [
+      382.6,
+      122.91
+     ],
+     [
+      392.6,
+      122.79
+     ],
+     [
+      401.7,
+      122.67
+     ],
+     [
+      411.7,
+      123.09
+     ],
+     [
+      421.7,
+      124.05
+     ],
+     [
+      431.7,
+      125.47
+     ],
+     [
+      441.7,
+      127.25
+     ],
+     [
+      444.2,
+      127.76
+     ]
+    ],
+    "engine_slope_seconds": 23.0
+   },
+   {
+    "id": "e3-clinic-1-20270121-ret-0",
+    "mode": "WALK",
+    "from_name": "架空なかまち診療所",
+    "to_name": "中町",
+    "from_stop_id": null,
+    "to_stop_id": "S02",
+    "start_time": "2027-01-21T16:01:17+09:00",
+    "end_time": "2027-01-21T16:02:00+09:00",
+    "distance_m": 42.5,
+    "geometry": "aoulEwqilXfAV??",
+    "route_id": null,
+    "route_name": null,
+    "agency_id": null,
+    "trip_id": null,
+    "from_municipality_code": null,
+    "to_municipality_code": null,
+    "fare_yen": null,
+    "fare_estimated": false,
+    "fare_parts": [],
+    "fare_with_previous": false,
+    "elevation_profile": [
+     [
+      0.0,
+      127.76
+     ],
+     [
+      5.1,
+      126.77
+     ],
+     [
+      15.1,
+      125.08
+     ],
+     [
+      25.1,
+      123.81
+     ],
+     [
+      35.1,
+      122.96
+     ],
+     [
+      42.5,
+      122.67
+     ]
+    ],
+    "engine_slope_seconds": 4.0
+   },
+   {
+    "id": "e3-clinic-1-20270121-ret-1",
+    "mode": "BUS",
+    "from_name": "中町",
+    "to_name": "架空町駅前",
+    "from_stop_id": "S02",
+    "to_stop_id": "S04",
+    "start_time": "2027-01-21T16:02:00+09:00",
+    "end_time": "2027-01-21T16:05:00+09:00",
+    "distance_m": 370.0,
+    "geometry": "ylulE_qilXIoPSoF",
+    "route_id": "R1",
+    "route_name": "1 架空町線（SAMPLE）",
+    "agency_id": "sample-bus",
+    "trip_id": "R1-WEEKDAY-0-07",
+    "from_municipality_code": null,
+    "to_municipality_code": null,
+    "fare_yen": 200,
+    "fare_estimated": false,
+    "fare_parts": [],
+    "fare_with_previous": false,
+    "elevation_profile": null,
+    "engine_slope_seconds": 0.0
+   },
+   {
+    "id": "e3-clinic-1-20270121-ret-2",
+    "mode": "WALK",
+    "from_name": "架空町駅前",
+    "to_name": "架空町本町1-2（SAMPLE）",
+    "from_stop_id": "S04",
+    "to_stop_id": null,
+    "start_time": "2027-01-21T16:05:00+09:00",
+    "end_time": "2027-01-21T16:06:24+09:00",
+    "distance_m": 31.1,
+    "geometry": "wmulE_jjlX??q@\\",
+    "route_id": null,
+    "route_name": null,
+    "agency_id": null,
+    "trip_id": null,
+    "from_municipality_code": null,
+    "to_municipality_code": null,
+    "fare_yen": null,
+    "fare_estimated": false,
+    "fare_parts": [],
+    "fare_with_previous": false,
+    "elevation_profile": [
+     [
+      0.0,
+      125.1
+     ],
+     [
+      10.0,
+      126.52
+     ],
+     [
+      20.0,
+      128.23
+     ],
+     [
+      30.0,
+      130.25
+     ],
+     [
+      31.1,
+      130.27
+     ]
+    ],
+    "engine_slope_seconds": 25.0
+   },
+   {
+    "id": "e3-clinic-1-20270122-out-0",
+    "mode": "WALK",
+    "from_name": "架空町本町1-2（SAMPLE）",
+    "to_name": "架空なかまち診療所",
+    "from_stop_id": null,
+    "to_stop_id": null,
+    "start_time": "2027-01-22T14:52:42+09:00",
+    "end_time": "2027-01-22T15:01:17+09:00",
+    "distance_m": 444.2,
+    "geometry": "ioulEaijlXp@]RnFHnPgAW",
+    "route_id": null,
+    "route_name": null,
+    "agency_id": null,
+    "trip_id": null,
+    "from_municipality_code": null,
+    "to_municipality_code": null,
+    "fare_yen": null,
+    "fare_estimated": false,
+    "fare_parts": [],
+    "fare_with_previous": false,
+    "elevation_profile": [
+     [
+      0.0,
+      130.27
+     ],
+     [
+      8.8,
+      128.67
+     ],
+     [
+      18.8,
+      126.88
+     ],
+     [
+      31.1,
+      125.1
+     ],
+     [
+      41.1,
+      125.27
+     ],
+     [
+      51.1,
+      125.36
+     ],
+     [
+      61.1,
+      125.46
+     ],
+     [
+      71.1,
+      125.56
+     ],
+     [
+      81.1,
+      125.63
+     ],
+     [
+      91.1,
+      125.67
+     ],
+     [
+      101.1,
+      125.71
+     ],
+     [
+      111.1,
+      125.72
+     ],
+     [
+      121.1,
+      125.81
+     ],
+     [
+      131.1,
+      125.81
+     ],
+     [
+      142.6,
+      125.83
+     ],
+     [
+      152.6,
+      125.89
+     ],
+     [
+      162.6,
+      125.91
+     ],
+     [
+      172.6,
+      125.95
+     ],
+     [
+      182.6,
+      125.91
+     ],
+     [
+      192.6,
+      125.84
+     ],
+     [
+      202.6,
+      125.8
+     ],
+     [
+      212.6,
+      125.72
+     ],
+     [
+      222.6,
+      125.63
+     ],
+     [
+      232.6,
+      125.52
+     ],
+     [
+      242.6,
+      125.4
+     ],
+     [
+      252.6,
+      125.27
+     ],
+     [
+      262.6,
+      125.05
+     ],
+     [
+      272.6,
+      124.93
+     ],
+     [
+      282.6,
+      124.75
+     ],
+     [
+      292.6,
+      124.54
+     ],
+     [
+      302.6,
+      124.39
+     ],
+     [
+      312.6,
+      124.19
+     ],
+     [
+      322.6,
+      124.0
+     ],
+     [
+      332.6,
+      123.79
+     ],
+     [
+      342.6,
+      123.62
+     ],
+     [
+      352.6,
+      123.42
+     ],
+     [
+      362.6,
+      123.25
+     ],
+     [
+      372.6,
+      123.06
+     ],
+     [
+      382.6,
+      122.91
+     ],
+     [
+      392.6,
+      122.79
+     ],
+     [
+      401.7,
+      122.67
+     ],
+     [
+      411.7,
+      123.09
+     ],
+     [
+      421.7,
+      124.05
+     ],
+     [
+      431.7,
+      125.47
+     ],
+     [
+      441.7,
+      127.25
+     ],
+     [
+      444.2,
+      127.76
+     ]
+    ],
+    "engine_slope_seconds": 23.0
+   },
+   {
+    "id": "e3-clinic-1-20270122-ret-0",
+    "mode": "WALK",
+    "from_name": "架空なかまち診療所",
+    "to_name": "中町",
+    "from_stop_id": null,
+    "to_stop_id": "S02",
+    "start_time": "2027-01-22T16:01:17+09:00",
+    "end_time": "2027-01-22T16:02:00+09:00",
+    "distance_m": 42.5,
+    "geometry": "aoulEwqilXfAV??",
+    "route_id": null,
+    "route_name": null,
+    "agency_id": null,
+    "trip_id": null,
+    "from_municipality_code": null,
+    "to_municipality_code": null,
+    "fare_yen": null,
+    "fare_estimated": false,
+    "fare_parts": [],
+    "fare_with_previous": false,
+    "elevation_profile": [
+     [
+      0.0,
+      127.76
+     ],
+     [
+      5.1,
+      126.77
+     ],
+     [
+      15.1,
+      125.08
+     ],
+     [
+      25.1,
+      123.81
+     ],
+     [
+      35.1,
+      122.96
+     ],
+     [
+      42.5,
+      122.67
+     ]
+    ],
+    "engine_slope_seconds": 4.0
+   },
+   {
+    "id": "e3-clinic-1-20270122-ret-1",
+    "mode": "BUS",
+    "from_name": "中町",
+    "to_name": "架空町駅前",
+    "from_stop_id": "S02",
+    "to_stop_id": "S04",
+    "start_time": "2027-01-22T16:02:00+09:00",
+    "end_time": "2027-01-22T16:05:00+09:00",
+    "distance_m": 370.0,
+    "geometry": "ylulE_qilXIoPSoF",
+    "route_id": "R1",
+    "route_name": "1 架空町線（SAMPLE）",
+    "agency_id": "sample-bus",
+    "trip_id": "R1-WEEKDAY-0-07",
+    "from_municipality_code": null,
+    "to_municipality_code": null,
+    "fare_yen": 200,
+    "fare_estimated": false,
+    "fare_parts": [],
+    "fare_with_previous": false,
+    "elevation_profile": null,
+    "engine_slope_seconds": 0.0
+   },
+   {
+    "id": "e3-clinic-1-20270122-ret-2",
+    "mode": "WALK",
+    "from_name": "架空町駅前",
+    "to_name": "架空町本町1-2（SAMPLE）",
+    "from_stop_id": "S04",
+    "to_stop_id": null,
+    "start_time": "2027-01-22T16:05:00+09:00",
+    "end_time": "2027-01-22T16:06:24+09:00",
+    "distance_m": 31.1,
+    "geometry": "wmulE_jjlX??q@\\",
+    "route_id": null,
+    "route_name": null,
+    "agency_id": null,
+    "trip_id": null,
+    "from_municipality_code": null,
+    "to_municipality_code": null,
+    "fare_yen": null,
+    "fare_estimated": false,
+    "fare_parts": [],
+    "fare_with_previous": false,
+    "elevation_profile": [
+     [
+      0.0,
+      125.1
+     ],
+     [
+      10.0,
+      126.52
+     ],
+     [
+      20.0,
+      128.23
+     ],
+     [
+      30.0,
+      130.25
+     ],
+     [
+      31.1,
+      130.27
+     ]
+    ],
+    "engine_slope_seconds": 25.0
+   }
+  ],
+  "week_cost": {
+   "without_support": {
+    "total_yen": 400,
+    "items": [
+     {
+      "category": "transit",
+      "amount_yen": 400,
+      "leg_ids": [
+       "e1-hosp-1-20270119-ret-1",
+       "e3-clinic-1-20270118-ret-1"
+      ]
+     },
+     {
+      "category": "taxi",
+      "amount_yen": 0,
+      "leg_ids": []
+     }
+    ],
+    "vouchers": []
+   },
+   "with_support": {
+    "total_yen": 200,
+    "items": [
+     {
+      "category": "transit",
+      "amount_yen": 200,
+      "leg_ids": [
+       "e1-hosp-1-20270119-ret-1",
+       "e3-clinic-1-20270118-ret-1"
+      ]
+     },
+     {
+      "category": "taxi",
+      "amount_yen": 0,
+      "leg_ids": []
+     }
+    ],
+    "vouchers": []
+   },
+   "applied_support_ids": [
+    "sample-bus-half"
+   ],
+   "savings_yen": {
+    "sample-bus-half": 200
+   },
+   "support_items": [
+    {
+     "support_id": "sample-bus-half",
+     "category": "transit",
+     "amount_yen": 200,
+     "leg_ids": [
+      "e1-hosp-1-20270119-ret-1",
+      "e3-clinic-1-20270118-ret-1"
+     ]
+    }
+   ],
+   "fare_unknown_leg_ids": []
+  },
+  "family_burden": {
+   "one_ways": 0,
+   "family_one_ways": 0,
+   "taxi_one_ways": 0,
+   "family_days": []
+  },
+  "todo": [
+   {
+    "kind": "get_certificate",
+    "title": "運転経歴証明書を受け取る",
+    "detail": "下の支援の申請や利用のときに見せる。免許を返すときに一緒に申請できる",
+    "reason": "下の支援を使うのに要るため",
+    "needs_review": false,
+    "support_id": null,
+    "errand_id": null,
+    "place_id": null,
+    "source_url": null
+   },
+   {
+    "kind": "apply_support",
+    "title": "架空町（SAMPLE）の運賃の半額を申請する",
+    "detail": "架空町役場の窓口で運転経歴証明書を見せて申請（SAMPLE）。この1週間の使い方で、約200円安くなる",
+    "reason": "架空町（SAMPLE）にお住まいのため",
+    "needs_review": false,
+    "support_id": "sample-bus-half",
+    "errand_id": null,
+    "place_id": null,
+    "source_url": "SAMPLE"
+   },
+   {
+    "kind": "apply_support",
+    "title": "架空県タクシー協会（SAMPLE）の運賃の10%引きを申請する",
+    "detail": "乗車時に提示（SAMPLE）",
+    "reason": "架空町（SAMPLE）にお住まいのため",
+    "needs_review": false,
+    "support_id": "sample-pref-taxi-10off",
+    "errand_id": null,
+    "place_id": null,
+    "source_url": "SAMPLE"
+   },
+   {
+    "kind": "apply_support",
+    "title": "架空町（SAMPLE）の年6,000円分の利用券を申請する",
+    "detail": "架空町役場の窓口で申請（SAMPLE）",
+    "reason": "架空町（SAMPLE）にお住まいのため",
+    "needs_review": false,
+    "support_id": "sample-taxi-voucher",
+    "errand_id": null,
+    "place_id": null,
+    "source_url": "SAMPLE"
+   }
+  ],
+  "one_time_supports": [],
+  "taxi_rides": [],
+  "high_cost_reason": null,
+  "support_uses": [
+   {
+    "support_id": "sample-bus-half",
+    "used": true,
+    "reason": ""
+   },
+   {
+    "support_id": "sample-taxi-voucher",
+    "used": false,
+    "reason": "この1週間に、対象の乗り物を使わない"
+   },
+   {
+    "support_id": "sample-pref-taxi-10off",
+    "used": false,
+    "reason": "この1週間に、対象の乗り物を使わない"
+   }
+  ],
+  "assumptions": [
+   "基準週：2027-01-18〜2027-01-24",
+   "基準週：2027-01-11 の週から 1 週を飛ばし、2027-01-18 の週を使った（祝日・特別な運行の日を避けた）",
+   "歩く速さ 1 m/秒、上り坂 1m ごとに 10 秒を足す",
+   "急坂：勾配 10% 以上が 20m 以上続くところ",
+   "帰宅の限度 18:00、1日の用事は 2 件まで",
+   "費用は、この1週間に乗った分をそのまま足した額（月には直していない）"
+  ]
+ }
+}

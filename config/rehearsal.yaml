@@ -1,0 +1,70 @@
+# 「車なしの1週間」の計算に使う設定（RehearsalSettings の既定値）。
+# 値はすべて仮。決まったら docs/open-questions.md の「決定」に移す。
+
+# 歩く速さ（m/秒）。経路エンジンへの問い合わせに使う。一般的な既定（約1.33）より遅め
+walk_speed_mps: 1.0
+
+# 坂の係数：上り 1m ごとに歩く時間を何秒増やすか（ネイスミスの目安は約6秒。高齢の方向けに多め）
+uphill_seconds_per_meter: 10
+
+# 急坂のしきい値（%）と、急坂とみなす最短の長さ（m）。下り坂も急坂に数えるか
+steep_grade_percent: 10
+steep_min_length_m: 20
+steep_counts_downhill: false
+
+# 帰宅の限度時刻（この時刻ちょうどの到着は間に合う）と、1日の始まり（行きを探し始める時刻）
+return_limit: "18:00"
+day_start: "06:00"
+
+# 行き先に早く着いてよい時間（分）。開く時刻よりこれ以上前に着く便は使わない
+# （地方の病院では開く前に着いて待つことが多いので長め）
+max_early_arrival_minutes: 60
+
+# あまり歩かず急な坂も避ける経路を、もう一度探す日の条件（探す時間が倍になるので、要る日だけ）。
+# 行けない・片道だけの日と、行き帰りの待ちの合計がこの分以上の日。仮: docs/open-questions.md #101
+less_walking_search_wait_minutes: 60
+
+# 歩ける距離の上限を、この長さ（m）未満だけ超えてもよい。画面の距離は 10m 単位なので、
+# 画面で上限と同じに見える距離（300m に対する 300.7m など）を「歩きすぎ」にしない。
+# 仮: docs/open-questions.md #102
+walk_limit_slack_m: 5
+
+# 1日に入れる用事の上限
+max_errands_per_day: 2
+
+# 基準週：この日を含む週から探し、祝日・運休の特別な日を含まない最初の週（月〜日）を使う
+base_week_start: 2027-01-11
+base_week_search_weeks: 8
+
+# 用事の種類ごとの行き先の候補数（直線距離で近い順）と、候補にする最大の直線距離（m）
+# 山間部では 10km 以内に病院やスーパーが無い所が多いので 30km（2026-12-22 に決めた）
+candidates_per_category: 3
+candidate_max_distance_m: 30000
+# 仮：曜日の時刻表が同じかを見るとき、自宅と行き先を囲む四角にこの余白を付けた中で使える時刻表だけを見る（km）
+timetable_margin_km: 5
+
+# 営業時間が分からない行き先と、用事の時間帯の既定
+default_open_window: {start: "09:00", end: "17:00"}
+
+# 経路を探す間隔（分）。行きは day_start から、帰りは用事が終わる時刻から、この間隔で問い合わせる
+query_interval_minutes: 60
+# 経路エンジンに渡す歩く距離の上限（m）。上限での絞り込みは計算の中心で行うので大きくしておく
+query_max_walk_m: 100000
+
+# 車の道のりに所要時間が無いときに使うタクシーの速さ（km/時）
+taxi_speed_kmh: 25
+
+# 割引後の運賃の切り上げ単位（円）
+fare_round_unit_yen: 10
+
+# 1週間の費用（支援なし）がこの額（円）以上なら、結果に理由を1行出す
+high_cost_yen: 7000
+
+# バスや列車に合わせる案で試す時間帯（画面の「午前」「午後」と同じ：apps/web/src/plan/plan.ts）。
+# このほかに「いつでも」も試す
+option_windows:
+  - {start: "06:00", end: "12:00"}
+  - {start: "12:00", end: "18:00"}
+# 曜日や時刻を変えても行けない用事が残るときに試す、歩ける距離（m）。いちばん短い効くものを出す。
+# 画面で選べる距離（apps/web/src/plan/plan.ts の WALK_CHOICES）と同じ
+option_walk_meters: [300, 500, 800, 1000, 1500]

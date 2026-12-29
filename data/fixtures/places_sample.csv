@@ -1,0 +1,11 @@
+# 架空 SAMPLE：架空町のサンプルデータ。実在の場所・人・事業者ではない。
+id,category,name,lat,lon,municipality_code,default_stay_minutes,open_windows,source,is_sample
+hosp-1,hospital,架空町中央病院,33.7016,133.262,99999,120,"mon-fri 08:30-12:00,13:30-17:00; sat 08:30-12:00",SAMPLE,true
+hosp-2,hospital,架空東病院,33.7031,133.2645,99999,120,"mon-fri 09:00-12:00,14:00-17:00",SAMPLE,true
+clinic-1,clinic,架空なかまち診療所,33.7024,133.2562,99999,60,"mon,tue,thu,fri 09:00-12:00,15:00-18:00; sat 09:00-12:00",SAMPLE,true
+super-1,supermarket,架空マート駅前店,33.7018,133.2596,99999,40,daily 09:00-20:00,SAMPLE,true
+super-2,supermarket,架空ストア東町店,33.7025,133.2638,99999,40,daily 10:00-19:00,SAMPLE,true
+office-1,city_office,架空町役場,33.7025,133.2604,99999,30,mon-fri 08:30-17:15,SAMPLE,true
+pharm-1,pharmacy,架空ひまわり薬局,33.702,133.2615,99999,20,mon-fri 09:00-18:00; sat 09:00-13:00,SAMPLE,true
+comm-1,community_center,架空町ふれあいセンター,33.7022,133.2608,99999,90,tue-sat 09:00-17:00,SAMPLE,true
+senior-1,senior_center,架空町老人福祉センター,33.7026,133.258,99999,120,mon-sat 09:00-16:00,SAMPLE,true

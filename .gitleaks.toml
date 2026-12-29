@@ -1,0 +1,12 @@
+# gitleaks の設定：既定のルールをそのまま使い、架空のサンプルと生成物だけを外す
+[extend]
+useDefault = true
+
+[allowlist]
+description = "架空のサンプル（SAMPLE）と生成物"
+paths = [
+  '''^data/fixtures/''',
+  '''^apps/web/src/api/schema\.gen\.ts$''',
+  '''package-lock\.json$''',
+  '''uv\.lock$''',
+]

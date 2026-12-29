@@ -1,0 +1,904 @@
+# 地域設定：高知県
+# 地域固有の値はここにだけ書く（コードに直接書かない）。
+# 「仮」と書いた値は確認前の仮の値。docs/open-questions.md に確認事項を書いている。
+
+id: kochi
+name: 高知県
+timezone: Asia/Tokyo
+
+# 県全域の返納支援に付ける市町村コード（高知県の都道府県コード 39 + 000）
+prefecture_wide_code: "39000"
+
+# 対象範囲（WGS84 の経緯度）。仮：県境を囲むおおよその四角
+bbox:
+  west: 132.47
+  south: 32.70
+  east: 134.32
+  north: 33.89
+
+# デモ地域（pipeline の --scope demo が扱う範囲）。高知県全域へは --scope all で広げる（ここは変えない）。
+# 市町村コードは総務省「全国地方公共団体コード」（令和6年1月1日現在）で確かめた（検査数字を除いた5桁）。
+# bbox は仮：行政区域（国土数値情報）を取り込むまでの、手で書いたおおよその四角。
+# 決め方：GTFS のバス停を国土地理院の逆ジオコーダで市町村に分け、その範囲を町の端まで広げた
+# （docs/open-questions.md #53）
+demo_municipalities:
+  - code: "39201"
+    name: 高知市
+    reading: こうちし
+    bbox: {west: 133.39, south: 33.43, east: 133.66, north: 33.69}
+  - code: "39412"
+    name: 四万十町
+    reading: しまんとちょう
+    bbox: {west: 132.78, south: 33.08, east: 133.28, north: 33.36}
+# 仮：デモ地域の境界に付ける余白（km。町の外の病院・店や、境をまたぐバスのため）
+demo_margin_km: 5
+
+# 行政区域（市町村の境界）。国土数値情報の行政区域（N03）の高知県分。配布ページ：
+# https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2026.html （2026-12-22 に確認。2026年版が最新、CC BY 4.0）
+# 取れないときは data/raw/kochi/municipalities.geojson（か .zip）を手で置く（置けばそちらを優先する）
+municipality_boundaries:
+  url: https://nlftp.mlit.go.jp/ksj/gml/data/N03/N03-2026/N03-20260101_39_GML.zip
+  edition: 2026年（令和8年）版
+  as_of: 2026-01-01
+  license: CC BY 4.0
+  attribution: 国土数値情報（行政区域データ）（国土交通省）を加工して作成
+
+# 公民館・市民センターと老人福祉センター。国土数値情報の施設データの高知県分（2026-12-28 に確認）。配布ページ：
+# https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P05-2022.html
+# https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P14-2023.html （高知県の分は商用利用可・条件付きで公開可）
+# 時間と休み・もう無い施設は data/manual/places_override.csv と places_closed.csv で直す
+community_facilities:
+  assembly:
+    url: https://nlftp.mlit.go.jp/ksj/gml/data/P05/P05-22/P05-22_39_GML.zip
+    edition: 2022年（令和4年）版
+    as_of: 2022-04-01
+    license: CC BY 4.0
+    attribution: 国土数値情報（市町村役場等及び公的集会施設データ）（国土交通省）を加工して作成
+  welfare:
+    url: https://nlftp.mlit.go.jp/ksj/gml/data/P14/P14-23/P14-23_39_GML.zip
+    edition: 2023年（令和5年）版
+    as_of: 2023-10-01
+    license: CC BY 4.0（一部制限）
+    attribution: 国土数値情報（福祉施設データ）（国土交通省）を加工して作成
+
+# メッシュ地図（市町村向け）を作る市町村。四万十町だけ（docs/open-questions.md #52）。コードを足せば広がる
+mesh_municipalities: ["39412"]
+
+# 時刻表フィード（GTFS / GTFS-JP）
+# - source：gtfs-data-jp＝GTFS データリポジトリ（https://gtfs-data.jp）、odpt＝公共交通オープンデータセンター
+#   （ODPT_API_KEY を付けて取る。url は鍵が入ったら入れる）、manual＝手で作った（path）、none＝どこにも公開されていない
+# - scope：demo＝デモ地域（上の四角）にバス停がある、all＝県全域に広げたときだけ取る
+# - valid_from / valid_to：GTFS データリポジトリの一覧で確かめた有効期間（取り込んだ中身は健康診断で見る）
+# - url の rid=current は「今有効な版」。取り直すと新しい版になる
+# 一覧は `uv run rehearsal-pipeline list-feeds --region kochi` で取り直せる（2026-12-22 時点で 52 フィード）
+gtfs_feeds:
+  - id: kenkotsu-hokubu
+    name: "株式会社県交北部交通 路線バス"
+    source: gtfs-data-jp
+    scope: demo
+    url: https://api.gtfs-data.jp/v2/organizations/khkhokubu-kotsu/feeds/GTFS-Hokubutraffic_Localbus/files/feed.zip?rid=current
+    license: "CC BY 4.0"
+    provider: "株式会社県交北部交通"
+    attribution: "「路線バス」株式会社県交北部交通、CC BY 4.0（GTFSデータリポジトリ gtfs-data.jp）"
+    valid_from: 2026-10-01
+    valid_to: 2027-09-30
+    note: "デモ地域のバス停：高知市 169（2026-12-22 に一覧で確認）"
+  - id: kochi-ekimae-kanko--ekimae-airportbus
+    name: "株式会社高知駅前観光 空港連絡バス"
+    source: gtfs-data-jp
+    scope: demo
+    url: https://api.gtfs-data.jp/v2/organizations/kochi-ekimae-kanko/feeds/GTFS-Ekimae_Airportbus/files/feed.zip?rid=current
+    license: "CC BY 4.0"
+    provider: "株式会社高知駅前観光"
+    attribution: "「空港連絡バス」株式会社高知駅前観光、CC BY 4.0（GTFSデータリポジトリ gtfs-data.jp）"
+    valid_from: 2027-01-01
+    valid_to: 2027-02-10
+    note: "対象外：計算に使う週の前に期限が切れるので、結果に出ない（docs/open-questions.md #57）。デモ地域のバス停：高知市 19（2026-12-22 に一覧で確認）"
+  - id: kochi-ekimae-kanko--ekimae-expressbus
+    name: "株式会社高知駅前観光 高速バス"
+    source: gtfs-data-jp
+    scope: demo
+    url: https://api.gtfs-data.jp/v2/organizations/kochi-ekimae-kanko/feeds/GTFS-Ekimae_Expressbus/files/feed.zip?rid=current
+    license: "CC BY 4.0"
+    provider: "株式会社高知駅前観光"
+    attribution: "「高速バス」株式会社高知駅前観光、CC BY 4.0（GTFSデータリポジトリ gtfs-data.jp）"
+    valid_from: 2026-12-03
+    valid_to: 2027-03-13
+    note: "デモ地域のバス停：高知市 4（2026-12-22 に一覧で確認）"
+  - id: kochi-kanko-convention--kvca-my-yubus
+    name: "公益財団法人高知県観光コンベンション協会 MY遊バス"
+    source: gtfs-data-jp
+    scope: demo
+    url: https://api.gtfs-data.jp/v2/organizations/kochi-kanko-convention/feeds/GTFS-KVCA_MY-YUbus/files/feed.zip?rid=current
+    license: "CC BY 4.0"
+    provider: "公益財団法人高知県観光コンベンション協会"
+    attribution: "「MY遊バス」公益財団法人高知県観光コンベンション協会、CC BY 4.0（GTFSデータリポジトリ gtfs-data.jp）"
+    valid_from: 2026-11-03
+    valid_to: 2027-03-31
+    note: "デモ地域のバス停：高知市 16（2026-12-22 に一覧で確認）"
+  - id: kochi-seinan-kotsu--seinan-expressbus
+    name: "高知西南交通株式会社 高速バス"
+    source: gtfs-data-jp
+    scope: demo
+    url: https://api.gtfs-data.jp/v2/organizations/kochi-seinan-kotsu/feeds/GTFS-Seinan_Expressbus/files/feed.zip?rid=current
+    license: "CC BY 4.0"
+    provider: "高知西南交通株式会社"
+    attribution: "「高速バス」高知西南交通株式会社、CC BY 4.0（GTFSデータリポジトリ gtfs-data.jp）"
+    valid_from: 2026-10-01
+    valid_to: 2027-09-30
+    note: "デモ地域のバス停：四万十町 2（2026-12-22 に一覧で確認）"
+  - id: kochi-tobu-kotsu
+    name: "高知東部交通株式会社 路線バス"
+    source: gtfs-data-jp
+    scope: demo
+    url: https://api.gtfs-data.jp/v2/organizations/kochi-tobu-kotsu/feeds/GTFS-Tobutraffic_Localbus/files/feed.zip?rid=current
+    license: "CC BY 4.0"
+    provider: "高知東部交通株式会社"
+    attribution: "「路線バス」高知東部交通株式会社、CC BY 4.0（GTFSデータリポジトリ gtfs-data.jp）"
+    valid_from: 2026-10-01
+    valid_to: 2027-09-30
+    note: "デモ地域のバス停：高知市 58（2026-12-22 に一覧で確認）"
+  - id: kochi-pref--kochipref-ferry
+    name: "高知県 高知県営渡船"
+    source: gtfs-data-jp
+    scope: demo
+    url: https://api.gtfs-data.jp/v2/organizations/kochi_pref/feeds/GTFS-Kochipref_Ferry/files/feed.zip?rid=current
+    license: "CC BY 4.0"
+    provider: "高知県"
+    attribution: "「高知県営渡船」高知県、CC BY 4.0（GTFSデータリポジトリ gtfs-data.jp）"
+    valid_from: 2026-12-01
+    valid_to: 2027-04-01
+    note: "デモ地域のバス停：高知市 2（2026-12-22 に一覧で確認）"
+  - id: nangokucity--nankokucity-bus
+    name: "南国市 南国市コミュニティバス「NACOバス」"
+    source: gtfs-data-jp
+    scope: demo
+    url: https://api.gtfs-data.jp/v2/organizations/nangokucity/feeds/GTFS-Nankokucity_Bus/files/feed.zip?rid=current
+    license: "CC BY 4.0"
+    provider: "南国市"
+    attribution: "「南国市コミュニティバス「NACOバス」」南国市、CC BY 4.0（GTFSデータリポジトリ gtfs-data.jp）"
+    valid_from: 2026-10-01
+    valid_to: 2027-02-20
+    note: "デモ地域のバス停：高知市 20（2026-12-22 に一覧で確認）"
+  - id: shimanto-kotsu--shimantotraffic-localbus
+    name: "株式会社四万十交通 路線バス"
+    source: gtfs-data-jp
+    scope: demo
+    url: https://api.gtfs-data.jp/v2/organizations/shimanto-kotsu/feeds/GTFS-Shimantotraffic_Localbus/files/feed.zip?rid=current
+    license: "CC BY 4.0"
+    provider: "株式会社四万十交通"
+    attribution: "「路線バス」株式会社四万十交通、CC BY 4.0（GTFSデータリポジトリ gtfs-data.jp）"
+    valid_from: 2026-10-01
+    valid_to: 2027-09-30
+    note: "デモ地域のバス停：四万十町 340（2026-12-22 に一覧で確認）"
+  - id: shimantotown--shimantotown-bus
+    name: "四万十町 四万十町コミュニティバス"
+    source: gtfs-data-jp
+    scope: demo
+    url: https://api.gtfs-data.jp/v2/organizations/shimantotown/feeds/GTFS-Shimantotown_Bus/files/feed.zip?rid=current
+    license: "CC BY 4.0"
+    provider: "四万十町"
+    attribution: "「四万十町コミュニティバス」四万十町、CC BY 4.0（GTFSデータリポジトリ gtfs-data.jp）"
+    valid_from: 2026-12-01
+    valid_to: 2027-04-01
+    note: "デモ地域のバス停：四万十町 487（2026-12-22 に一覧で確認）"
+  - id: tosaden-kotsu--tosadentraffic-airportbus
+    name: "とさでん交通株式会社 空港連絡バス"
+    source: gtfs-data-jp
+    scope: demo
+    url: https://api.gtfs-data.jp/v2/organizations/tosaden-kotsu/feeds/GTFS-Tosadentraffic_Airportbus/files/feed.zip?rid=current
+    license: "CC BY 4.0"
+    provider: "とさでん交通株式会社"
+    attribution: "「空港連絡バス」とさでん交通株式会社、CC BY 4.0（GTFSデータリポジトリ gtfs-data.jp）"
+    valid_from: 2026-12-01
+    valid_to: 2027-01-15
+    note: "対象外：計算に使う週の前に期限が切れるので、結果に出ない（docs/open-questions.md #57）。デモ地域のバス停：高知市 21（2026-12-22 に一覧で確認）"
+  - id: tosaden
+    name: "とさでん交通株式会社 路線バス"
+    source: gtfs-data-jp
+    scope: demo
+    url: https://api.gtfs-data.jp/v2/organizations/tosaden-kotsu/feeds/GTFS-Tosadentraffic_Regularbus/files/feed.zip?rid=current
+    license: "CC BY 4.0"
+    provider: "とさでん交通株式会社"
+    attribution: "「路線バス」とさでん交通株式会社、CC BY 4.0（GTFSデータリポジトリ gtfs-data.jp）"
+    valid_from: 2026-12-01
+    valid_to: 2027-10-03
+    note: "デモ地域のバス停：高知市 711（2026-12-22 に一覧で確認）"
+  - id: tosaden-kotsu--tosadentraffic-streetcar
+    name: "とさでん交通株式会社 路面電車"
+    source: gtfs-data-jp
+    scope: demo
+    url: https://api.gtfs-data.jp/v2/organizations/tosaden-kotsu/feeds/GTFS-Tosadentraffic_Streetcar/files/feed.zip?rid=current
+    license: "CC BY 4.0"
+    provider: "とさでん交通株式会社"
+    attribution: "「路面電車」とさでん交通株式会社、CC BY 4.0（GTFSデータリポジトリ gtfs-data.jp）"
+    valid_from: 2026-08-01
+    valid_to: 2027-04-30
+    note: "デモ地域のバス停：高知市 115（2026-12-22 に一覧で確認）"
+  - id: akicity--akicity-bus
+    name: "安芸市 安芸市「元気バス」"
+    source: gtfs-data-jp
+    scope: all
+    url: https://api.gtfs-data.jp/v2/organizations/akicity/feeds/GTFS-Akicity_Bus/files/feed.zip?rid=current
+    license: "CC BY 4.0"
+    provider: "安芸市"
+    attribution: "「安芸市「元気バス」」安芸市、CC BY 4.0（GTFSデータリポジトリ gtfs-data.jp）"
+    valid_from: 2026-10-01
+    valid_to: 2027-03-31
+    note: "デモ地域にバス停なし（2026-12-22 に一覧で確認）"
+  - id: geiseivillage--geiseivill-bus
+    name: "芸西村 芸西村「おでかけバス」"
+    source: gtfs-data-jp
+    scope: all
+    url: https://api.gtfs-data.jp/v2/organizations/geiseivillage/feeds/GTFS-Geiseivill_Bus/files/feed.zip?rid=current
+    license: "CC BY 4.0"
+    provider: "芸西村"
+    attribution: "「芸西村「おでかけバス」」芸西村、CC BY 4.0（GTFSデータリポジトリ gtfs-data.jp）"
+    valid_from: 2026-03-01
+    valid_to: 2027-04-01
+    note: "デモ地域にバス停なし（2026-12-22 に一覧で確認）"
+  - id: hidakavillage--hidakavill-bus
+    name: "日高村 日高村「周遊バス」"
+    source: gtfs-data-jp
+    scope: all
+    url: https://api.gtfs-data.jp/v2/organizations/hidakavillage/feeds/GTFS-Hidakavill_Bus/files/feed.zip?rid=current
+    license: "CC BY 4.0"
+    provider: "日高村"
+    attribution: "「日高村「周遊バス」」日高村、CC BY 4.0（GTFSデータリポジトリ gtfs-data.jp）"
+    valid_from: 2026-10-01
+    valid_to: 2027-03-31
+    note: "デモ地域にバス停なし（2026-12-22 に一覧で確認）"
+  - id: inotown--inotown-hongawa-area
+    name: "いの町 いの町営バス「本川地区」"
+    source: gtfs-data-jp
+    scope: all
+    url: https://api.gtfs-data.jp/v2/organizations/inotown/feeds/GTFS-Inotown_HongawaArea/files/feed.zip?rid=current
+    license: "CC BY 4.0"
+    provider: "いの町"
+    attribution: "「いの町営バス「本川地区」」いの町、CC BY 4.0（GTFSデータリポジトリ gtfs-data.jp）"
+    valid_from: 2026-12-01
+    valid_to: 2027-12-31
+    note: "デモ地域にバス停なし（2026-12-22 に一覧で確認）"
+  - id: inotown--inotown-loopbus
+    name: "いの町 いの町営バス「伊野循環線」"
+    source: gtfs-data-jp
+    scope: all
+    url: https://api.gtfs-data.jp/v2/organizations/inotown/feeds/GTFS-Inotown_Loopbus/files/feed.zip?rid=current
+    license: "CC BY 4.0"
+    provider: "いの町"
+    attribution: "「いの町営バス「伊野循環線」」いの町、CC BY 4.0（GTFSデータリポジトリ gtfs-data.jp）"
+    valid_from: 2026-12-01
+    valid_to: 2027-12-31
+    note: "デモ地域にバス停なし（2026-12-22 に一覧で確認）"
+  - id: jr-shikoku-bus-kochi--jrbus-otochi
+    name: "ジェイアール四国バス株式会社 高知支店 路線バス"
+    source: gtfs-data-jp
+    scope: all
+    url: https://api.gtfs-data.jp/v2/organizations/jr-shikoku-bus-kochi/feeds/GTFS-JRbus_Otochi/files/feed.zip?rid=current
+    license: "CC BY 4.0"
+    provider: "ジェイアール四国バス株式会社 高知支店"
+    attribution: "「路線バス」ジェイアール四国バス株式会社 高知支店、CC BY 4.0（GTFSデータリポジトリ gtfs-data.jp）"
+    valid_from: 2026-10-01
+    valid_to: 2027-03-31
+    note: "デモ地域にバス停なし（2026-12-22 に一覧で確認）"
+  - id: kamicity--kamicity-bus
+    name: "香美市 香美市営バス"
+    source: gtfs-data-jp
+    scope: all
+    url: https://api.gtfs-data.jp/v2/organizations/kamicity/feeds/GTFS-Kamicity_Bus/files/feed.zip?rid=current
+    license: "CC BY 4.0"
+    provider: "香美市"
+    attribution: "「香美市営バス」香美市、CC BY 4.0（GTFSデータリポジトリ gtfs-data.jp）"
+    valid_from: 2026-10-01
+    valid_to: 2027-10-01
+    note: "デモ地域にバス停なし（2026-12-22 に一覧で確認）"
+  - id: kamicity--kamicity-demandbus
+    name: "香美市 香美市営バス デマンド"
+    source: gtfs-data-jp
+    scope: all
+    url: https://api.gtfs-data.jp/v2/organizations/kamicity/feeds/GTFS-Kamicity_Demandbus/files/feed.zip?rid=current
+    license: "CC BY 4.0"
+    provider: "香美市"
+    attribution: "「香美市営バス デマンド」香美市、CC BY 4.0（GTFSデータリポジトリ gtfs-data.jp）"
+    valid_from: 2026-10-01
+    valid_to: 2027-10-01
+    note: "デモ地域にバス停なし（2026-12-22 に一覧で確認）"
+  - id: kitagawavillage--kitagawavill-bus
+    name: "北川村 北川村営バス"
+    source: gtfs-data-jp
+    scope: all
+    url: https://api.gtfs-data.jp/v2/organizations/kitagawavillage/feeds/GTFS-Kitagawavill_Bus/files/feed.zip?rid=current
+    license: "CC BY 4.0"
+    provider: "北川村"
+    attribution: "「北川村営バス」北川村、CC BY 4.0（GTFSデータリポジトリ gtfs-data.jp）"
+    valid_from: 2026-11-01
+    valid_to: 2027-09-30
+    note: "デモ地域にバス停なし（2026-12-22 に一覧で確認）"
+  - id: kochi-konancity--konancity-bus
+    name: "香南市 香南市営バス"
+    source: gtfs-data-jp
+    scope: all
+    url: https://api.gtfs-data.jp/v2/organizations/kochi-konancity/feeds/GTFS-Konancity_Bus/files/feed.zip?rid=current
+    license: "CC BY 4.0"
+    provider: "香南市"
+    attribution: "「香南市営バス」香南市、CC BY 4.0（GTFSデータリポジトリ gtfs-data.jp）"
+    valid_from: 2026-11-01
+    valid_to: 2027-10-01
+    note: "デモ地域にバス停なし（2026-12-22 に一覧で確認）"
+  - id: kochi-koryo-kotsu--koryotraffic-localbus
+    name: "高知高陵交通株式会社 路線バス"
+    source: gtfs-data-jp
+    scope: all
+    url: https://api.gtfs-data.jp/v2/organizations/kochi-koryo-kotsu/feeds/GTFS-Koryotraffic_Localbus/files/feed.zip?rid=current
+    license: "CC BY 4.0"
+    provider: "高知高陵交通株式会社"
+    attribution: "「路線バス」高知高陵交通株式会社、CC BY 4.0（GTFSデータリポジトリ gtfs-data.jp）"
+    valid_from: 2026-12-01
+    valid_to: 2027-03-20
+    note: "デモ地域にバス停なし（2026-12-22 に一覧で確認）"
+  - id: kochi-seinan-kotsu--seinantraffic-akamego
+    name: "高知西南交通株式会社 まちなかぐるっと循環周遊バス"
+    source: gtfs-data-jp
+    scope: all
+    url: https://api.gtfs-data.jp/v2/organizations/kochi-seinan-kotsu/feeds/GTFS-Seinantraffic_Akamego/files/feed.zip?rid=current
+    license: "CC BY 4.0"
+    provider: "高知西南交通株式会社"
+    attribution: "「まちなかぐるっと循環周遊バス」高知西南交通株式会社、CC BY 4.0（GTFSデータリポジトリ gtfs-data.jp）"
+    valid_from: 2026-10-01
+    valid_to: 2027-03-31
+    note: "デモ地域にバス停なし（2026-12-22 に一覧で確認）"
+  - id: kochi-seinan-kotsu
+    name: "高知西南交通株式会社 路線バス"
+    source: gtfs-data-jp
+    scope: all
+    url: https://api.gtfs-data.jp/v2/organizations/kochi-seinan-kotsu/feeds/GTFS-Seinantraffic_Localbus/files/feed.zip?rid=current
+    license: "CC BY 4.0"
+    provider: "高知西南交通株式会社"
+    attribution: "「路線バス」高知西南交通株式会社、CC BY 4.0（GTFSデータリポジトリ gtfs-data.jp）"
+    valid_from: 2026-11-01
+    valid_to: 2027-03-31
+    note: "デモ地域にバス停なし（2026-12-22 に一覧で確認）"
+  - id: kochi-seinan-kotsu--seinantraffic-riverbus
+    name: "高知西南交通株式会社 四万十川バス"
+    source: gtfs-data-jp
+    scope: all
+    url: https://api.gtfs-data.jp/v2/organizations/kochi-seinan-kotsu/feeds/GTFS-Seinantraffic_Riverbus/files/feed.zip?rid=current
+    license: "CC BY 4.0"
+    provider: "高知西南交通株式会社"
+    attribution: "「四万十川バス」高知西南交通株式会社、CC BY 4.0（GTFSデータリポジトリ gtfs-data.jp）"
+    valid_from: 2026-10-01
+    valid_to: 2027-03-31
+    note: "デモ地域にバス停なし（2026-12-22 に一覧で確認）"
+  - id: kochi-seinan-kotsu--seinantraffic-shimaashi
+    name: "高知西南交通株式会社 しまんと・あしずり号"
+    source: gtfs-data-jp
+    scope: all
+    url: https://api.gtfs-data.jp/v2/organizations/kochi-seinan-kotsu/feeds/GTFS-Seinantraffic_Shimaashi/files/feed.zip?rid=current
+    license: "CC BY 4.0"
+    provider: "高知西南交通株式会社"
+    attribution: "「しまんと・あしずり号」高知西南交通株式会社、CC BY 4.0（GTFSデータリポジトリ gtfs-data.jp）"
+    valid_from: 2026-10-01
+    valid_to: 2027-03-31
+    note: "デモ地域にバス停なし（2026-12-22 に一覧で確認）"
+  - id: kochi-suzakicity--susakicity-bus
+    name: "須崎市 須崎市営バス"
+    source: gtfs-data-jp
+    scope: all
+    url: https://api.gtfs-data.jp/v2/organizations/kochi-suzakicity/feeds/GTFS-Susakicity_Bus/files/feed.zip?rid=current
+    license: "CC BY 4.0"
+    provider: "須崎市"
+    attribution: "「須崎市営バス」須崎市、CC BY 4.0（GTFSデータリポジトリ gtfs-data.jp）"
+    valid_from: 2026-12-01
+    valid_to: 2027-03-31
+    note: "デモ地域にバス停なし（2026-12-22 に一覧で確認）"
+  - id: kochi-suzakicity--susakicity-ferry
+    name: "須崎市 須崎市営巡航船"
+    source: gtfs-data-jp
+    scope: all
+    url: https://api.gtfs-data.jp/v2/organizations/kochi-suzakicity/feeds/GTFS-Susakicity_Ferry/files/feed.zip?rid=current
+    license: "CC BY 4.0"
+    provider: "須崎市"
+    attribution: "「須崎市営巡航船」須崎市、CC BY 4.0（GTFSデータリポジトリ gtfs-data.jp）"
+    valid_from: 2026-12-01
+    valid_to: 2028-01-04
+    note: "デモ地域にバス停なし（2026-12-22 に一覧で確認）"
+  - id: kochi-tsunotown--tsunotown-bus
+    name: "津野町 津野町コミュニティバス「つのバス」"
+    source: gtfs-data-jp
+    scope: all
+    url: https://api.gtfs-data.jp/v2/organizations/kochi-tsunotown/feeds/GTFS-Tsunotown_Bus/files/feed.zip?rid=current
+    license: "CC BY 4.0"
+    provider: "津野町"
+    attribution: "「津野町コミュニティバス「つのバス」」津野町、CC BY 4.0（GTFSデータリポジトリ gtfs-data.jp）"
+    valid_from: 2026-12-01
+    valid_to: 2027-02-28
+    note: "デモ地域にバス停なし（2026-12-22 に一覧で確認）"
+  - id: kochiap--koch-iap-airport-share
+    name: "高知県航空利用促進協議会 高知県航空利用促進協議会「空港乗合タクシー」"
+    source: gtfs-data-jp
+    scope: all
+    url: https://api.gtfs-data.jp/v2/organizations/kochiap/feeds/GTFS-KochIAP_AirportShare/files/feed.zip?rid=current
+    license: "CC BY 4.0"
+    provider: "高知県航空利用促進協議会"
+    attribution: "「高知県航空利用促進協議会「空港乗合タクシー」」高知県航空利用促進協議会、CC BY 4.0（GTFSデータリポジトリ gtfs-data.jp）"
+    valid_from: 2026-04-01
+    valid_to: 2027-03-31
+    note: "デモ地域にバス停なし（2026-12-22 に一覧で確認）"
+  - id: kuroiwa-kanko--kuroiwakanko-localbus
+    name: "有限会社黒岩観光 路線バス"
+    source: gtfs-data-jp
+    scope: all
+    url: https://api.gtfs-data.jp/v2/organizations/kuroiwa-kanko/feeds/GTFS-Kuroiwakanko_Localbus/files/feed.zip?rid=current
+    license: "CC BY 4.0"
+    provider: "有限会社黒岩観光"
+    attribution: "「路線バス」有限会社黒岩観光、CC BY 4.0（GTFSデータリポジトリ gtfs-data.jp）"
+    valid_from: 2026-12-01
+    valid_to: 2027-03-26
+    note: "デモ地域にバス停なし（2026-12-22 に一覧で確認）"
+  - id: miharavillage--miharavill-bus
+    name: "三原村 三原村「三原バス」"
+    source: gtfs-data-jp
+    scope: all
+    url: https://api.gtfs-data.jp/v2/organizations/miharavillage/feeds/GTFS-Miharavill_Bus/files/feed.zip?rid=current
+    license: "CC BY 4.0"
+    provider: "三原村"
+    attribution: "「三原村「三原バス」」三原村、CC BY 4.0（GTFSデータリポジトリ gtfs-data.jp）"
+    valid_from: 2026-11-03
+    valid_to: 2027-11-01
+    note: "デモ地域にバス停なし（2026-12-22 に一覧で確認）"
+  - id: motoyamatown--motoyamatown-bus
+    name: "本山町 本山町コミュニティバス「さくらバス」"
+    source: gtfs-data-jp
+    scope: all
+    url: https://api.gtfs-data.jp/v2/organizations/motoyamatown/feeds/GTFS-Motoyamatown_Bus/files/feed.zip?rid=current
+    license: "CC BY 4.0"
+    provider: "本山町"
+    attribution: "「本山町コミュニティバス「さくらバス」」本山町、CC BY 4.0（GTFSデータリポジトリ gtfs-data.jp）"
+    valid_from: 2026-12-01
+    valid_to: 2027-10-01
+    note: "デモ地域にバス停なし（2026-12-22 に一覧で確認）"
+  - id: murotocity--murotocity-bus
+    name: "室戸市 室戸市コミュニティバス「むろはぴ号」"
+    source: gtfs-data-jp
+    scope: all
+    url: https://api.gtfs-data.jp/v2/organizations/murotocity/feeds/GTFS-Murotocity_Bus/files/feed.zip?rid=current
+    license: "CC BY 4.0"
+    provider: "室戸市"
+    attribution: "「室戸市コミュニティバス「むろはぴ号」」室戸市、CC BY 4.0（GTFSデータリポジトリ gtfs-data.jp）"
+    valid_from: 2026-12-01
+    valid_to: 2027-09-30
+    note: "デモ地域にバス停なし（2026-12-22 に一覧で確認）"
+  - id: nakatosatown--nakatosatown-bus
+    name: "中土佐町 中土佐町コミュニティバス"
+    source: gtfs-data-jp
+    scope: all
+    url: https://api.gtfs-data.jp/v2/organizations/nakatosatown/feeds/GTFS-Nakatosatown_Bus/files/feed.zip?rid=current
+    license: "CC BY 4.0"
+    provider: "中土佐町"
+    attribution: "「中土佐町コミュニティバス」中土佐町、CC BY 4.0（GTFSデータリポジトリ gtfs-data.jp）"
+    valid_from: 2026-04-01
+    valid_to: 2027-04-01
+    note: "デモ地域にバス停なし（2026-12-22 に一覧で確認）"
+  - id: nangokucity--nankokucity-airport-share
+    name: "南国市 南国市「空港乗合タクシー」"
+    source: gtfs-data-jp
+    scope: all
+    url: https://api.gtfs-data.jp/v2/organizations/nangokucity/feeds/GTFS-Nankokucity_AirportShare/files/feed.zip?rid=current
+    license: "CC BY 4.0"
+    provider: "南国市"
+    attribution: "「南国市「空港乗合タクシー」」南国市、CC BY 4.0（GTFSデータリポジトリ gtfs-data.jp）"
+    valid_from: 2025-10-01
+    valid_to: 2027-03-31
+    note: "デモ地域にバス停なし（2026-12-22 に一覧で確認）"
+  - id: niyodogawatown--niyodogawatown-townsbus
+    name: "仁淀川町 仁淀川町町民バス"
+    source: gtfs-data-jp
+    scope: all
+    url: https://api.gtfs-data.jp/v2/organizations/niyodogawatown/feeds/GTFS-Niyodogawatown_Townsbus/files/feed.zip?rid=current
+    license: "CC BY 4.0"
+    provider: "仁淀川町"
+    attribution: "「仁淀川町町民バス」仁淀川町、CC BY 4.0（GTFSデータリポジトリ gtfs-data.jp）"
+    valid_from: 2026-12-01
+    valid_to: 2027-03-25
+    note: "デモ地域にバス停なし（2026-12-22 に一覧で確認）"
+  - id: otsukitown--otsukitown-bus
+    name: "大月町 大月町「まちなか循環線」"
+    source: gtfs-data-jp
+    scope: all
+    url: https://api.gtfs-data.jp/v2/organizations/otsukitown/feeds/GTFS-Otsukitown_Bus/files/feed.zip?rid=current
+    license: "CC BY 4.0"
+    provider: "大月町"
+    attribution: "「大月町「まちなか循環線」」大月町、CC BY 4.0（GTFSデータリポジトリ gtfs-data.jp）"
+    valid_from: 2026-02-20
+    valid_to: 2027-04-01
+    note: "デモ地域にバス停なし（2026-12-22 に一覧で確認）"
+  - id: reihoku-kanko--reihokukanko-localbus
+    name: "有限会社嶺北観光自動車 路線バス"
+    source: gtfs-data-jp
+    scope: all
+    url: https://api.gtfs-data.jp/v2/organizations/reihoku-kanko/feeds/GTFS-Reihokukanko_Localbus/files/feed.zip?rid=current
+    license: "CC BY 4.0"
+    provider: "有限会社嶺北観光自動車"
+    attribution: "「路線バス」有限会社嶺北観光自動車、CC BY 4.0（GTFSデータリポジトリ gtfs-data.jp）"
+    valid_from: 2026-12-01
+    valid_to: 2027-03-25
+    note: "デモ地域にバス停なし（2026-12-22 に一覧で確認）"
+  - id: sakawatown--sakawatown-bus
+    name: "佐川町 佐川町コミュニティバス「さかわぐるぐるバス」"
+    source: gtfs-data-jp
+    scope: all
+    url: https://api.gtfs-data.jp/v2/organizations/sakawatown/feeds/GTFS-Sakawatown_Bus/files/feed.zip?rid=current
+    license: "CC BY 4.0"
+    provider: "佐川町"
+    attribution: "「佐川町コミュニティバス「さかわぐるぐるバス」」佐川町、CC BY 4.0（GTFSデータリポジトリ gtfs-data.jp）"
+    valid_from: 2026-03-16
+    valid_to: 2027-03-31
+    note: "デモ地域にバス停なし（2026-12-22 に一覧で確認）"
+  - id: shimanto-kotsu--shimantotraffic-feederbus
+    name: "株式会社四万十交通 路線バス フィーダー線"
+    source: gtfs-data-jp
+    scope: all
+    url: https://api.gtfs-data.jp/v2/organizations/shimanto-kotsu/feeds/GTFS-Shimantotraffic_Feederbus/files/feed.zip?rid=current
+    license: "CC BY 4.0"
+    provider: "株式会社四万十交通"
+    attribution: "「路線バス フィーダー線」株式会社四万十交通、CC BY 4.0（GTFSデータリポジトリ gtfs-data.jp）"
+    valid_from: 2026-10-01
+    valid_to: 2027-10-01
+    note: "デモ地域にバス停なし（2026-12-22 に一覧で確認）"
+  - id: shimantocity--shimantocity-bus
+    name: "四万十市 四万十市営バス"
+    source: gtfs-data-jp
+    scope: all
+    url: https://api.gtfs-data.jp/v2/organizations/shimantocity/feeds/GTFS-Shimantocity_Bus/files/feed.zip?rid=current
+    license: "CC BY 4.0"
+    provider: "四万十市"
+    attribution: "「四万十市営バス」四万十市、CC BY 4.0（GTFSデータリポジトリ gtfs-data.jp）"
+    valid_from: 2026-12-01
+    valid_to: 2027-04-01
+    note: "デモ地域にバス停なし（2026-12-22 に一覧で確認）"
+  - id: shimantocity--shimantocity-demandbus
+    name: "四万十市 四万十市デマンド交通"
+    source: gtfs-data-jp
+    scope: all
+    url: https://api.gtfs-data.jp/v2/organizations/shimantocity/feeds/GTFS-Shimantocity_Demandbus/files/feed.zip?rid=current
+    license: "CC BY 4.0"
+    provider: "四万十市"
+    attribution: "「四万十市デマンド交通」四万十市、CC BY 4.0（GTFSデータリポジトリ gtfs-data.jp）"
+    valid_from: 2026-01-05
+    valid_to: 2027-03-31
+    note: "デモ地域にバス停なし。一覧で「運行終了」（feed_is_discontinued）（2026-12-22 に一覧で確認）"
+  - id: sukumocity--sukumocity-ferry
+    name: "宿毛市 宿毛市営定期船航路「沖の島航路」"
+    source: gtfs-data-jp
+    scope: all
+    url: https://api.gtfs-data.jp/v2/organizations/sukumocity/feeds/GTFS-Sukumocity_Ferry/files/feed.zip?rid=current
+    license: "CC BY 4.0"
+    provider: "宿毛市"
+    attribution: "「宿毛市営定期船航路「沖の島航路」」宿毛市、CC BY 4.0（GTFSデータリポジトリ gtfs-data.jp）"
+    valid_from: 2026-08-01
+    valid_to: 2027-08-10
+    note: "デモ地域にバス停なし（2026-12-22 に一覧で確認）"
+  - id: sukumocity--sukumocity-hanabus
+    name: "宿毛市 宿毛市コミュニティバス「はなちゃんバス」"
+    source: gtfs-data-jp
+    scope: all
+    url: https://api.gtfs-data.jp/v2/organizations/sukumocity/feeds/GTFS-Sukumocity_Hanabus/files/feed.zip?rid=current
+    license: "CC BY 4.0"
+    provider: "宿毛市"
+    attribution: "「宿毛市コミュニティバス「はなちゃんバス」」宿毛市、CC BY 4.0（GTFSデータリポジトリ gtfs-data.jp）"
+    valid_from: 2026-10-01
+    valid_to: 2027-04-10
+    note: "デモ地域にバス停なし（2026-12-22 に一覧で確認）"
+  - id: sukumocity--sukumocity-yururinbus
+    name: "宿毛市 宿毛市「ゆるりんバス」"
+    source: gtfs-data-jp
+    scope: all
+    url: https://api.gtfs-data.jp/v2/organizations/sukumocity/feeds/GTFS-Sukumocity_Yururinbus/files/feed.zip?rid=current
+    license: "CC BY 4.0"
+    provider: "宿毛市"
+    attribution: "「宿毛市「ゆるりんバス」」宿毛市、CC BY 4.0（GTFSデータリポジトリ gtfs-data.jp）"
+    valid_from: 2026-04-01
+    valid_to: 2027-04-30
+    note: "デモ地域にバス停なし（2026-12-22 に一覧で確認）"
+  - id: tanotown--tanotown-bus
+    name: "田野町 田野町コミュニティーバス「たのくるバス」"
+    source: gtfs-data-jp
+    scope: all
+    url: https://api.gtfs-data.jp/v2/organizations/tanotown/feeds/GTFS-Tanotown_Bus/files/feed.zip?rid=current
+    license: "CC BY 4.0"
+    provider: "田野町"
+    attribution: "「田野町コミュニティーバス「たのくるバス」」田野町、CC BY 4.0（GTFSデータリポジトリ gtfs-data.jp）"
+    valid_from: 2026-12-01
+    valid_to: 2027-10-01
+    note: "デモ地域にバス停なし（2026-12-22 に一覧で確認）"
+  - id: tosacity--tosacity-bus
+    name: "土佐市 土佐市コミュニティバス「ドラゴンバス」"
+    source: gtfs-data-jp
+    scope: all
+    url: https://api.gtfs-data.jp/v2/organizations/tosacity/feeds/GTFS-Tosacity_Bus/files/feed.zip?rid=current
+    license: "CC BY 4.0"
+    provider: "土佐市"
+    attribution: "「土佐市コミュニティバス「ドラゴンバス」」土佐市、CC BY 4.0（GTFSデータリポジトリ gtfs-data.jp）"
+    valid_from: 2026-10-01
+    valid_to: 2027-09-30
+    note: "デモ地域にバス停なし（2026-12-22 に一覧で確認）"
+  - id: tosashimizucity--tosashimizucity-bus
+    name: "土佐清水市 土佐清水市デマンド交通「おでかけ号」"
+    source: gtfs-data-jp
+    scope: all
+    url: https://api.gtfs-data.jp/v2/organizations/tosashimizucity/feeds/GTFS-Tosashimizucity_Bus/files/feed.zip?rid=current
+    license: "CC BY 4.0"
+    provider: "土佐清水市"
+    attribution: "「土佐清水市デマンド交通「おでかけ号」」土佐清水市、CC BY 4.0（GTFSデータリポジトリ gtfs-data.jp）"
+    valid_from: 2026-12-01
+    valid_to: 2027-10-01
+    note: "デモ地域にバス停なし（2026-12-22 に一覧で確認）"
+  - id: yasudatown--yasudatown-bus
+    name: "安田町 安田町コミュニティバス「やすら号」"
+    source: gtfs-data-jp
+    scope: all
+    url: https://api.gtfs-data.jp/v2/organizations/yasudatown/feeds/GTFS-Yasudatown_Bus/files/feed.zip?rid=current
+    license: "CC BY 4.0"
+    provider: "安田町"
+    attribution: "「安田町コミュニティバス「やすら号」」安田町、CC BY 4.0（GTFSデータリポジトリ gtfs-data.jp）"
+    valid_from: 2026-12-01
+    valid_to: 2027-10-02
+    note: "デモ地域にバス停なし（2026-12-22 に一覧で確認）"
+  # 鉄道：GTFS データリポジトリにも ODPT（チャレンジ限定のデータを含む）にも無い（2026-12-23 に確認）。
+  # 高知〜窪川〜宿毛と窪川〜十川は、各社の公式サイトの時刻表をもとに手で作った（下の rail-kochi-manual）。
+  # 残りは未収録（docs/open-questions.md #55）
+  - id: rail-kochi-manual
+    name: 鉄道（JR四国 土讃線 高知〜窪川・予土線 窪川〜十川、土佐くろしお鉄道 中村・宿毛線）
+    source: manual
+    scope: demo
+    path: data/manual/rail_kochi/gtfs_rail_kochi
+    license: 各社の公式サイトの時刻表をもとに当チームが作成（各社の公式データではない。元データは再配布しない）
+    provider: 免許返納リハーサル（当チーム）
+    attribution: 鉄道（JR四国・土佐くろしお鉄道）の時刻表：各社公式サイトの時刻表をもとに当チームが作成
+    valid_from: 2026-03-14
+    valid_to: 2027-03-31
+    note: "115本・32駅。土讃線・予土線の小さな駅は入っていない。終点の到着時刻のうち31か所は推定"
+  - id: jr-shikoku
+    name: JR四国（土讃線の高知より東と、手で作った時刻表に無い駅）
+    source: none
+    scope: demo
+    provider: 四国旅客鉄道株式会社
+    note: "公開された GTFS が見つからない"
+  - id: tosa-kuroshio
+    name: 土佐くろしお鉄道（ごめん・なはり線）
+    source: none
+    scope: demo
+    provider: 土佐くろしお鉄道株式会社
+    note: "公開された GTFS が見つからない。高知駅に乗り入れる"
+
+# 手で作った鉄道の時刻表（stops.txt）の、空欄の駅の位置を埋めるデータ。
+# 配布ページ：https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2025.html （2026-12-24 に確認。最新年度）
+rail_stations:
+  feed: rail-kochi-manual
+  url: https://nlftp.mlit.go.jp/ksj/gml/data/N02/N02-25/N02-25_GML.zip
+  edition: 2025年度（令和7年度）版
+  as_of: 2025-12-31
+  license: CC BY 4.0
+  attribution: 国土数値情報（鉄道データ）（国土交通省）を加工して作成
+  operators:
+    JR四国: 四国旅客鉄道
+    土佐くろしお鉄道: 土佐くろしお鉄道
+
+# 鉄道の駅と駅の運賃表（手で作ったもの）の読み方
+rail_fares:
+  path: data/manual/rail_kochi/鉄道運賃.csv
+  operators:
+    JR四国: jr-shikoku
+    土佐くろしお鉄道: tosakuro
+  # 会社の境目。窪川＝土讃線と中村線、若井＝中村線と予土線（予土線の列車は窪川〜若井で土佐くろしお鉄道を走る）
+  junctions: [窪川, 若井]
+  limited_express_routes: [rail_ltd_ashizuri, rail_ltd_shimanto]
+
+# 「使っているデータについて」に出す説明と出典（data/manual/rail_kochi/出典一覧.csv と同じ中身）
+handmade_rail:
+  text: 鉄道（JR四国・土佐くろしお鉄道）の時刻表・運賃はオープンデータとして公開されていないため、各社公式サイトの時刻表・運賃表をもとに当チームが作成しました（2026年12月時点）。最新の時刻・運賃は各社でご確認ください。
+  sources:
+    - operator: "土佐くろしお鉄道"
+      title: "中村・宿毛線連絡時刻表（上り・下り）"
+      revised: "2026年3月14日改正"
+      url: "https://www.tosakuro.com/_files/ugd/06d37b_6733d76093254921ac99a9da4091b9a0.pdf"
+      used_for: "中村・宿毛線の全列車、特急あしずり・しまんとの全停車駅（高知〜宿毛）、窪川で接続する土讃線普通の一部"
+    - operator: "JR四国"
+      title: "高知駅 発車時刻"
+      revised: "2026年3月14日改正"
+      url: "https://www.jr-shikoku.co.jp/01_trainbus/jikoku/pdf/kochi.pdf"
+      used_for: "高知発の下り普通列車（画像のため目視で転記）"
+    - operator: "JR四国"
+      title: "朝倉駅 発車時刻"
+      revised: "2025年3月15日改正（2026-12-24時点の公式掲載版）"
+      url: "https://www.jr-shikoku.co.jp/01_trainbus/jikoku/pdf/asakura.pdf"
+      used_for: "土讃線・予土線の普通列車"
+    - operator: "JR四国"
+      title: "伊野駅 発車時刻"
+      revised: "2025年3月15日改正（2026-12-24時点の公式掲載版）"
+      url: "https://www.jr-shikoku.co.jp/01_trainbus/jikoku/pdf/ino.pdf"
+      used_for: "土讃線・予土線の普通列車"
+    - operator: "JR四国"
+      title: "佐川駅 発車時刻"
+      revised: "2025年3月15日改正（2026-12-24時点の公式掲載版）"
+      url: "https://www.jr-shikoku.co.jp/01_trainbus/jikoku/pdf/sakawa.pdf"
+      used_for: "土讃線・予土線の普通列車"
+    - operator: "JR四国"
+      title: "須崎駅 発車時刻"
+      revised: "2025年3月15日改正（2026-12-24時点の公式掲載版）"
+      url: "https://www.jr-shikoku.co.jp/01_trainbus/jikoku/pdf/susaki.pdf"
+      used_for: "土讃線・予土線の普通列車"
+    - operator: "JR四国"
+      title: "土佐久礼駅 発車時刻"
+      revised: "2025年3月15日改正（2026-12-24時点の公式掲載版）"
+      url: "https://www.jr-shikoku.co.jp/01_trainbus/jikoku/pdf/tosa-kure.pdf"
+      used_for: "土讃線・予土線の普通列車"
+    - operator: "JR四国"
+      title: "影野駅 発車時刻"
+      revised: "2025年3月15日改正（2026-12-24時点の公式掲載版）"
+      url: "https://www.jr-shikoku.co.jp/01_trainbus/jikoku/pdf/kageno.pdf"
+      used_for: "土讃線・予土線の普通列車"
+    - operator: "JR四国"
+      title: "窪川駅 発車時刻"
+      revised: "2025年3月15日改正（2026-12-24時点の公式掲載版）"
+      url: "https://www.jr-shikoku.co.jp/01_trainbus/jikoku/pdf/kubokawa.pdf"
+      used_for: "土讃線・予土線の普通列車"
+    - operator: "JR四国"
+      title: "土佐大正駅 発車時刻"
+      revised: "2025年3月15日改正（2026-12-24時点の公式掲載版）"
+      url: "https://www.jr-shikoku.co.jp/01_trainbus/jikoku/pdf/tosa-taisho.pdf"
+      used_for: "土讃線・予土線の普通列車"
+    - operator: "JR四国"
+      title: "十川駅 発車時刻"
+      revised: "2025年3月15日改正（2026-12-24時点の公式掲載版）"
+      url: "https://www.jr-shikoku.co.jp/01_trainbus/jikoku/pdf/tokawa.pdf"
+      used_for: "土讃線・予土線の普通列車"
+    - operator: "土佐くろしお鉄道"
+      title: "中村・宿毛線 普通旅客運賃表・特急料金表"
+      revised: "（PDFに記載なし／2019年10月作成のファイル）"
+      url: "https://www.tosakuro.com/_files/ugd/310f5f_37eea061f96741e38687f6acba2d20f7.pdf"
+      used_for: "土佐くろしお鉄道の全区間の運賃・特急料金"
+    - operator: "JR四国"
+      title: "土讃線 運賃・料金表"
+      revised: "2023年5月改定後"
+      url: "https://www.jr-shikoku.co.jp/01_trainbus/rosen/dosan.pdf"
+      used_for: "主な駅どうしのJR運賃・自由席特急料金"
+    - operator: "JR四国"
+      title: "定期運賃検索（公式サイト）"
+      revised: "2023-05-20更新"
+      url: "https://www.jr-shikoku.co.jp/teiki/"
+      used_for: "各区間の通勤定期1か月の額（距離を割り出すために使用）"
+    - operator: "JR東日本（JRグループ共通の旅客営業規則）"
+      title: "旅客営業規則 別表第2号ロの4（JR四国の通勤定期運賃）"
+      revised: ""
+      url: "https://www.jreast.co.jp/ryokaku/beppyou/pdf/beppyou02.pdf"
+      used_for: "定期運賃→距離の対応表"
+    - operator: "国土交通省 四国運輸局"
+      title: "四国旅客鉄道㈱の旅客運賃"
+      revised: "2023年5月20日実施"
+      url: "https://wwwtb.mlit.go.jp/shikoku/content/000321259.pdf"
+      used_for: "距離別の普通運賃"
+
+# 時刻表が無く、計算に入っていない鉄道と駅。近くの住所の結果と「使っているデータについて」に、含まれないことを書く。
+# 路面電車（とさでん交通）と、手で作った時刻表にある駅は入れない。
+# 駅の場所は OpenStreetMap（© OpenStreetMap contributors、ODbL）の railway=station。デモ地域とその周りの分だけ
+uncovered_rail:
+  # 結果と「使っているデータについて」に、入っていない鉄道の注記を出すか
+  show_notice: true
+  label: ごめん・なはり線、土讃線の高知より東、普通列車だけが止まる小さな駅
+  # 仮：家から直線でこの距離以内なら「駅が近い」とみなす（docs/open-questions.md #55）
+  near_station_m: 1000
+  stations:
+    - {name: 吉野生, lat: 33.2246, lon: 132.7291}
+    - {name: 真土, lat: 33.2241, lon: 132.7453}
+    - {name: 西ヶ方, lat: 33.1872, lon: 132.7672}
+    - {name: 江川崎, lat: 33.1783, lon: 132.7831}
+    - {name: 半家, lat: 33.2015, lon: 132.7915}
+    - {name: 土佐昭和, lat: 33.2201, lon: 132.8972}
+    - {name: 打井川, lat: 33.1756, lon: 133.0295}
+    - {name: 家地川, lat: 33.1615, lon: 133.0747}
+    - {name: 仁井田, lat: 33.2449, lon: 133.1613}
+    - {name: 六反地, lat: 33.2619, lon: 133.1695}
+    - {name: 安和, lat: 33.367, lon: 133.2588}
+    - {name: 土佐新荘, lat: 33.3865, lon: 133.2781}
+    - {name: 岡花, lat: 33.5299, lon: 133.3509}
+    - {name: 日下, lat: 33.5335, lon: 133.3713}
+    - {name: 小村神社前, lat: 33.5401, lon: 133.3929}
+    - {name: 波川, lat: 33.5437, lon: 133.4142}
+    - {name: 枝川, lat: 33.5507, lon: 133.4484}
+    - {name: 高知商業前, lat: 33.5584, lon: 133.4972}
+    - {name: 円行寺口, lat: 33.5658, lon: 133.5209}
+    - {name: 入明, lat: 33.5672, lon: 133.5301}
+    - {name: 薊野, lat: 33.5785, lon: 133.5607}
+    - {name: 土佐一宮, lat: 33.5792, lon: 133.5769}
+    - {name: 布師田, lat: 33.5758, lon: 133.5902}
+    - {name: 土佐大津, lat: 33.5766, lon: 133.6117}
+    - {name: 後免, lat: 33.5792, lon: 133.6453}
+    - {name: 後免町, lat: 33.5746, lon: 133.6514}
+    - {name: 土佐長岡, lat: 33.5915, lon: 133.662}
+    - {name: 立田, lat: 33.5707, lon: 133.6705}
+    - {name: 山田西町, lat: 33.6048, lon: 133.6775}
+    - {name: 土佐山田, lat: 33.6071, lon: 133.685}
+    - {name: 土佐北川, lat: 33.7147, lon: 133.6863}
+    - {name: 繁藤, lat: 33.6805, lon: 133.6899}
+    - {name: 角茂谷, lat: 33.6961, lon: 133.6925}
+    - {name: 新改, lat: 33.6496, lon: 133.6957}
+    - {name: のいち, lat: 33.5619, lon: 133.698}
+    - {name: よしかわ, lat: 33.5461, lon: 133.7101}
+
+# 道路データ（OSM）。Geofabrik の四国の抽出（毎日更新、約90MB）。出典は © OpenStreetMap contributors（ODbL）
+# 配布ページ：https://download.geofabrik.de/asia/japan/shikoku.html （2026-12-22 に確認）
+osm_extract_url: https://download.geofabrik.de/asia/japan/shikoku/shikoku-latest.osm.pbf
+
+# タクシー運賃（中型・普通車の距離制運賃）
+taxi_fare:
+  initial_distance_m: 1000
+  initial_fare_yen: 650
+  step_distance_m: 298
+  step_fare_yen: 100
+  source: 四国運輸局 公示（2026年11月30日〜）
+  source_url: https://wwwtb.mlit.go.jp/shikoku/content/000383211.pdf
+  as_of: 2026-11-30
+  # 車の道がつながらない場所だけに使う。デモ地域の 496 経路（OSM の道路）の中央値 1.51。docs/taxi-fare.md
+  detour_ratio: 1.5
+
+# 画面で選べる家の場所（precompute-demos で結果を事前計算する）。駅前・役場前・電停・バス停などの公共の場所だけ。
+# 座標と読みは時刻表（GTFS の stops.txt・translations.txt）のもの。読みが無いもののうち、駅名は駅の読み、
+# 下道バス停は確かめられないので空（docs/open-questions.md #85）
+demo_homes:
+  - {id: kochi-station, label: 高知駅前（高知市）, reading: こうちえきまえ, municipality: "39201", lat: 33.5668, lon: 133.5437}
+  - {id: harimayabashi, label: はりまや橋（高知市）, reading: はりまやばし, municipality: "39201", lat: 33.5596, lon: 133.5424}
+  - {id: asahimachi, label: 旭町一丁目（高知市）, reading: あさひまちいっちょうめ, municipality: "39201", lat: 33.5566, lon: 133.5132}
+  - {id: asakura-station, label: 朝倉駅前（高知市）, reading: あさくらえきまえ, municipality: "39201", lat: 33.5508, lon: 133.4858}
+  - {id: takasu, label: 高須（高知市）, reading: たかす, municipality: "39201", lat: 33.5594, lon: 133.5771}
+  - {id: nagahama, label: 長浜（高知市）, reading: ながはま, municipality: "39201", lat: 33.5022, lon: 133.5450}
+  - {id: kubokawa-station, label: 窪川駅前（四万十町）, reading: くぼかわえきまえ, municipality: "39412", lat: 33.2124, lon: 133.1371}
+  - {id: shimanto-office, label: 四万十町役場前（四万十町）, reading: しまんとちょうやくばまえ, municipality: "39412", lat: 33.2111, lon: 133.1371}
+  - {id: kageno-station, label: 影野駅前（四万十町）, reading: かげのえきまえ, municipality: "39412", lat: 33.2765, lon: 133.1741}
+  - {id: taisho-station, label: 土佐大正駅前（四万十町）, reading: とさたいしょうえきまえ, municipality: "39412", lat: 33.1947, lon: 132.9750}
+  - {id: tokawa-station, label: 十川駅前（四万十町）, reading: とおかわえきまえ, municipality: "39412", lat: 33.2347, lon: 132.8558}
+  - {id: shimomichi-stop, label: 下道バス停（四万十町）, municipality: "39412", lat: 33.2655, lon: 132.9600}
+
+# 代表地点（make sanity と make data-report の OTP の確認に使う）。同じく公共の場所だけ
+sanity_points:
+  - {id: kochi-station, label: 高知駅前, lat: 33.5668, lon: 133.5437}
+  - {id: kubokawa-station, label: 窪川駅前, lat: 33.2124, lon: 133.1371}
+  - {id: kageno-station, label: 影野駅前, lat: 33.2765, lon: 133.1741}
+  - {id: asakura-station, label: 朝倉駅前, lat: 33.5508, lon: 133.4858}
+  - {id: kagami-office, label: 鏡庁舎前, lat: 33.6019, lon: 133.4719}
+  - {id: tosayama-office, label: 土佐山庁舎前, lat: 33.6347, lon: 133.5286}
+  - {id: okitsu-post, label: 興津郵便局前, lat: 33.1662, lon: 133.2118}
+  - {id: tokawa-station, label: 十川駅前, lat: 33.2347, lon: 132.8558}
+
+# 予約して乗る乗り物（乗合タクシーなど）。時刻表のオープンデータが無いので計算には入れず、
+# 公共交通で行けない用事がある人の「返す前にやること」に案内を出す（docs/open-questions.md #103）。
+# 2026-12-29 に各市町の公式ページで確認。便の時刻や運賃は書かない（変わったときに間違いを出さないため）
+on_demand_services:
+  - municipality_code: "39201"
+    name: 高知市の予約制の乗合タクシー
+    areas: 鏡、土佐山、重倉・久礼野、行川、円行寺、春野・長浜、御畳瀬・浦戸、三里、布師田、大津
+    how_to_use: 地域ごとに時刻が決まっていて、前もって電話で予約する
+    contact: 高知市 交通戦略課 088-803-4317
+    source_url: https://www.city.kochi.kochi.jp/soshiki/193/demandtaxir0610.html
+    as_of: 2026-10-01
+  - municipality_code: "39412"
+    name: 四万十町の「ライドシェア家地川線」
+    areas: 野地・家地川・弘瀬（窪川地域）
+    how_to_use: 予約して乗る
+    contact: 四万十町 企画課 0880-22-3124
+    source_url: https://www.town.shimanto.lg.jp/life/detail.php?hdnKey=12470
+    as_of: 2026-10-01
+  - municipality_code: "39204"
+    name: 南国市デマンド交通
+    areas: 市内の平野部（一部の地域を除く）
+    how_to_use: 平日の午後だけ走っていて、前の日の17時30分までに予約する
+    contact: 南国市 企画課 088-880-6553
+    source_url: https://www.city.nankoku.lg.jp/life/life_dtl.php?hdnKey=8932
+    as_of: 2025-09-20
+  - municipality_code: "39204"
+    name: 南国市の予約型乗合タクシー「せいらん」「うめの里」
+    areas: 北部の決まった地域
+    how_to_use: 先に利用者の登録をする
+    contact: 南国市 企画課 088-880-6553
+    source_url: https://www.city.nankoku.lg.jp/life/life_dtl.php?hdnKey=8231
+    as_of: 2026-03-31

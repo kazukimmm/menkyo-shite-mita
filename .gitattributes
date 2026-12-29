@@ -1,0 +1,11 @@
+# 改行は LF に統一する（Windows の core.autocrlf に左右されない。Makefile・Dockerfile・シェルを Linux でも壊さない）
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.zip binary
+
+*.tif binary
+*.tiff binary
+*.jar binary
+*.pbf binary

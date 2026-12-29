@@ -1,0 +1,5 @@
+# 架空 SAMPLE：架空町のサンプルデータ。実在の場所・人・事業者ではない。
+id,label,aliases,lat,lon,scenario,expected,note,is_sample
+home-station,架空町本町1-2（SAMPLE）,駅前の家|本町1-2,33.70245,133.25985,near_station,green,架空町駅前バス停まで約30m。行き先はすべて1番（平日8本）の沿線,true
+home-hill,架空町坂上3-5（SAMPLE）,坂の上の家|坂上3-5,33.7062,133.2585,hilltop,yellow,坂下バス停まで約450m・高低差約80mの坂道（架空坂）。帰りの上り坂が負担,true
+home-hamlet,架空町奥集落7（SAMPLE）,奥集落の家|奥集落7,33.7076,133.2515,remote_hamlet,red,2番は平日3本（町へ朝2本、集落へ19時台1本）、土日は町へ行く便なし,true

@@ -1,0 +1,10 @@
+{
+  "configVersion": "rehearsal-1",
+  "fares": "gtfs",
+  "dem": [
+    {
+      "source": "dem.tif",
+      "elevationUnitMultiplier": 1.0
+    }
+  ]
+}

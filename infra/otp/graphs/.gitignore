@@ -1,0 +1,6 @@
+# グラフの置き場。ここに置く入力（GTFS・OSM・標高）と作ったグラフはリポジトリに入れない。
+# 入力の置き方は infra/otp/README.md。sample は make otp-build-sample が data/fixtures から作る。
+*
+!.gitignore
+!*/
+!*/README.md

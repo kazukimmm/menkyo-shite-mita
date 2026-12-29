@@ -1,0 +1,25 @@
+# デプロイの自動化（まだ使わない）。
+# 今は無効：手動実行しか受け付けず、ジョブも if: false で動かない。
+# デプロイは人が docs/deploy.md の手順で行う。自動化するときは、AWS の OIDC ロールを作り、
+# 下の if: false を外し、手順を docs/deploy.md と合わせる（docs/open-questions.md #47）。
+name: deploy (disabled)
+
+on:
+  workflow_dispatch:
+    inputs:
+      env:
+        description: dev / prod
+        required: true
+        default: dev
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  deploy:
+    if: false
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4.4.0
+      - run: echo "まだ自動デプロイはしません（docs/deploy.md）"

@@ -1,0 +1,2 @@
+agency_id,agency_name,agency_url,agency_timezone,agency_lang
+sample-bus,架空町営バス（SAMPLE）,https://example.com/sample-bus,Asia/Tokyo,ja

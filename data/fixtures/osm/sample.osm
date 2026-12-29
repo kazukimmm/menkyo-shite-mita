@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 架空 SAMPLE：架空町の道。実在の道ではない -->
+<osm version="0.6" generator="rehearsal-pipeline build-fixtures">
+  <bounds minlat="33.7000000" minlon="133.2500000" maxlat="33.7083333" maxlon="133.2656250"/>
+  <node id="1" version="1" lat="33.7020000" lon="133.2502000"/>
+  <node id="2" version="1" lat="33.7020000" lon="133.2525000"/>
+  <node id="3" version="1" lat="33.7020500" lon="133.2560000"/>
+  <node id="4" version="1" lat="33.7021000" lon="133.2588000"/>
+  <node id="5" version="1" lat="33.7022000" lon="133.2600000"/>
+  <node id="6" version="1" lat="33.7019000" lon="133.2618000"/>
+  <node id="7" version="1" lat="33.7024000" lon="133.2630000"/>
+  <node id="8" version="1" lat="33.7028000" lon="133.2642000"/>
+  <node id="9" version="1" lat="33.7030000" lon="133.2654000"/>
+  <node id="10" version="1" lat="33.7030000" lon="133.2590000"/>
+  <node id="11" version="1" lat="33.7040000" lon="133.2586000"/>
+  <node id="12" version="1" lat="33.7050000" lon="133.2590000"/>
+  <node id="13" version="1" lat="33.7058000" lon="133.2587000"/>
+  <node id="14" version="1" lat="33.7062000" lon="133.2585000"/>
+  <node id="15" version="1" lat="33.7045000" lon="133.2526000"/>
+  <node id="16" version="1" lat="33.7068000" lon="133.2523000"/>
+  <node id="17" version="1" lat="33.7076000" lon="133.2515000"/>
+  <node id="18" version="1" lat="33.7035000" lon="133.2565000"/>
+  <node id="19" version="1" lat="33.7040000" lon="133.2575000"/>
+  <node id="20" version="1" lat="33.7024500" lon="133.2598500"/>
+  <node id="21" version="1" lat="33.7025000" lon="133.2604000"/>
+  <node id="5001" version="1" lat="33.7016000" lon="133.2620000">
+    <tag k="amenity" v="hospital"/>
+    <tag k="name" v="架空町中央病院"/>
+    <tag k="note" v="架空 SAMPLE"/>
+    <tag k="source" v="SAMPLE"/>
+  </node>
+  <node id="5002" version="1" lat="33.7031000" lon="133.2645000">
+    <tag k="amenity" v="hospital"/>
+    <tag k="name" v="架空東病院"/>
+    <tag k="note" v="架空 SAMPLE"/>
+    <tag k="source" v="SAMPLE"/>
+  </node>
+  <node id="5003" version="1" lat="33.7024000" lon="133.2562000">
+    <tag k="amenity" v="clinic"/>
+    <tag k="name" v="架空なかまち診療所"/>
+    <tag k="note" v="架空 SAMPLE"/>
+    <tag k="source" v="SAMPLE"/>
+  </node>
+  <node id="5004" version="1" lat="33.7018000" lon="133.2596000">
+    <tag k="name" v="架空マート駅前店"/>
+    <tag k="note" v="架空 SAMPLE"/>
+    <tag k="shop" v="supermarket"/>
+    <tag k="source" v="SAMPLE"/>
+  </node>
+  <node id="5005" version="1" lat="33.7025000" lon="133.2638000">
+    <tag k="name" v="架空ストア東町店"/>
+    <tag k="note" v="架空 SAMPLE"/>
+    <tag k="shop" v="supermarket"/>
+    <tag k="source" v="SAMPLE"/>
+  </node>
+  <node id="5006" version="1" lat="33.7025000" lon="133.2604000">
+    <tag k="amenity" v="townhall"/>
+    <tag k="name" v="架空町役場"/>
+    <tag k="note" v="架空 SAMPLE"/>
+    <tag k="source" v="SAMPLE"/>
+  </node>
+  <node id="5007" version="1" lat="33.7020000" lon="133.2615000">
+    <tag k="amenity" v="pharmacy"/>
+    <tag k="name" v="架空ひまわり薬局"/>
+    <tag k="note" v="架空 SAMPLE"/>
+    <tag k="source" v="SAMPLE"/>
+  </node>
+  <node id="5008" version="1" lat="33.7022000" lon="133.2608000">
+    <tag k="amenity" v="community_centre"/>
+    <tag k="name" v="架空町ふれあいセンター"/>
+    <tag k="note" v="架空 SAMPLE"/>
+    <tag k="source" v="SAMPLE"/>
+  </node>
+  <node id="5009" version="1" lat="33.7026000" lon="133.2580000">
+    <tag k="amenity" v="social_facility"/>
+    <tag k="name" v="架空町老人福祉センター"/>
+    <tag k="note" v="架空 SAMPLE"/>
+    <tag k="social_facility:for" v="senior"/>
+    <tag k="source" v="SAMPLE"/>
+  </node>
+  <way id="1001" version="1">
+    <nd ref="1"/>
+    <nd ref="2"/>
+    <nd ref="3"/>
+    <nd ref="4"/>
+    <nd ref="5"/>
+    <nd ref="6"/>
+    <nd ref="7"/>
+    <nd ref="8"/>
+    <nd ref="9"/>
+    <tag k="highway" v="tertiary"/>
+    <tag k="name" v="架空町道本線（SAMPLE）"/>
+    <tag k="note" v="架空 SAMPLE"/>
+    <tag k="source" v="SAMPLE"/>
+  </way>
+  <way id="1002" version="1">
+    <nd ref="4"/>
+    <nd ref="10"/>
+    <nd ref="11"/>
+    <nd ref="12"/>
+    <nd ref="13"/>
+    <nd ref="14"/>
+    <tag k="highway" v="residential"/>
+    <tag k="incline" v="18%"/>
+    <tag k="name" v="架空坂（SAMPLE）"/>
+    <tag k="note" v="架空 SAMPLE"/>
+    <tag k="source" v="SAMPLE"/>
+  </way>
+  <way id="1003" version="1">
+    <nd ref="2"/>
+    <nd ref="15"/>
+    <nd ref="16"/>
+    <nd ref="17"/>
+    <tag k="highway" v="unclassified"/>
+    <tag k="name" v="奥集落道（SAMPLE）"/>
+    <tag k="note" v="架空 SAMPLE"/>
+    <tag k="source" v="SAMPLE"/>
+  </way>
+  <way id="1004" version="1">
+    <nd ref="3"/>
+    <nd ref="18"/>
+    <nd ref="19"/>
+    <nd ref="11"/>
+    <tag k="highway" v="footway"/>
+    <tag k="name" v="中町の山道（SAMPLE）"/>
+    <tag k="note" v="架空 SAMPLE"/>
+    <tag k="source" v="SAMPLE"/>
+  </way>
+  <way id="1005" version="1">
+    <nd ref="5"/>
+    <nd ref="20"/>
+    <nd ref="21"/>
+    <tag k="highway" v="residential"/>
+    <tag k="name" v="駅前通り（SAMPLE）"/>
+    <tag k="note" v="架空 SAMPLE"/>
+    <tag k="source" v="SAMPLE"/>
+  </way>
+</osm>

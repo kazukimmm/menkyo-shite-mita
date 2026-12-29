@@ -1,0 +1,1636 @@
+openapi: 3.1.0
+info:
+  title: 免許返納リハーサル API
+  version: 0.2.0
+  description: |
+    API の形の正本。変えるときはまずこのファイルを変え、`make gen-types` で画面側の型を作り直す。
+    鍵の値は返さない（設定済みかどうかだけを返す）。住所や緯度経度をログに出さない。
+    偽物やサンプルデータで計算したときは、結果の assumptions に書く（画面に「サンプルデータで表示中」と出す）。
+servers:
+  - url: /api
+    description: 公開したサイト・手元の画面から（proxy が先頭の /api を外して API に渡す）
+  - url: http://127.0.0.1:8000
+    description: 手元の API に直接
+tags:
+  - name: rehearsal
+    description: 車なしの1週間
+  - name: lookup
+    description: 住所・行き先・返納支援を調べる
+  - name: status
+    description: 状態
+paths:
+  /geocode:
+    get:
+      operationId: geocode
+      tags: [lookup]
+      summary: 住所の文字列から候補を探す
+      description: 住所の文字列（一部でもよい）から、住所・緯度・経度の候補を返す。入力の文字列はログに出さない。
+      parameters:
+        - name: q
+          in: query
+          required: true
+          description: 住所の文字列
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 200
+      responses:
+        "200":
+          description: 候補（見つからなければ空）
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GeocodeResponse"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+  /places:
+    get:
+      operationId: listPlaces
+      tags: [lookup]
+      summary: 近くの行き先
+      description: 指定した地点から近い順に、行き先（病院・スーパーなど）を種類ごとに返す。
+      parameters:
+        - name: lat
+          in: query
+          required: true
+          schema:
+            type: number
+            minimum: -90
+            maximum: 90
+        - name: lon
+          in: query
+          required: true
+          schema:
+            type: number
+            minimum: -180
+            maximum: 180
+        - name: category
+          in: query
+          required: false
+          description: 行き先の種類。省略するとすべての種類
+          schema:
+            $ref: "#/components/schemas/PlaceCategory"
+        - name: radius_m
+          in: query
+          required: false
+          description: 探す範囲（直線距離 m）。省略すると計算の設定（candidate_max_distance_m）
+          schema:
+            type: number
+            exclusiveMinimum: 0
+            maximum: 30000
+        - name: limit
+          in: query
+          required: false
+          description: 種類ごとの最大件数
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 50
+            default: 10
+      responses:
+        "200":
+          description: 近い順の行き先
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlacesResponse"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+        "503":
+          $ref: "#/components/responses/DataNotReady"
+  /rehearsal:
+    post:
+      operationId: runRehearsal
+      tags: [rehearsal]
+      summary: 車なしの1週間を計算する
+      description: |
+        住所（緯度経度）・いつもの用事と頻度・歩ける条件から、公共交通の時刻表で「車なしの1週間」を再現する。
+        場所は約 25m の升目に丸めて計算し、同じ升目・同じ条件の結果は使い回す。
+        結果が出るまで返事をしない（順番待ちを含む）。すぐ終わる計算とデモ住所に使う。
+        時間のかかる計算は POST /rehearsal/jobs を使う。
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RehearsalRequest"
+      responses:
+        "200":
+          description: 計算の結果
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RehearsalResponse"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+        "503":
+          description: 計算できない（経路計算エンジンが使えない・データがまだ取り込まれていない・順番待ちがいっぱい）
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /rehearsal/jobs:
+    post:
+      operationId: createRehearsalJob
+      tags: [rehearsal]
+      summary: 計算を受け付ける
+      description: |
+        すぐに job_id を返す。計算は順番に進むので、GET /rehearsal/jobs/{job_id} で様子を見る。
+        同じ条件の結果が残っていれば、最初から status=done と結果を返す。
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RehearsalRequest"
+      responses:
+        "202":
+          description: 受け付けた
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RehearsalJob"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+        "503":
+          description: 順番待ちがいっぱいで受け付けられない（Retry-After に待つ秒数）・データがまだ取り込まれていない
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /rehearsal/jobs/{job_id}:
+    get:
+      operationId: getRehearsalJob
+      tags: [rehearsal]
+      summary: 計算の様子と結果
+      description: 回数制限には数えない。終わった計算は 10 分ほどで消える（消えたら 404。もう一度受け付ける）。
+      parameters:
+        - name: job_id
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: "^[A-Za-z0-9_-]{16,64}$"
+      responses:
+        "200":
+          description: 計算の様子
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RehearsalJob"
+        "404":
+          description: その計算は無い（消えたか、API が再起動した）
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+  /demos:
+    get:
+      operationId: listDemos
+      tags: [rehearsal]
+      summary: 見本の住所の一覧
+      description: 公共の場所だけ。使っているデータの版に入っていなければ空。
+      responses:
+        "200":
+          description: 見本の住所
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DemosResponse"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+  /feeds:
+    get:
+      operationId: listFeeds
+      tags: [lookup]
+      summary: 時刻表の一覧（使っているもの・対象外のもの）
+      description: 計算に使う週より前に有効期限が切れる時刻表は取り込まず、expired として返す。
+      responses:
+        "200":
+          description: 時刻表の一覧
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FeedsResponse"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+  /support:
+    get:
+      operationId: listSupport
+      tags: [lookup]
+      summary: 返納支援の一覧
+      description: 市町村の返納支援と、県全域の返納支援を、出典（URL）と時点つきで返す。
+      parameters:
+        - name: municipality_code
+          in: query
+          required: true
+          description: 全国地方公共団体コード（検査数字なしの5桁）
+          schema:
+            type: string
+            pattern: "^\\d{5}$"
+      responses:
+        "200":
+          description: 返納支援の一覧
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SupportResponse"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+        "503":
+          $ref: "#/components/responses/DataNotReady"
+  /health:
+    get:
+      operationId: getHealth
+      tags: [status]
+      summary: 生存確認と設定の状態
+      description: |
+        起動していれば 200。外部とつながる各部分が偽物か本物かも返す。
+        経路エンジン（OTP）を選んでいるのに繋がらないあいだは status=degraded（計算ができないか、偽物で動いている）。
+      responses:
+        "200":
+          description: 起動している
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthResponse"
+components:
+  responses:
+    DataNotReady:
+      description: 必要なデータがまだ取り込まれていない（DATA_MODE=real で pipeline を動かす前）
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    TooManyRequests:
+      description: 同じ接続元からの呼び出しが多すぎる（RATE_LIMIT_PER_5_MINUTES）。Retry-After に待つ秒数
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    ValidationError:
+      description: 入力が正しくない・上限を超えている・対象地域の外（入力の値は返さない）
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ValidationErrorResponse"
+  schemas:
+    # ---------- 共通 ----------
+    ErrorResponse:
+      type: object
+      additionalProperties: false
+      required: [detail]
+      properties:
+        detail:
+          type: string
+    ValidationErrorResponse:
+      type: object
+      additionalProperties: false
+      required: [detail]
+      properties:
+        detail:
+          type: array
+          items:
+            $ref: "#/components/schemas/ValidationErrorItem"
+    ValidationErrorItem:
+      type: object
+      additionalProperties: false
+      required: [loc, msg, type]
+      properties:
+        loc:
+          type: array
+          description: 正しくない項目の場所（例 ["body", "errands", 0, "times_per_week"]）
+          items:
+            type: [string, integer]
+        msg:
+          type: string
+        type:
+          type: string
+    PlaceCategory:
+      type: string
+      description: community_center = 公民館・市民会館・コミュニティセンターなど / senior_center = 老人福祉センター・老人憩の家など
+      enum: [hospital, clinic, supermarket, city_office, pharmacy, community_center, senior_center, other]
+    Weekday:
+      type: string
+      enum: [mon, tue, wed, thu, fri, sat, sun]
+    TimeWindow:
+      type: object
+      description: 時間帯（例 08:30〜12:00）
+      additionalProperties: false
+      required: [start, end]
+      properties:
+        start:
+          type: string
+          pattern: "^([01]\\d|2[0-3]):[0-5]\\d$|^24:00$"
+        end:
+          type: string
+          pattern: "^([01]\\d|2[0-3]):[0-5]\\d$|^24:00$"
+
+    # ---------- 住所・行き先 ----------
+    GeocodeResponse:
+      type: object
+      additionalProperties: false
+      required: [candidates]
+      properties:
+        candidates:
+          type: array
+          items:
+            $ref: "#/components/schemas/GeocodeCandidate"
+    GeocodeCandidate:
+      type: object
+      additionalProperties: false
+      required: [label, lat, lon, source, is_sample]
+      properties:
+        label:
+          type: string
+        lat:
+          type: number
+        lon:
+          type: number
+        source:
+          type: string
+          description: 出典
+        is_sample:
+          type: boolean
+          description: 架空のサンプル（SAMPLE）か
+    PlacesResponse:
+      type: object
+      additionalProperties: false
+      required: [places]
+      properties:
+        places:
+          type: array
+          description: 種類ごとに近い順
+          items:
+            $ref: "#/components/schemas/PlaceOut"
+    PlaceOut:
+      type: object
+      additionalProperties: false
+      required:
+        [id, category, name, lat, lon, distance_m, municipality_code, default_stay_minutes, open_windows, source, is_sample]
+      properties:
+        id:
+          type: string
+        category:
+          $ref: "#/components/schemas/PlaceCategory"
+        name:
+          type: string
+        lat:
+          type: number
+        lon:
+          type: number
+        distance_m:
+          type: number
+          description: 指定した地点からの直線距離
+        municipality_code:
+          type: string
+        default_stay_minutes:
+          type: integer
+        open_windows:
+          description: 曜日ごとの行ける時間帯。書いていない曜日は休み。null は「不明」
+          oneOf:
+            - type: object
+              propertyNames:
+                $ref: "#/components/schemas/Weekday"
+              additionalProperties:
+                type: array
+                items:
+                  $ref: "#/components/schemas/TimeWindow"
+            - type: "null"
+        source:
+          type: string
+        is_sample:
+          type: boolean
+
+    # ---------- 返納支援 ----------
+    SupportResponse:
+      type: object
+      additionalProperties: false
+      required: [municipality_code, municipality_name, table_empty, needs_review, is_sample, rules]
+      properties:
+        municipality_code:
+          type: string
+        municipality_name:
+          type: [string, "null"]
+          description: 分からなければ null
+        table_empty:
+          type: boolean
+          description: 支援の表が未入力（1件もない）か
+        needs_review:
+          type: boolean
+          description: 要確認の支援を含むか
+        is_sample:
+          type: boolean
+          description: 架空のサンプル（SAMPLE）の支援を含むか
+        rules:
+          type: array
+          items:
+            $ref: "#/components/schemas/SupportRuleOut"
+    SupportType:
+      type: string
+      enum:
+        [percent_off, half_fare, full_exemption, pass_discount, special_fare, annual_voucher, one_time_voucher, ticket, fee_subsidy, unknown]
+    TransportMode:
+      type: string
+      enum: [bus, train, tram, taxi, demand, ferry, other]
+    ValueUnit:
+      type: string
+      enum: [percent, yen, count, none]
+    SupportConditionsOut:
+      type: object
+      additionalProperties: false
+      required: [min_age, residence_required, needs_driving_history_certificate, other]
+      properties:
+        min_age:
+          type: [integer, "null"]
+        residence_required:
+          type: [boolean, "null"]
+        needs_driving_history_certificate:
+          type: [boolean, "null"]
+        other:
+          type: [string, "null"]
+    SupportRuleOut:
+      type: object
+      additionalProperties: false
+      required:
+        [support_id, municipality_code, is_prefecture_wide, provider, modes, type, area_label, service_names, value_unit, value_min, value_max, conditions, how_to_apply, needs_review, review_note, source_url, as_of, is_sample]
+      properties:
+        support_id:
+          type: string
+        municipality_code:
+          type: string
+        is_prefecture_wide:
+          type: boolean
+          description: 県全域の支援か
+        provider:
+          type: string
+        modes:
+          type: array
+          items:
+            $ref: "#/components/schemas/TransportMode"
+        type:
+          $ref: "#/components/schemas/SupportType"
+        area_label:
+          type: string
+        service_names:
+          type: array
+          items:
+            type: string
+        value_unit:
+          $ref: "#/components/schemas/ValueUnit"
+        value_min:
+          type: [number, "null"]
+        value_max:
+          type: [number, "null"]
+        conditions:
+          $ref: "#/components/schemas/SupportConditionsOut"
+        how_to_apply:
+          type: string
+        needs_review:
+          type: boolean
+        review_note:
+          type: string
+        source_url:
+          type: string
+          description: 出典
+        as_of:
+          type: [string, "null"]
+          format: date
+          description: 時点（出典を確かめた日）
+        is_sample:
+          type: boolean
+
+    # ---------- 車なしの1週間：入力 ----------
+    RehearsalRequest:
+      type: object
+      additionalProperties: false
+      required: [home, errands, walk, age_group]
+      properties:
+        home:
+          $ref: "#/components/schemas/GeoPoint"
+        errands:
+          type: array
+          minItems: 1
+          maxItems: 10
+          items:
+            $ref: "#/components/schemas/Errand"
+        walk:
+          $ref: "#/components/schemas/WalkPreference"
+        age_group:
+          $ref: "#/components/schemas/AgeGroup"
+        family_pickup_days:
+          type: array
+          description: 家族が送迎できる曜日。この曜日の用事は、公共交通で行けるときも家族の車を使う
+          maxItems: 7
+          items:
+            $ref: "#/components/schemas/Weekday"
+    GeoPoint:
+      type: object
+      additionalProperties: false
+      required: [lat, lon]
+      properties:
+        lat:
+          type: number
+          minimum: -90
+          maximum: 90
+        lon:
+          type: number
+          minimum: -180
+          maximum: 180
+    Errand:
+      type: object
+      description: いつもの用事
+      additionalProperties: false
+      required: [category]
+      properties:
+        category:
+          $ref: "#/components/schemas/PlaceCategory"
+        times_per_week:
+          type: integer
+          description: 1週間に行く回数。weekdays で曜日を決めているときは使わない（その曜日の数だけ行く）
+          minimum: 1
+          maximum: 7
+          default: 1
+        place_id:
+          description: 行き先を決めているときの ID（/places の id）。省略すると近い候補から選ぶ
+          oneOf:
+            - type: string
+              minLength: 1
+              maxLength: 100
+            - type: "null"
+        stay_minutes:
+          description: 用事にかかる時間（分）。省略すると行き先のふつうの滞在時間
+          oneOf:
+            - type: integer
+              exclusiveMinimum: 0
+              maximum: 720
+            - type: "null"
+        window:
+          description: 用事をしたい時間帯
+          oneOf:
+            - $ref: "#/components/schemas/TimeWindow"
+            - type: "null"
+        weekdays:
+          description: |
+            行く曜日を決めているとき（例：月曜と木曜）。1週間の予定には、この曜日すべてに1回ずつ入れる。
+            行き先が開いていない曜日は入れず、unassigned に数える。省略すると、行きやすい曜日に割り当てる
+          oneOf:
+            - type: array
+              minItems: 1
+              maxItems: 7
+              items:
+                $ref: "#/components/schemas/Weekday"
+            - type: "null"
+    WalkPreference:
+      type: object
+      additionalProperties: false
+      required: [max_meters]
+      properties:
+        max_meters:
+          type: number
+          description: 片道に歩ける距離の合計（m）
+          exclusiveMinimum: 0
+          maximum: 3000
+        avoid_steep:
+          type: boolean
+          description: 急な坂を避けるか
+          default: false
+    AgeGroup:
+      type: string
+      enum: ["under_65", "65_74", "75_84", "85_plus"]
+
+    # ---------- 車なしの1週間：結果 ----------
+    RehearsalResponse:
+      type: object
+      additionalProperties: false
+      required: [legs, errands, week, week_cost, one_time_supports, family_burden, todo, options, assumptions]
+      properties:
+        legs:
+          type: array
+          description: 区間（徒歩・バス・タクシーなど）。ほかの項目からは leg_ids で指す
+          items:
+            $ref: "#/components/schemas/LegOut"
+        errands:
+          type: array
+          items:
+            $ref: "#/components/schemas/ErrandOut"
+        week:
+          type: array
+          description: 基準週の7日（月〜日）
+          items:
+            $ref: "#/components/schemas/DayPlanOut"
+        week_cost:
+          $ref: "#/components/schemas/WeekCostOut"
+        one_time_supports:
+          type: array
+          description: 1回だけもらえる補助（1週間の交通費には入れない）。金額が分からないものは todo だけに出す
+          items:
+            $ref: "#/components/schemas/OneTimeSupportOut"
+        family_burden:
+          $ref: "#/components/schemas/FamilyBurdenOut"
+        todo:
+          type: array
+          items:
+            $ref: "#/components/schemas/TodoOut"
+        options:
+          type: array
+          description: 条件を1つだけ変えると良くなる案（同じ計算で確かめたもの）。すすめる順。良くなる案が無ければ空
+          items:
+            $ref: "#/components/schemas/OptionOut"
+        assumptions:
+          $ref: "#/components/schemas/AssumptionsOut"
+    OptionKind:
+      type: string
+      description: timetable = 用事の曜日や時刻をバスや列車に合わせる / walk_more = もう少し歩く / allow_steep = 急な坂も歩く
+      enum: [timetable, walk_more, allow_steep]
+    RideOut:
+      type: object
+      description: 片道で、はじめに乗る便
+      additionalProperties: false
+      required: [mode, route_name, stop_name, departs_at]
+      properties:
+        mode:
+          $ref: "#/components/schemas/LegMode"
+        route_name:
+          type: [string, "null"]
+        stop_name:
+          type: string
+          description: 乗る停留所か駅
+        departs_at:
+          type: string
+          format: date-time
+    OptionChangeOut:
+      type: object
+      description: 案で変わる用事1回分。いつ、どの便で行って帰るか
+      additionalProperties: false
+      required:
+        [errand_id, category, from_weekday, weekday, place_name, outbound_ride, return_ride, leaves_home_at, arrives_at, back_home_at]
+      properties:
+        errand_id:
+          type: string
+        category:
+          $ref: "#/components/schemas/PlaceCategory"
+        from_weekday:
+          $ref: "#/components/schemas/Weekday"
+        weekday:
+          description: 変えた後の曜日（時刻だけを変えるなら from_weekday と同じ）
+          $ref: "#/components/schemas/Weekday"
+        place_name:
+          type: string
+        outbound_ride:
+          description: 歩いて行けるなら null
+          oneOf:
+            - $ref: "#/components/schemas/RideOut"
+            - type: "null"
+        return_ride:
+          oneOf:
+            - $ref: "#/components/schemas/RideOut"
+            - type: "null"
+        leaves_home_at:
+          type: string
+          format: date-time
+        arrives_at:
+          type: string
+          format: date-time
+        back_home_at:
+          type: string
+          format: date-time
+    OptionOut:
+      type: object
+      description: 公共交通で行けるようにする案と、そのときの結果。家族・タクシーに頼む案や回数を減らす案は出さない
+      additionalProperties: false
+      required: [kind, changes, walk_meters, request, outcome]
+      properties:
+        kind:
+          $ref: "#/components/schemas/OptionKind"
+        changes:
+          type: array
+          description: 変わる用事（timetable のとき）
+          items:
+            $ref: "#/components/schemas/OptionChangeOut"
+        walk_meters:
+          type: [number, "null"]
+        request:
+          $ref: "#/components/schemas/RehearsalRequest"
+        outcome:
+          $ref: "#/components/schemas/OutcomeOut"
+    OutcomeOut:
+      type: object
+      description: 1週間の結果の要点
+      additionalProperties: false
+      required: [reachable, total, yen_with_support, yen_without_support, taxi_trips, pickups]
+      properties:
+        reachable:
+          type: integer
+          minimum: 0
+          description: 行きも帰りも、公共交通と徒歩か、家族の車で行ける回数（1週間）
+        total:
+          type: integer
+          minimum: 0
+          description: 1週間に行きたい回数（入れられなかった分も数える）
+        yen_with_support:
+          type: integer
+          minimum: 0
+        yen_without_support:
+          type: integer
+          minimum: 0
+        taxi_trips:
+          type: integer
+          minimum: 0
+          description: 1週間のタクシーの回数（片道）
+        pickups:
+          type: integer
+          minimum: 0
+          description: 1週間の家族の送迎の回数（片道）
+    LegMode:
+      type: string
+      enum: [WALK, BUS, RAIL, TRAM, FERRY, TAXI]
+    Status:
+      type: string
+      description: GREEN = 行きも帰りも公共交通と徒歩で行ける / YELLOW = 片道だけ / RED = どちらも行けない / FAMILY = 家族が送れる日なので行きも帰りも家族の車（week の用事だけに付く）
+      enum: [GREEN, YELLOW, RED, FAMILY]
+    ReasonCode:
+      type: string
+      enum: [NO_RETURN_TRIP, TOO_STEEP, TOO_FAR_WALK, NO_SERVICE_THAT_DAY, NO_OUTBOUND_TRIP, PLACE_CLOSED]
+    TravelBy:
+      type: string
+      description: transit = 公共交通と徒歩 / family = 家族の送迎 / taxi = タクシー
+      enum: [transit, family, taxi]
+    LegOut:
+      type: object
+      additionalProperties: false
+      required:
+        [id, mode, from_name, to_name, start_time, end_time, distance_m, geometry, route_name, fare_yen, fare_estimated, fare_parts, fare_with_previous, wait_minutes, elevation, steep_sections]
+      properties:
+        id:
+          type: string
+        mode:
+          $ref: "#/components/schemas/LegMode"
+        from_name:
+          type: string
+        to_name:
+          type: string
+        start_time:
+          type: string
+          format: date-time
+        end_time:
+          type: string
+          format: date-time
+        distance_m:
+          type: number
+          description: 道のり。fare_estimated の区間は、直線距離から見積もった値
+        geometry:
+          type: string
+          description: エンコード済みポリライン（精度 1e-5）。fare_estimated の区間は空
+        route_name:
+          type: [string, "null"]
+          description: 路線名（バス・電車のとき）
+        fare_yen:
+          type: [integer, "null"]
+          description: 支援なしの運賃。分からなければ null
+        fare_estimated:
+          type: boolean
+          description: 車の道がつながらないタクシーの区間。直線距離から見積もった概算（時間・道のりも）。画面に「概算」と出す
+        fare_parts:
+          type: array
+          description: 運賃表から引いた鉄道の区間の内訳（会社ごと）。fare_yen はこの合計。ほかの区間は空
+          items:
+            $ref: "#/components/schemas/FarePartOut"
+        fare_with_previous:
+          type: boolean
+          description: 前の列車から通しの運賃にした区間。運賃は前の区間に入れてある（特急料金だけが残ることがある）
+        wait_minutes:
+          type: number
+          description: この区間に乗る前の待ち時間（分）。前の区間の到着から数える。帰りの最初の区間は用事が終わってから、行きの最初の区間は 0
+        elevation:
+          description: 徒歩で標高があるとき、[始まりからの距離 m, 標高 m] の並び。無ければ null
+          oneOf:
+            - type: array
+              items:
+                type: array
+                minItems: 2
+                maxItems: 2
+                items:
+                  type: number
+            - type: "null"
+        steep_sections:
+          type: array
+          items:
+            $ref: "#/components/schemas/SteepSectionOut"
+    FarePartOut:
+      type: object
+      additionalProperties: false
+      required: [from_name, to_name, fare_yen, express_fee_yen, needs_review]
+      properties:
+        from_name:
+          type: string
+        to_name:
+          type: string
+        fare_yen:
+          type: integer
+          description: 運賃（特急料金を含まない）
+        express_fee_yen:
+          type: integer
+          description: 自由席特急料金（特急に乗らなければ 0）
+        needs_review:
+          type: boolean
+          description: 運賃表に「要確認」とある区間。画面に小さく「要確認」と出す
+    SteepSectionOut:
+      type: object
+      additionalProperties: false
+      required: [start_m, end_m, max_grade_percent, grade_percent]
+      properties:
+        start_m:
+          type: number
+          description: 区間の始まりからの距離
+        end_m:
+          type: number
+        max_grade_percent:
+          type: number
+          description: いちばん急なところの勾配（上りが正）
+        grade_percent:
+          type: number
+          description: この範囲の平均の勾配
+    ErrandOut:
+      type: object
+      additionalProperties: false
+      required:
+        [errand_id, category, times_per_week, place, candidate_place_ids, days, assigned_dates, unassigned, transit_days]
+      properties:
+        errand_id:
+          type: string
+        category:
+          $ref: "#/components/schemas/PlaceCategory"
+        times_per_week:
+          type: integer
+          description: 基準週に入れる回数
+        place:
+          description: 判定に使った行き先。見つからなければ null
+          oneOf:
+            - $ref: "#/components/schemas/ErrandPlace"
+            - type: "null"
+        candidate_place_ids:
+          type: array
+          items:
+            type: string
+        days:
+          type: array
+          description: 曜日ごとの判定（行き先が休みの日は available=false）
+          items:
+            $ref: "#/components/schemas/ErrandDay"
+        assigned_dates:
+          type: array
+          description: 1週間の予定に入れた日
+          items:
+            type: string
+            format: date
+        unassigned:
+          type: integer
+          description: 上限などで1週間に入れられなかった回数
+        transit_days:
+          type: array
+          description: 行きも帰りも公共交通と徒歩で行ける曜日と、その時刻（時間帯の希望は外して探す）。いまの予定で全部行ける用事は空
+          items:
+            $ref: "#/components/schemas/TransitDayOut"
+    TransitDayOut:
+      type: object
+      additionalProperties: false
+      required:
+        [weekday, place_name, leaves_home_at, back_home_at, fare_yen, fare_unknown, walk_distance_m, wait_minutes]
+      properties:
+        weekday:
+          $ref: "#/components/schemas/Weekday"
+        place_name:
+          type: string
+        leaves_home_at:
+          type: string
+          format: date-time
+        back_home_at:
+          type: string
+          format: date-time
+        fare_yen:
+          type: integer
+          description: 往復の運賃（返納の割引を使う前）
+        fare_unknown:
+          type: boolean
+        walk_distance_m:
+          type: number
+        wait_minutes:
+          type: number
+    ErrandPlace:
+      type: object
+      additionalProperties: false
+      required: [id, name, distance_m, lat, lon]
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        distance_m:
+          type: number
+          description: 自宅からの直線距離
+        lat:
+          type: number
+        lon:
+          type: number
+    ErrandDay:
+      type: object
+      additionalProperties: false
+      required:
+        [date, weekday, available, status, reasons, errand_start, errand_end, outbound_leg_ids, return_leg_ids]
+      properties:
+        date:
+          type: string
+          format: date
+        weekday:
+          $ref: "#/components/schemas/Weekday"
+        available:
+          type: boolean
+          description: 行き先が開いていて用事ができる日か
+        status:
+          $ref: "#/components/schemas/Status"
+        reasons:
+          type: array
+          items:
+            $ref: "#/components/schemas/ReasonCode"
+        errand_start:
+          type: [string, "null"]
+          format: date-time
+        errand_end:
+          type: [string, "null"]
+          format: date-time
+        outbound_leg_ids:
+          type: array
+          description: 行きの代表の経路（公共交通と徒歩で行けないときは空）
+          items:
+            type: string
+        return_leg_ids:
+          type: array
+          description: 帰りの代表の経路（公共交通と徒歩で帰れないときは空）
+          items:
+            type: string
+    DayPlanOut:
+      type: object
+      additionalProperties: false
+      required: [date, weekday, family_pickup, visits]
+      properties:
+        date:
+          type: string
+          format: date
+        weekday:
+          $ref: "#/components/schemas/Weekday"
+        family_pickup:
+          type: boolean
+          description: 家族が送迎できる日か
+        visits:
+          type: array
+          description: その日の用事（時刻の順）
+          items:
+            $ref: "#/components/schemas/VisitOut"
+    VisitOut:
+      type: object
+      additionalProperties: false
+      required:
+        [errand_id, category, place_id, place_name, status, reasons, errand_start, errand_end, outbound, return_trip]
+      properties:
+        errand_id:
+          type: string
+        category:
+          $ref: "#/components/schemas/PlaceCategory"
+        place_id:
+          type: string
+        place_name:
+          type: string
+        status:
+          $ref: "#/components/schemas/Status"
+        reasons:
+          type: array
+          items:
+            $ref: "#/components/schemas/ReasonCode"
+        errand_start:
+          type: string
+          format: date-time
+        errand_end:
+          type: string
+          format: date-time
+        outbound:
+          $ref: "#/components/schemas/TripOut"
+        return_trip:
+          $ref: "#/components/schemas/TripOut"
+    TripOut:
+      type: object
+      description: 片道の行き方
+      additionalProperties: false
+      required: [by, leg_ids, start_time, end_time, fare_yen, fare_unknown, walk_distance_m, wait_minutes]
+      properties:
+        by:
+          $ref: "#/components/schemas/TravelBy"
+        leg_ids:
+          type: array
+          description: 区間（家族の送迎のときは空）
+          items:
+            type: string
+        start_time:
+          type: [string, "null"]
+          format: date-time
+          description: 出発（家族の送迎のときは null）
+        end_time:
+          type: [string, "null"]
+          format: date-time
+        fare_yen:
+          type: integer
+          description: 支援なしの運賃のうち、分かる区間の合計。fare_unknown のときは実際はこれより高い
+        fare_unknown:
+          type: boolean
+          description: 運賃が分からない区間（fare_yen が null の区間）を含む。画面に「運賃不明」と出す
+        walk_distance_m:
+          type: number
+        wait_minutes:
+          type: number
+          description: 乗り継ぎなどの待ち時間の合計
+    WeekCostOut:
+      type: object
+      description: |
+        この1週間の移動費（予定に入れた分をそのまま足した額。月には直さない）。
+        年間の利用券は、1週間分に割った額だけ引く。
+        items の yen を全部足すと with_support、kind=fare だけを足すと without_support になる。
+        運賃が分からない区間は 0 円とせず、どの額にも入れない（fare_unknown_leg_ids に並べる）。
+      additionalProperties: false
+      required: [without_support, with_support, items, taxi, high_cost, fare_unknown, fare_unknown_leg_ids]
+      properties:
+        without_support:
+          type: integer
+          minimum: 0
+        with_support:
+          type: integer
+          minimum: 0
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/CostLine"
+        taxi:
+          $ref: "#/components/schemas/TaxiSummaryOut"
+        high_cost:
+          $ref: "#/components/schemas/HighCostOut"
+        fare_unknown:
+          type: boolean
+          description: 運賃が分からない区間を含む。with_support・without_support は分かる区間だけの額で、実際はこれより高い
+        fare_unknown_leg_ids:
+          type: array
+          description: 運賃が分からない区間（公共交通。予定に入れたもの）
+          items:
+            type: string
+    OneTimeSupportOut:
+      type: object
+      additionalProperties: false
+      required: [support_id, label, yen]
+      properties:
+        support_id:
+          type: string
+        label:
+          type: string
+        yen:
+          type: integer
+          minimum: 1
+    TaxiSummaryOut:
+      type: object
+      description: タクシー代の内訳（支援を使う前）。タクシーを使わなければ rides は空
+      additionalProperties: false
+      required: [rides, trips, estimated_trips]
+      properties:
+        rides:
+          type: array
+          items:
+            $ref: "#/components/schemas/TaxiRideOut"
+        trips:
+          type: integer
+          description: 片道を1回と数えた、1週間の回数
+        estimated_trips:
+          type: integer
+          description: そのうち、車の道のりが分からず、直線距離から見積もった回数
+    TaxiRideOut:
+      type: object
+      description: 同じ行き先・同じ運賃のタクシー。trips × yen_per_trip が1週間の額
+      additionalProperties: false
+      required: [place_name, trips, yen_per_trip, distance_km, estimated, leg_ids]
+      properties:
+        place_name:
+          type: string
+          description: 家との間を乗る行き先
+        trips:
+          type: integer
+        yen_per_trip:
+          type: integer
+          minimum: 0
+        distance_km:
+          type: number
+        estimated:
+          type: boolean
+          description: 直線距離から見積もった道のりか
+        leg_ids:
+          type: array
+          items:
+            type: string
+    HighCostOut:
+      type: object
+      description: 1週間の費用が threshold_yen 以上のときに出す理由。支援なしの額が届かなければ reason は null
+      additionalProperties: false
+      required: [threshold_yen, reason]
+      properties:
+        threshold_yen:
+          type: integer
+          minimum: 0
+        reason:
+          type: [string, "null"]
+    CostLine:
+      type: object
+      additionalProperties: false
+      required: [kind, category, label, yen, leg_ids, support_id]
+      properties:
+        kind:
+          type: string
+          description: fare = 運賃（支援なし） / support = 支援で安くなった額（yen は負）
+          enum: [fare, support]
+        category:
+          type: string
+          enum: [transit, taxi]
+        label:
+          type: string
+        yen:
+          type: integer
+        leg_ids:
+          type: array
+          description: この額のもとになった区間
+          items:
+            type: string
+        support_id:
+          type: [string, "null"]
+    FamilyBurdenOut:
+      type: object
+      description: 家族の車かタクシーを使う片道の、1週間の回数
+      additionalProperties: false
+      required: [pickups, taxi_trips, one_ways, family_days]
+      properties:
+        pickups:
+          type: integer
+          description: 家族の送迎（片道）の回数
+        taxi_trips:
+          type: integer
+          description: タクシー（片道）の回数
+        one_ways:
+          type: integer
+          description: 家族の車かタクシーを使う片道の回数（送迎＋タクシー）
+        family_days:
+          type: array
+          description: 送迎を入れた日
+          items:
+            type: string
+            format: date
+    TodoKind:
+      type: string
+      description: |
+        get_certificate = 運転経歴証明書を受け取る / apply_support = 支援を申し込む /
+        check_support = 支援を確かめる / alternative_place = 別の行き先を考える /
+        check_on_demand = 予約して乗る乗り物（計算に入っていない）が使えるか確かめる
+      enum: [get_certificate, apply_support, check_support, alternative_place, check_on_demand]
+    TodoOut:
+      type: object
+      additionalProperties: false
+      required: [kind, title, detail, reason, needs_review, support_id, errand_id, place_id, source_url]
+      properties:
+        kind:
+          $ref: "#/components/schemas/TodoKind"
+        title:
+          type: string
+        detail:
+          type: string
+        reason:
+          type: [string, "null"]
+          description: なぜこれが出たか（例「○○町にお住まいのため」）
+        needs_review:
+          type: boolean
+          description: 支援の内容を確認中か（確認中のものは金額の計算に使わない）
+        support_id:
+          type: [string, "null"]
+        errand_id:
+          type: [string, "null"]
+        place_id:
+          type: [string, "null"]
+        source_url:
+          type: [string, "null"]
+    JobStatus:
+      type: string
+      description: waiting=順番待ち / running=計算中 / done=完了 / failed=失敗
+      enum: [waiting, running, done, failed]
+    JobProgress:
+      type: object
+      description: 計算の進み具合
+      additionalProperties: false
+      required: [done, total, percent]
+      properties:
+        done:
+          type: integer
+          minimum: 0
+          description: 調べ終わった行き先の数
+        total:
+          type: integer
+          minimum: 0
+          description: 調べる行き先の数（まだ決まっていなければ 0）
+        percent:
+          type: integer
+          minimum: 0
+          maximum: 100
+          description: 全体の進み（経路の問い合わせの数で数える）
+    RehearsalJob:
+      type: object
+      additionalProperties: false
+      required: [job_id, status, position, progress, result, error]
+      properties:
+        job_id:
+          type: string
+        status:
+          $ref: "#/components/schemas/JobStatus"
+        position:
+          type: [integer, "null"]
+          description: 順番待ちの何番目か（1 から）。待っていなければ null
+        progress:
+          $ref: "#/components/schemas/JobProgress"
+        result:
+          oneOf:
+            - $ref: "#/components/schemas/RehearsalResponse"
+            - type: "null"
+          description: 結果（status=done のときだけ）
+        error:
+          type: [string, "null"]
+          description: 失敗の理由（status=failed のときだけ）
+    DemosResponse:
+      type: object
+      additionalProperties: false
+      required: [demos]
+      properties:
+        demos:
+          type: array
+          items:
+            $ref: "#/components/schemas/DemoHomeOut"
+    DemoHomeOut:
+      type: object
+      description: 見本の住所1つ（入力の画面で選べる家の場所）
+      additionalProperties: false
+      required: [home_id, label, reading, municipality, municipality_reading, address, expected, is_sample, ready, request, outcome]
+      properties:
+        home_id:
+          type: string
+        label:
+          type: string
+        reading:
+          type: string
+          description: label の読みがな（分からなければ空）
+        municipality:
+          type: string
+          description: 市町村の名前（分からなければ空）
+        municipality_reading:
+          type: string
+          description: 市町村の名前の読みがな（分からなければ空）
+        address:
+          type: string
+        expected:
+          type: string
+          description: 結果のひとこと（無ければ空）
+        is_sample:
+          type: boolean
+        ready:
+          type: boolean
+          description: 前もって計算した結果があり、POST /rehearsal がすぐ返るか
+        request:
+          $ref: "#/components/schemas/RehearsalRequest"
+        outcome:
+          oneOf:
+            - $ref: "#/components/schemas/OutcomeOut"
+            - type: "null"
+          description: 前もって計算した結果の要点（ready でなければ null）
+    AssumptionsOut:
+      type: object
+      description: 計算の前提
+      additionalProperties: false
+      required:
+        [region, base_week, settings, data_as_of, components, fake_components, uses_sample_data, notice, needs_review_support_ids, near_uncovered_station, notes]
+      properties:
+        region:
+          $ref: "#/components/schemas/RegionSummary"
+        base_week:
+          $ref: "#/components/schemas/BaseWeekOut"
+        settings:
+          type: object
+          description: 使った計算の設定値（config/rehearsal.yaml）
+          additionalProperties: true
+        data_as_of:
+          type: array
+          description: 使ったデータの時点
+          items:
+            $ref: "#/components/schemas/DataAsOf"
+        components:
+          type: array
+          description: 外部とつながる各部分で、実際に使ったもの
+          items:
+            $ref: "#/components/schemas/ComponentUse"
+        fake_components:
+          type: array
+          description: 偽物で動いた部品（例 "routing=fake"）
+          items:
+            type: string
+        uses_sample_data:
+          type: boolean
+          description: 架空のサンプル（SAMPLE）のデータを使ったか
+        notice:
+          type: [string, "null"]
+          description: 画面に出す注意（例「サンプルデータで表示中」）。無ければ null
+        needs_review_support_ids:
+          type: array
+          description: 要確認の支援
+          items:
+            type: string
+        near_uncovered_station:
+          type: [string, "null"]
+          description: 家の近くにある、時刻表が無く計算に入っていない鉄道の駅の名前（鉄道の名前は region.uncovered_rail）。無ければ null
+        notes:
+          type: array
+          description: 計算の決めごとと注意（文章）
+          items:
+            type: string
+    BaseWeekOut:
+      type: object
+      additionalProperties: false
+      required: [start, end, skipped, uses_service_calendar]
+      properties:
+        start:
+          type: string
+          format: date
+        end:
+          type: string
+          format: date
+        skipped:
+          type: array
+          description: 祝日などで飛ばした週
+          items:
+            $ref: "#/components/schemas/SkippedWeekOut"
+        uses_service_calendar:
+          type: boolean
+          description: 時刻表の運行日を見て選んだか
+    SkippedWeekOut:
+      type: object
+      additionalProperties: false
+      required: [monday, reason]
+      properties:
+        monday:
+          type: string
+          format: date
+        reason:
+          type: string
+    FeedsResponse:
+      type: object
+      additionalProperties: false
+      required: [feeds]
+      properties:
+        feeds:
+          type: array
+          items:
+            $ref: "#/components/schemas/FeedOut"
+    FeedStatus:
+      type: string
+      enum: [used, expired]
+      description: expired は、計算に使う週より前に期限が切れるので対象外
+    FeedOut:
+      type: object
+      additionalProperties: false
+      required: [id, name, status, valid_from, valid_to, is_sample]
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        status:
+          $ref: "#/components/schemas/FeedStatus"
+        valid_from:
+          type: [string, "null"]
+          format: date
+        valid_to:
+          type: [string, "null"]
+          format: date
+        is_sample:
+          type: boolean
+    DataAsOf:
+      type: object
+      additionalProperties: false
+      required: [name, as_of, version, valid_from, valid_to, is_sample]
+      properties:
+        name:
+          type: string
+        as_of:
+          type: [string, "null"]
+          format: date
+          description: データの時点（分からなければ null）
+        version:
+          type: [string, "null"]
+        valid_from:
+          type: [string, "null"]
+          format: date
+          description: 有効な期間の始まり（時刻表など）
+        valid_to:
+          type: [string, "null"]
+          format: date
+        is_sample:
+          type: boolean
+    ComponentUse:
+      type: object
+      additionalProperties: false
+      required: [name, active, is_fake]
+      properties:
+        name:
+          type: string
+          description: data / routing / geocoder / support_rules / storage
+        active:
+          type: string
+        is_fake:
+          type: boolean
+
+    # ---------- 状態 ----------
+    HealthResponse:
+      type: object
+      additionalProperties: false
+      required: [status, region, components, api_keys, unset, datasets, real_parts, unimplemented]
+      properties:
+        status:
+          type: string
+          enum: [ok, degraded]
+        region:
+          $ref: "#/components/schemas/RegionSummary"
+        components:
+          $ref: "#/components/schemas/Components"
+        api_keys:
+          $ref: "#/components/schemas/ApiKeys"
+        unset:
+          type: array
+          description: 空欄（未設定）で既定値を使っている環境変数の名前
+          items:
+            type: string
+        datasets:
+          type: array
+          description: 読み込んだ各データの件数と注意書き（例：返納支援ルール 0件「支援ルール0件（未入力）」）
+          items:
+            $ref: "#/components/schemas/DatasetStatus"
+        real_parts:
+          type: array
+          description: DATA_MODE=real のときに使う部品の一覧（実装済みか・データがあるか）
+          items:
+            $ref: "#/components/schemas/RealPart"
+        unimplemented:
+          type: array
+          description: 骨組みのまま（未実装）の部品のクラス名。設定で選んでいなくても出す。空なら全部実装済み
+          items:
+            type: string
+    RealPart:
+      type: object
+      description: DATA_MODE=real のときに使う部品1つの状態
+      additionalProperties: false
+      required: [name, adapter, implemented, has_data, note]
+      properties:
+        name:
+          type: string
+        adapter:
+          type: string
+          description: 使う実装のクラス名
+        implemented:
+          type: boolean
+          description: 実装済みか（false は骨組みのまま）
+        has_data:
+          type: ["boolean", "null"]
+          description: データがあるか。件数では分からないもの（外の住所検索・経路計算・置き場）は null
+        note:
+          type: ["string", "null"]
+    DatasetStatus:
+      type: object
+      additionalProperties: false
+      required: [name, count, note, needs_review, is_sample]
+      properties:
+        name:
+          type: string
+        count:
+          type: ["integer", "null"]
+          description: 読めた件数。読めない・まだ作っていないときは null
+        note:
+          type: ["string", "null"]
+          description: 注意書き（未入力・要確認・読めない理由など）
+        needs_review:
+          type: boolean
+          description: 要確認のデータを含むか（画面に「要確認の支援を含む」と出す）
+        is_sample:
+          type: boolean
+          description: 架空のサンプル（SAMPLE）か
+    RegionSummary:
+      type: object
+      additionalProperties: false
+      required: [id, name, timezone, uncovered_rail, handmade_rail]
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        timezone:
+          type: string
+        uncovered_rail:
+          type: [string, "null"]
+          description: 計算に入っていない鉄道の名前（例「JR・○○鉄道」）。無いか、注記を出さない設定なら null
+        handmade_rail:
+          description: 公開されていないため、人が手で作った鉄道の時刻表・運賃の説明と出典。無ければ null。null でなければ、uncovered_rail は一部の鉄道だけ
+          oneOf:
+            - $ref: "#/components/schemas/HandmadeRailOut"
+            - type: "null"
+    HandmadeRailOut:
+      type: object
+      additionalProperties: false
+      required: [text, station_attribution, sources]
+      properties:
+        text:
+          type: string
+        station_attribution:
+          type: [string, "null"]
+          description: 駅の位置の出典
+        sources:
+          type: array
+          items:
+            $ref: "#/components/schemas/DataSourceOut"
+    DataSourceOut:
+      type: object
+      additionalProperties: false
+      required: [operator, title, revised, url, used_for]
+      properties:
+        operator:
+          type: string
+        title:
+          type: string
+        revised:
+          type: string
+          description: 改正日（分からなければ空）
+        url:
+          type: string
+        used_for:
+          type: string
+          description: この資料から作った部分（書いていなければ空）
+    Components:
+      type: object
+      description: 外部とつながる各部分の状態
+      additionalProperties: false
+      required: [data, routing, geocoder, support_rules, storage]
+      properties:
+        data:
+          $ref: "#/components/schemas/ComponentStatus"
+        routing:
+          $ref: "#/components/schemas/ComponentStatus"
+        geocoder:
+          $ref: "#/components/schemas/ComponentStatus"
+        support_rules:
+          $ref: "#/components/schemas/ComponentStatus"
+        storage:
+          $ref: "#/components/schemas/ComponentStatus"
+    ComponentStatus:
+      type: object
+      additionalProperties: false
+      required: [setting, selected, active, is_fake, warning]
+      properties:
+        setting:
+          type: string
+          description: 切り替えに使う環境変数の名前
+        selected:
+          type: string
+          description: 設定で選ばれた値
+        active:
+          type: string
+          description: 実際に使っている値（必要な値が無ければ偽物に戻る）
+        is_fake:
+          type: boolean
+          description: 偽物（サンプル）で動いているか
+        warning:
+          type: ["string", "null"]
+          description: 選んだ本物が使えず偽物に戻したときの理由
+    ApiKeys:
+      type: object
+      description: 鍵が設定済みかどうか（値は返さない）
+      additionalProperties: false
+      required: [ODPT_API_KEY, REINFOLIB_API_KEY]
+      properties:
+        ODPT_API_KEY:
+          type: boolean
+        REINFOLIB_API_KEY:
+          type: boolean

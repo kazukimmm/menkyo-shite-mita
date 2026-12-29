@@ -1,0 +1,3 @@
+route_id,agency_id,route_short_name,route_long_name,route_type,route_color,route_text_color
+R1,sample-bus,1,架空町線（SAMPLE）,3,1E64C8,FFFFFF
+R2,sample-bus,2,奥集落線（SAMPLE）,3,2E7D32,FFFFFF

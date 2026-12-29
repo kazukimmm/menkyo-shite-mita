@@ -1,0 +1,5 @@
+# 架空 SAMPLE：架空町のサンプルデータ。実在の場所・人・事業者ではない。
+municipality_code,support_id,provider,modes,agency_ids,applies_in_municipalities,type,area_label,service_names,value_unit,value_min,value_max,needs_review,review_note,min_age,residence_required,needs_driving_history_certificate,other_conditions,how_to_apply,source_url,as_of,is_sample
+99999,sample-bus-half,架空町（SAMPLE）,bus,sample-bus,99999,half_fare,架空町内,架空町線|奥集落線,percent,50,50,false,,65,true,true,,架空町役場の窓口で運転経歴証明書を見せて申請（SAMPLE）,SAMPLE,2026-12-01,true
+99999,sample-taxi-voucher,架空町（SAMPLE）,taxi,,99999,annual_voucher,架空町内,,yen,6000,6000,false,,65,true,true,年度ごとに1回交付,架空町役場の窓口で申請（SAMPLE）,SAMPLE,2026-12-01,true
+99000,sample-pref-taxi-10off,架空県タクシー協会（SAMPLE）,taxi,,99999,percent_off,架空県全域,,percent,10,10,false,,,,true,乗車時に運転経歴証明書を見せる,乗車時に提示（SAMPLE）,SAMPLE,2026-12-01,true

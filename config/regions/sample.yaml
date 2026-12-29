@@ -1,0 +1,53 @@
+# 地域設定：架空町（SAMPLE）
+# すべて架空の値。DATA_MODE=fixture のときの既定の地域。DATA_MODE=real では使えない（is_sample: true）。
+# 座標は高知県内の山あいに置いているが、実在の町・道・バスではない。
+
+id: sample
+name: 架空町（SAMPLE）
+timezone: Asia/Tokyo
+is_sample: true
+
+# 架空県（SAMPLE）の県全域コード
+prefecture_wide_code: "99000"
+
+# 架空町の範囲（250m メッシュ 5×4 の外枠と同じ）
+bbox:
+  west: 133.25
+  south: 33.7
+  east: 133.265625
+  north: 33.708333
+
+gtfs_feeds:
+  - id: sample-bus
+    name: 架空町営バス（SAMPLE）
+    url: ""
+    license: "架空 SAMPLE（自由に使ってよい）"
+
+# OSM は data/fixtures/osm/sample.osm を使う（URL なし）
+osm_extract_url: ""
+
+# 架空のタクシー運賃（SAMPLE）。高知県の公示に近い値にしている
+taxi_fare:
+  initial_distance_m: 1000
+  initial_fare_yen: 650
+  step_distance_m: 298
+  step_fare_yen: 100
+  source: SAMPLE
+  as_of: 2026-11-30
+  detour_ratio: 1.5
+
+# 代表地点（make sanity と make data-report の OTP の確認に使う）。見本の家3軒と同じ架空の地点（SAMPLE）
+sanity_points:
+  - {id: home-station, label: 駅前の家（SAMPLE）, lat: 33.70245, lon: 133.25985}
+  - {id: home-hill, label: 坂の上の家（SAMPLE）, lat: 33.70620, lon: 133.25850}
+  - {id: home-hamlet, label: 奥集落の家（SAMPLE）, lat: 33.70760, lon: 133.25150}
+
+# 予約して乗る乗り物（架空 SAMPLE）。公共交通で行けない用事がある人に案内だけを出す
+on_demand_services:
+  - municipality_code: "99999"
+    name: 架空町の予約制の乗合タクシー（SAMPLE）
+    areas: 奥集落（架空）
+    how_to_use: 前もって電話で予約する
+    contact: 架空町役場（SAMPLE）
+    source_url: "SAMPLE（架空）"
+    as_of: 2026-11-30

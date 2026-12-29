@@ -1,0 +1,32 @@
+{
+  "name": "menkyo-henno-rehearsal",
+  "private": true,
+  "version": "0.1.0",
+  "description": "免許返納リハーサル（モノレポのルート。Node は npm workspaces で管理）",
+  "workspaces": [
+    "packages/contracts",
+    "apps/web",
+    "infra"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c blue,green \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "uv run uvicorn rehearsal.main:app --reload --reload-dir services/api/src --reload-dir config --host 127.0.0.1 --port 8000 --app-dir services/api/src",
+    "dev:web": "npm run dev -w apps/web",
+    "generate": "npm run generate -w packages/contracts",
+    "test": "npm run test --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "concurrently": "^10.1.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "typescript": "~6.0.0",
+    "typescript-eslint": "^8.76.0"
+  }
+}

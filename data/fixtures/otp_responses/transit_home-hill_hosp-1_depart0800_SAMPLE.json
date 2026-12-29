@@ -1,0 +1,719 @@
+{
+ "data": {
+  "transit": {
+   "routingErrors": [],
+   "edges": [
+    {
+     "node": {
+      "start": "2027-01-13T08:21:18+09:00",
+      "end": "2027-01-13T08:36:02+09:00",
+      "legs": [
+       {
+        "id": null,
+        "mode": "WALK",
+        "distance": 477.51,
+        "start": {
+         "scheduledTime": "2027-01-13T08:21:18+09:00"
+        },
+        "end": {
+         "scheduledTime": "2027-01-13T08:34:00+09:00"
+        },
+        "from": {
+         "name": "架空町坂上3-5（SAMPLE）",
+         "stop": null
+        },
+        "to": {
+         "name": "坂下",
+         "stop": {
+          "gtfsId": "1:S03"
+         }
+        },
+        "legGeometry": {
+         "points": "wfvlEs`jlXnAg@~Cy@fElAfEmArDd@??"
+        },
+        "route": null,
+        "agency": null,
+        "trip": null,
+        "fareProducts": [],
+        "steps": [
+         {
+          "distance": 477.51,
+          "elevationProfile": [
+           {
+            "distance": 0.0,
+            "elevation": 234.97
+           },
+           {
+            "distance": 10.0,
+            "elevation": 234.22
+           },
+           {
+            "distance": 20.0,
+            "elevation": 233.27
+           },
+           {
+            "distance": 30.0,
+            "elevation": 232.15
+           },
+           {
+            "distance": 40.0,
+            "elevation": 230.76
+           },
+           {
+            "distance": 50.0,
+            "elevation": 229.22
+           },
+           {
+            "distance": 60.0,
+            "elevation": 227.43
+           },
+           {
+            "distance": 70.0,
+            "elevation": 225.5
+           },
+           {
+            "distance": 80.0,
+            "elevation": 223.43
+           },
+           {
+            "distance": 90.0,
+            "elevation": 221.16
+           },
+           {
+            "distance": 100.0,
+            "elevation": 218.77
+           },
+           {
+            "distance": 110.0,
+            "elevation": 216.24
+           },
+           {
+            "distance": 120.0,
+            "elevation": 213.57
+           },
+           {
+            "distance": 130.0,
+            "elevation": 210.84
+           },
+           {
+            "distance": 140.0,
+            "elevation": 208.02
+           },
+           {
+            "distance": 150.0,
+            "elevation": 205.78
+           },
+           {
+            "distance": 160.0,
+            "elevation": 203.47
+           },
+           {
+            "distance": 170.0,
+            "elevation": 201.09
+           },
+           {
+            "distance": 180.0,
+            "elevation": 198.6
+           },
+           {
+            "distance": 190.0,
+            "elevation": 196.06
+           },
+           {
+            "distance": 200.0,
+            "elevation": 193.49
+           },
+           {
+            "distance": 210.0,
+            "elevation": 190.84
+           },
+           {
+            "distance": 220.0,
+            "elevation": 188.2
+           },
+           {
+            "distance": 230.0,
+            "elevation": 185.55
+           },
+           {
+            "distance": 240.0,
+            "elevation": 182.83
+           },
+           {
+            "distance": 250.0,
+            "elevation": 180.14
+           },
+           {
+            "distance": 258.55,
+            "elevation": 177.87
+           },
+           {
+            "distance": 517.09,
+            "elevation": 177.87
+           },
+           {
+            "distance": 527.09,
+            "elevation": 175.12
+           },
+           {
+            "distance": 537.09,
+            "elevation": 172.38
+           },
+           {
+            "distance": 547.09,
+            "elevation": 169.71
+           },
+           {
+            "distance": 557.09,
+            "elevation": 167.15
+           },
+           {
+            "distance": 567.09,
+            "elevation": 164.64
+           },
+           {
+            "distance": 577.09,
+            "elevation": 162.16
+           },
+           {
+            "distance": 587.09,
+            "elevation": 159.79
+           },
+           {
+            "distance": 597.09,
+            "elevation": 157.46
+           },
+           {
+            "distance": 607.09,
+            "elevation": 155.14
+           },
+           {
+            "distance": 617.09,
+            "elevation": 152.82
+           },
+           {
+            "distance": 627.09,
+            "elevation": 150.43
+           },
+           {
+            "distance": 637.09,
+            "elevation": 148.04
+           },
+           {
+            "distance": 647.09,
+            "elevation": 145.61
+           },
+           {
+            "distance": 657.09,
+            "elevation": 143.09
+           },
+           {
+            "distance": 667.09,
+            "elevation": 140.44
+           },
+           {
+            "distance": 677.09,
+            "elevation": 137.72
+           },
+           {
+            "distance": 687.09,
+            "elevation": 135.09
+           },
+           {
+            "distance": 697.09,
+            "elevation": 132.55
+           },
+           {
+            "distance": 707.09,
+            "elevation": 130.24
+           },
+           {
+            "distance": 717.09,
+            "elevation": 128.28
+           },
+           {
+            "distance": 727.09,
+            "elevation": 126.77
+           },
+           {
+            "distance": 736.05,
+            "elevation": 125.83
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "rO0ABXdRABhTQ0hFRFVMRURfVFJBTlNJVF9MRUdfVjMAETE6UjEtV0VFS0RBWS0wLTAyAAoyMDI3LTAxLTEzAAAAAgAAAAQABTE6UzAzAAUxOlMwNQAA",
+        "mode": "BUS",
+        "distance": 281.0,
+        "start": {
+         "scheduledTime": "2027-01-13T08:34:00+09:00"
+        },
+        "end": {
+         "scheduledTime": "2027-01-13T08:36:00+09:00"
+        },
+        "from": {
+         "name": "坂下",
+         "stop": {
+          "gtfsId": "1:S03"
+         }
+        },
+        "to": {
+         "name": "病院前",
+         "stop": {
+          "gtfsId": "1:S05"
+         }
+        },
+        "legGeometry": {
+         "points": "cmulEobjlXSoFz@gJ"
+        },
+        "route": {
+         "gtfsId": "1:R1",
+         "shortName": "1",
+         "longName": "架空町線（SAMPLE）"
+        },
+        "agency": {
+         "gtfsId": "1:sample-bus"
+        },
+        "trip": {
+         "gtfsId": "1:R1-WEEKDAY-0-02"
+        },
+        "fareProducts": [
+         {
+          "id": "2feb6055-a250-3dbf-b931-6cd14f82f7ab",
+          "product": {
+           "id": "1:F1",
+           "name": "regular",
+           "price": {
+            "amount": 200.0,
+            "currency": {
+             "code": "JPY"
+            }
+           }
+          }
+         }
+        ],
+        "steps": []
+       },
+       {
+        "id": null,
+        "mode": "WALK",
+        "distance": 1.6,
+        "start": {
+         "scheduledTime": "2027-01-13T08:36:00+09:00"
+        },
+        "end": {
+         "scheduledTime": "2027-01-13T08:36:02+09:00"
+        },
+        "from": {
+         "name": "病院前",
+         "stop": {
+          "gtfsId": "1:S05"
+         }
+        },
+        "to": {
+         "name": "架空町中央病院",
+         "stop": null
+        },
+        "legGeometry": {
+         "points": "{kulEgujlX???A"
+        },
+        "route": null,
+        "agency": null,
+        "trip": null,
+        "fareProducts": [],
+        "steps": [
+         {
+          "distance": 1.6,
+          "elevationProfile": [
+           {
+            "distance": 0.0,
+            "elevation": 121.3
+           },
+           {
+            "distance": 1.6,
+            "elevation": 121.25
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "walk": {
+   "routingErrors": [],
+   "edges": [
+    {
+     "node": {
+      "start": "2027-01-13T08:00:00+09:00",
+      "end": "2027-01-13T08:17:16+09:00",
+      "legs": [
+       {
+        "id": null,
+        "mode": "WALK",
+        "distance": 760.5,
+        "start": {
+         "scheduledTime": "2027-01-13T08:00:00+09:00"
+        },
+        "end": {
+         "scheduledTime": "2027-01-13T08:17:16+09:00"
+        },
+        "from": {
+         "name": "架空町坂上3-5（SAMPLE）",
+         "stop": null
+        },
+        "to": {
+         "name": "架空町中央病院",
+         "stop": null
+        },
+        "legGeometry": {
+         "points": "wfvlEs`jlXnAg@~Cy@fElAfEmArDd@SoFz@gJ?A"
+        },
+        "route": null,
+        "agency": null,
+        "trip": null,
+        "fareProducts": [],
+        "steps": [
+         {
+          "distance": 477.51,
+          "elevationProfile": [
+           {
+            "distance": 0.0,
+            "elevation": 234.97
+           },
+           {
+            "distance": 10.0,
+            "elevation": 234.22
+           },
+           {
+            "distance": 20.0,
+            "elevation": 233.27
+           },
+           {
+            "distance": 30.0,
+            "elevation": 232.15
+           },
+           {
+            "distance": 40.0,
+            "elevation": 230.76
+           },
+           {
+            "distance": 50.0,
+            "elevation": 229.22
+           },
+           {
+            "distance": 60.0,
+            "elevation": 227.43
+           },
+           {
+            "distance": 70.0,
+            "elevation": 225.5
+           },
+           {
+            "distance": 80.0,
+            "elevation": 223.43
+           },
+           {
+            "distance": 90.0,
+            "elevation": 221.16
+           },
+           {
+            "distance": 100.0,
+            "elevation": 218.77
+           },
+           {
+            "distance": 110.0,
+            "elevation": 216.24
+           },
+           {
+            "distance": 120.0,
+            "elevation": 213.57
+           },
+           {
+            "distance": 130.0,
+            "elevation": 210.84
+           },
+           {
+            "distance": 140.0,
+            "elevation": 208.02
+           },
+           {
+            "distance": 150.0,
+            "elevation": 205.78
+           },
+           {
+            "distance": 160.0,
+            "elevation": 203.47
+           },
+           {
+            "distance": 170.0,
+            "elevation": 201.09
+           },
+           {
+            "distance": 180.0,
+            "elevation": 198.6
+           },
+           {
+            "distance": 190.0,
+            "elevation": 196.06
+           },
+           {
+            "distance": 200.0,
+            "elevation": 193.49
+           },
+           {
+            "distance": 210.0,
+            "elevation": 190.84
+           },
+           {
+            "distance": 220.0,
+            "elevation": 188.2
+           },
+           {
+            "distance": 230.0,
+            "elevation": 185.55
+           },
+           {
+            "distance": 240.0,
+            "elevation": 182.83
+           },
+           {
+            "distance": 250.0,
+            "elevation": 180.14
+           },
+           {
+            "distance": 258.55,
+            "elevation": 177.87
+           },
+           {
+            "distance": 517.09,
+            "elevation": 177.87
+           },
+           {
+            "distance": 527.09,
+            "elevation": 175.12
+           },
+           {
+            "distance": 537.09,
+            "elevation": 172.38
+           },
+           {
+            "distance": 547.09,
+            "elevation": 169.71
+           },
+           {
+            "distance": 557.09,
+            "elevation": 167.15
+           },
+           {
+            "distance": 567.09,
+            "elevation": 164.64
+           },
+           {
+            "distance": 577.09,
+            "elevation": 162.16
+           },
+           {
+            "distance": 587.09,
+            "elevation": 159.79
+           },
+           {
+            "distance": 597.09,
+            "elevation": 157.46
+           },
+           {
+            "distance": 607.09,
+            "elevation": 155.14
+           },
+           {
+            "distance": 617.09,
+            "elevation": 152.82
+           },
+           {
+            "distance": 627.09,
+            "elevation": 150.43
+           },
+           {
+            "distance": 637.09,
+            "elevation": 148.04
+           },
+           {
+            "distance": 647.09,
+            "elevation": 145.61
+           },
+           {
+            "distance": 657.09,
+            "elevation": 143.09
+           },
+           {
+            "distance": 667.09,
+            "elevation": 140.44
+           },
+           {
+            "distance": 677.09,
+            "elevation": 137.72
+           },
+           {
+            "distance": 687.09,
+            "elevation": 135.09
+           },
+           {
+            "distance": 697.09,
+            "elevation": 132.55
+           },
+           {
+            "distance": 707.09,
+            "elevation": 130.24
+           },
+           {
+            "distance": 717.09,
+            "elevation": 128.28
+           },
+           {
+            "distance": 727.09,
+            "elevation": 126.77
+           },
+           {
+            "distance": 736.05,
+            "elevation": 125.83
+           }
+          ]
+         },
+         {
+          "distance": 282.98,
+          "elevationProfile": [
+           {
+            "distance": 0.0,
+            "elevation": 125.83
+           },
+           {
+            "distance": 10.0,
+            "elevation": 125.8
+           },
+           {
+            "distance": 20.0,
+            "elevation": 125.83
+           },
+           {
+            "distance": 30.0,
+            "elevation": 125.73
+           },
+           {
+            "distance": 40.0,
+            "elevation": 125.71
+           },
+           {
+            "distance": 50.0,
+            "elevation": 125.69
+           },
+           {
+            "distance": 60.0,
+            "elevation": 125.63
+           },
+           {
+            "distance": 70.0,
+            "elevation": 125.58
+           },
+           {
+            "distance": 80.0,
+            "elevation": 125.48
+           },
+           {
+            "distance": 90.0,
+            "elevation": 125.38
+           },
+           {
+            "distance": 100.0,
+            "elevation": 125.28
+           },
+           {
+            "distance": 111.56,
+            "elevation": 125.1
+           },
+           {
+            "distance": 121.56,
+            "elevation": 124.68
+           },
+           {
+            "distance": 131.56,
+            "elevation": 124.25
+           },
+           {
+            "distance": 141.56,
+            "elevation": 123.81
+           },
+           {
+            "distance": 151.56,
+            "elevation": 123.43
+           },
+           {
+            "distance": 161.56,
+            "elevation": 123.13
+           },
+           {
+            "distance": 171.56,
+            "elevation": 122.83
+           },
+           {
+            "distance": 181.56,
+            "elevation": 122.53
+           },
+           {
+            "distance": 191.56,
+            "elevation": 122.27
+           },
+           {
+            "distance": 201.56,
+            "elevation": 122.02
+           },
+           {
+            "distance": 211.56,
+            "elevation": 121.8
+           },
+           {
+            "distance": 221.56,
+            "elevation": 121.69
+           },
+           {
+            "distance": 231.56,
+            "elevation": 121.59
+           },
+           {
+            "distance": 241.56,
+            "elevation": 121.46
+           },
+           {
+            "distance": 251.56,
+            "elevation": 121.38
+           },
+           {
+            "distance": 261.56,
+            "elevation": 121.31
+           },
+           {
+            "distance": 271.56,
+            "elevation": 121.3
+           },
+           {
+            "distance": 281.38,
+            "elevation": 121.3
+           },
+           {
+            "distance": 282.99,
+            "elevation": 121.25
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

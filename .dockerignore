@@ -1,0 +1,21 @@
+**/node_modules
+**/.venv
+**/__pycache__
+**/.mypy_cache
+**/.pytest_cache
+**/.ruff_cache
+**/dist
+infra/cdk.out
+.env
+.git
+# 手元の成果物（イメージに入れない）
+var
+.cache
+releases
+data/raw
+data/work
+data/output
+infra/otp/graphs
+apps/web/test-results
+apps/web/playwright-report
+docs/screenshots

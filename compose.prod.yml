@@ -1,0 +1,182 @@
+# 本番の構成（1台の Linux サーバー）。手元でも同じものが動く：make e2e-compose
+#   docker compose -f compose.prod.yml up -d --build --wait
+# 設定は .env（見本は .env.example）。手順は docs/deploy.md
+#
+# 画面・計算は proxy・api・otp の3つ。healer は、固まったコンテナを再起動する見張り役。
+# 外に出るのは proxy の 80・443 だけ。api と otp はポートを開けず、コンテナどうしの網でだけ届く。
+name: rehearsal
+
+x-common: &common
+  restart: unless-stopped
+  logging:
+    driver: json-file
+    options:
+      max-size: "10m"
+      max-file: "3"
+
+x-heal: &heal
+  rehearsal.heal: "true"
+
+services:
+  proxy:
+    <<: *common
+    labels: *heal
+    build:
+      context: .
+      dockerfile: deploy/proxy/Dockerfile
+      args:
+        VITE_API_BASE_URL: /api
+        VITE_MESH_GEOJSON_URL: /data/mesh/all.geojson
+        CONTACT: ${CONTACT:-}
+        # Google 地図は使わない（.env に鍵があっても渡さない）。地図は地理院地図だけ（open-questions #72）
+    environment:
+      SITE_ADDRESS: "${DOMAIN:-:80}"
+      TRUSTED_PROXIES: ${TRUSTED_PROXIES:-}
+    ports:
+      - "${HTTP_PORT:-80}:80"
+      - "${HTTPS_PORT:-443}:443"
+    volumes:
+      - ${DATA_DIR:-./releases/current}/public:/data-public:ro
+      # HTTPS の証明書（作り直すたびに取り直すと、発行の回数の上限に当たる）
+      - caddy-data:/data
+      - caddy-config:/config
+    networks:
+      front:
+        ipv4_address: ${PROXY_IP:-172.30.77.2}
+    mem_limit: ${PROXY_MEM_LIMIT:-256m}
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8081/"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+
+  api:
+    <<: *common
+    labels: *heal
+    build:
+      context: .
+      dockerfile: services/api/Dockerfile
+      target: prod
+    # サーバーごと再起動したときは depends_on が効かないので、ここでも OTP を待ってから起動する。
+    # 続けて OTP を温める（起動した直後だけ遅いため。最長 90 秒）
+    command:
+      - sh
+      - -c
+      - >-
+        python -m rehearsal.wait_for_routing &&
+        python -m rehearsal.warm_up &&
+        exec uvicorn rehearsal.main:app --host 0.0.0.0 --port 8000 --app-dir services/api/src --no-proxy-headers
+    environment:
+      DATA_MODE: ${DATA_MODE:-real}
+      REGION: ${REGION:-}
+      ROUTING_ENGINE: otp
+      OTP_URL: http://otp:8080
+      GEOCODER: ${GEOCODER:-gsi}
+      CORS_ALLOW_ORIGINS: ${CORS_ALLOW_ORIGINS:-}
+      RESULT_CACHE: ${RESULT_CACHE:-disk}
+      RESULT_CACHE_MAX_MB: ${RESULT_CACHE_MAX_MB:-500}
+      # 同時に計算する数と、OTP への同時の問い合わせの数を決める（サーバーの CPU の数）
+      SERVER_CPUS: ${SERVER_CPUS:-2}
+      MAX_WAITING_REHEARSALS: ${MAX_WAITING_REHEARSALS:-20}
+      RESULT_CACHE_TTL_SECONDS: ${RESULT_CACHE_TTL_SECONDS:-}
+      RATE_LIMIT_PER_5_MINUTES: ${RATE_LIMIT_PER_5_MINUTES:-300}
+      # api が信じるのは proxy だけ（proxy が、数える相手の IP を1つに決めて渡す）
+      TRUSTED_PROXIES: ${PROXY_IP:-172.30.77.2}
+    volumes:
+      - ${DATA_DIR:-./releases/current}/storage:/app/var/storage:ro
+      # データの版の名前と、前もって計算した見本の住所の結果
+      - ${DATA_DIR:-./releases/current}/manifest.json:/app/var/release/manifest.json:ro
+      - ${DATA_DIR:-./releases/current}/demo:/app/var/release/demo:ro
+      # 計算した結果。消えても作り直せるものだけを入れる（down -v で消してよい）
+      - results-cache:/app/var/cache/results
+    networks: [front, back]
+    depends_on:
+      otp:
+        condition: service_healthy
+    mem_limit: ${API_MEM_LIMIT:-1g}
+    healthcheck:
+      # status=ok：OTP に繋がっていて、偽物で動いていない
+      test:
+        - CMD
+        - python
+        - -c
+        - "import json, sys, urllib.request as u; sys.exit(json.load(u.urlopen('http://127.0.0.1:8000/health', timeout=8))['status'] != 'ok')"
+      interval: 10s
+      timeout: 10s
+      retries: 3
+      # OTP を待つ時間と、温める時間（最長 90 秒）。このあいだは「固まった」とみなさない
+      start_period: 240s
+      # 起動中だけ細かく確かめ、使えるようになったらすぐ見張りを始める
+      start_interval: 2s
+
+  otp:
+    <<: *common
+    labels: *heal
+    build:
+      context: .
+      dockerfile: infra/otp/Dockerfile
+    environment:
+      # メモリが足りなくなったら固まらずに終わらせ、自動の再起動に任せる
+      JAVA_TOOL_OPTIONS: -Xmx${OTP_HEAP:-1536m} -XX:+ExitOnOutOfMemoryError
+    volumes:
+      - ${DATA_DIR:-./releases/current}/otp:/var/opentripplanner:ro
+    networks: [back]
+    # ヒープ 1536m ＋ ヒープ以外の分（docs/perf.md：ヒープ 1g のとき、プロセス全体の最大は 1,007MB）
+    mem_limit: ${OTP_MEM_LIMIT:-2g}
+    healthcheck:
+      # グラフを読み終わると問い合わせに答える（公式イメージには wget が無いので、足した busybox を使う）
+      test:
+        - CMD
+        - /usr/local/bin/busybox
+        - wget
+        - -q
+        - -O
+        - /dev/null
+        - --header
+        - "Content-Type: application/json"
+        - --post-data
+        - '{"query":"{ feeds { feedId } }"}'
+        - http://127.0.0.1:8080/otp/gtfs/v1
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 180s
+
+  healer:
+    <<: *common
+    build:
+      context: .
+      dockerfile: deploy/healer/Dockerfile
+    environment:
+      PROJECT: ${COMPOSE_PROJECT_NAME}
+    volumes:
+      # Docker を操作できる口。外から何も届かないよう、網につながず、書き込みもさせない
+      - /var/run/docker.sock:/var/run/docker.sock
+    network_mode: none
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 64m
+    healthcheck:
+      # 見張りの1周ごとに更新するファイルが新しいこと
+      test: ["CMD-SHELL", "find /tmp/alive -mmin -2 | grep -q ."]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+networks:
+  front:
+    ipam:
+      config:
+        - subnet: ${FRONT_SUBNET:-172.30.77.0/24}
+  # otp は外のインターネットにも出ない
+  back:
+    internal: true
+
+volumes:
+  caddy-data:
+  caddy-config:
+  results-cache:

@@ -1,0 +1,14 @@
+{
+  "name": "@rehearsal/contracts",
+  "private": true,
+  "version": "0.1.0",
+  "description": "API の OpenAPI 定義（API の形の正本）と、画面側の型の生成",
+  "type": "module",
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "lint": "node scripts/generate.mjs --check"
+  },
+  "devDependencies": {
+    "openapi-typescript": "^7.13.0"
+  }
+}

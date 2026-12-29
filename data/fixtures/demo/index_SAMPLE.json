@@ -1,0 +1,36 @@
+{
+ "is_sample": true,
+ "note": "架空（SAMPLE）：架空町の見本の住所で計算した API の応答（デモ用）。手で直さない（make demo-results）",
+ "items": [
+  {
+   "home_id": "home-station",
+   "label": "駅前の家",
+   "reading": "えきまえのいえ",
+   "municipality": "架空町（SAMPLE）",
+   "municipality_reading": "かくうちょう",
+   "address": "架空町本町1-2（SAMPLE）",
+   "expected": "緑が多い（駅前から1番のバスで行ける）",
+   "file": "home-station_SAMPLE.json"
+  },
+  {
+   "home_id": "home-hill",
+   "label": "坂の上の家",
+   "reading": "さかのうえのいえ",
+   "municipality": "架空町（SAMPLE）",
+   "municipality_reading": "かくうちょう",
+   "address": "架空町坂上3-5（SAMPLE）",
+   "expected": "坂で黄が出る（急坂を避けると、帰りの上り坂が使えない）",
+   "file": "home-hill_SAMPLE.json"
+  },
+  {
+   "home_id": "home-hamlet",
+   "label": "奥集落の家",
+   "reading": "おくしゅうらくのいえ",
+   "municipality": "架空町（SAMPLE）",
+   "municipality_reading": "かくうちょう",
+   "address": "架空町奥集落7（SAMPLE）",
+   "expected": "赤が出る（歩けるのは500mまで。2番は朝だけで、1番のバス停は遠い）",
+   "file": "home-hamlet_SAMPLE.json"
+  }
+ ]
+}

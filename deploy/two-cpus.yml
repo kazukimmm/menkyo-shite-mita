@@ -1,0 +1,7 @@
+# 測定用：全部のコンテナを同じ 2 つの CPU に閉じ込める（公開先のサーバーは 2 CPU。docs/perf.md）
+#   docker compose -f compose.prod.yml -f deploy/two-cpus.yml up -d --build --wait
+services:
+  proxy: {cpuset: "0,1"}
+  api: {cpuset: "0,1"}
+  otp: {cpuset: "0,1"}
+  healer: {cpuset: "0,1"}

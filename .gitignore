@@ -1,0 +1,58 @@
+# 環境変数（鍵が入る）
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Node
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# CDK
+infra/cdk.out/
+
+# データ（本物のデータは置き場に置き、リポジトリに入れない）
+data/raw/
+data/work/
+data/output/
+# 鉄道の手作業データ。元データを配ってよいか決まるまで Git に入れない（docs/open-questions.md）
+data/manual/rail_*/
+data/manual/鉄道*
+# pipeline の置き場（STORAGE=local。raw / clean / build）
+var/
+
+# データの版（make release-data を展開したもの）
+/releases/
+
+# OS / エディタ
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# ツールの置き場（gtfs-validator など）
+.cache/
+
+# テストのカバレッジと hypothesis の記録（作られるもの）
+.coverage
+.coverage.*
+.hypothesis/
+
+# Playwright の実行記録
+apps/web/test-results/
+apps/web/playwright-report/
+
+# SSH の秘密鍵（置かない約束だが、まちがって置いてもコミットしない）
+*.pem
+id_ed25519*

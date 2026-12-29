@@ -1,0 +1,62 @@
+# 手元で api と web を起動する：docker compose up --build（= make up）
+# .env が無くても起動する（required: false）。
+# OTP は profiles で普段は起動しない。使うときは make otp-build-sample → make otp-up
+# （docker なら docker compose --profile otp up otp。api から使うときは OTP_URL=http://otp:8080）
+
+# フォルダの名前が日本語だけだと、docker が名前を決められず失敗するので、ここで決める
+name: rehearsal-dev
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: services/api/Dockerfile
+      target: dev
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      REHEARSAL_ROOT: /app
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./services/api/src:/app/services/api/src:ro
+      - ./config:/app/config:ro
+      - ./data:/app/data:ro
+      # pipeline の成果物（DATA_MODE=real の行き先・行政区域・メッシュ・時刻表）
+      - ./var/storage:/app/var/storage:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      API_PROXY_TARGET: http://api:8000
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./apps/web/src:/app/apps/web/src:ro
+    depends_on:
+      api:
+        condition: service_healthy
+
+  # OpenTripPlanner（版はタグで固定。rehearsal の OTP_VERSION と同じにする）
+  otp:
+    image: opentripplanner/opentripplanner:2.10.0
+    profiles: ["otp"]
+    command: ["--load", "--serve"]
+    environment:
+      JAVA_TOOL_OPTIONS: -Xmx${OTP_HEAP:-2g}
+    ports:
+      - "${OTP_PORT:-8080}:8080"
+    volumes:
+      # グラフの置き場（OTP_GRAPH は地域。make otp-build / otp-up が渡す）
+      - ./infra/otp/graphs/${OTP_GRAPH:-sample}:/var/opentripplanner

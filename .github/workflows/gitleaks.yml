@@ -1,0 +1,36 @@
+# 鍵や秘密の情報がコミットされていないかの検査（push ごと）
+#
+# gitleaks-action は push に含まれる最初のコミットの「親」から検査するため、
+# リポジトリの最初のコミット（親が無い）を含む push で git がエラーになる。
+# そこで gitleaks 本体を入れて、履歴全体を毎回検査する（小さいリポジトリなので数秒で終わる）。
+name: gitleaks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  GITLEAKS_VERSION: 8.24.3
+
+jobs:
+  scan:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4.4.0
+        with:
+          fetch-depth: 0
+      - name: gitleaks を入れる
+        run: |
+          base="https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}"
+          file="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -sSfL -o "$file" "$base/$file"
+          curl -sSfL -o checksums.txt "$base/gitleaks_${GITLEAKS_VERSION}_checksums.txt"
+          grep " ${file}\$" checksums.txt | sha256sum -c -
+          tar -xzf "$file" gitleaks
+          ./gitleaks version
+      - name: 履歴全体を検査する
+        # 見つかった値は --redact で伏せる。見つかれば終了コード 1 で失敗にする
+        run: ./gitleaks git --config .gitleaks.toml --redact --verbose --exit-code 1 .

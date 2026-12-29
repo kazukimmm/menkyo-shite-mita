@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>免許返納してみた｜使い方・データ・技術・しくみ</title>
+<meta name="description" content="車のない1週間を、本物の時刻表で試せる「免許返納してみた」の使い方・データ・技術・しくみ">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へ</a>
+<header class="head">
+  <a class="brand" href="#main"><img src="img/icon.png" width="36" height="36" alt="">免許返納してみた</a>
+  <nav aria-label="目次">
+    <a href="#use">使い方</a><a href="#data">データ</a><a href="#stack">技術</a><a href="#arch">しくみ</a><a href="#good">良いところ</a>
+  </nav>
+</header>
+<main id="main">
+  <section class="hero">
+    <div>
+      <h1>免許を返す前に、車のない1週間をくらしてみる。</h1>
+      <p>家と、いつもの用事を選ぶだけ。本物の時刻表で1週間を計算し、行けるか、いくらかかるか、どうすれば良くなるかを答えます。</p>
+      <a class="cta" href="https://13-114-67-29.sslip.io/">使ってみる</a>
+    </div>
+    <img class="phone" src="img/top.jpg" width="390" height="780" alt="はじめの画面。「はじめる」ボタンがある">
+  </section>
+
+  <section id="use" aria-labelledby="use-t">
+    <h2 id="use-t">使い方</h2>
+    <p class="lead">文字は打ちません。押して進むだけの6つの停留所です。写真は、四万十町の十川駅前に住む人の例です。</p>
+    <ol class="route">
+      <li class="stop">
+        <div class="stop__text">
+          <span class="stop__no" aria-hidden="true">1</span>
+          <h3>家を選ぶ</h3>
+          <p>市か町を選び、いちばん近い場所を押します。住所は打ちません。</p>
+          <ul><li>いまは高知市と四万十町の12か所から選べます</li><li>地名にはふりがなが付きます（確かめられない1か所を除く）</li><li>登録もログインもいりません</li></ul>
+        </div>
+        <div class="stop__photos"><img class="phone" src="img/home.jpg" width="390" height="780" loading="lazy" alt="家の近くの場所を選ぶ画面。十川駅前が選ばれている"></div>
+      </li>
+      <li class="stop">
+        <div class="stop__text">
+          <span class="stop__no" aria-hidden="true">2</span>
+          <h3>1週間の予定を入れる</h3>
+          <p>予定は空から始まります。曜日の「＋」を押して、何をしに行くかを選びます。</p>
+          <ul><li>病院・診療所・買い物・薬局・役場・市民センター・老人福祉センターの7種類</li><li>「よくある予定を入れてみる」を押すと、火曜に病院、月・金曜に買い物が入ります</li><li>「くわしく決める」で、午前・午後や、時刻と滞在時間も決められます</li></ul>
+        </div>
+        <div class="stop__photos"><img class="phone" src="img/sheet.jpg" width="390" height="780" loading="lazy" alt="予定を入れる画面。7種類の用事と曜日を押して選ぶ"><img class="phone" src="img/plan.jpg" width="390" height="780" loading="lazy" alt="月曜と金曜に買い物、火曜に病院が入った1週間の予定"></div>
+      </li>
+      <li class="stop">
+        <div class="stop__text">
+          <span class="stop__no" aria-hidden="true">3</span>
+          <h3>行き先と、歩ける長さを選ぶ</h3>
+          <p>行き先は「おまかせ」で大丈夫です。歩ける長さは「13分くらい」のように時間で選びます。</p>
+          <ul><li>「おまかせ」は、近い3か所のうちバスや列車で行きやすい所にします</li><li>急な坂を避けるかどうかも選べます</li><li>このあと、年齢（使える支援を調べるため）と、家族が車で送れる日を聞きます。送れる日の用事は、バスがあっても家族の車で計算します</li></ul>
+        </div>
+        <div class="stop__photos"><img class="phone" src="img/place.jpg" width="390" height="780" loading="lazy" alt="いつも行く病院を選ぶ画面。おまかせが選ばれている"><img class="phone" src="img/walk.jpg" width="390" height="780" loading="lazy" alt="歩ける長さを5分から25分の中で選ぶ画面"></div>
+      </li>
+      <li class="stop">
+        <div class="stop__text">
+          <span class="stop__no" aria-hidden="true">4</span>
+          <h3>車なしの1週間を体験する</h3>
+          <p>時刻表のとおりに、月曜から日曜まで1日ずつ進みます。使ったお金・歩いた距離・待った時間がたまっていきます。</p>
+          <ul><li>行けない日は、便に合わせて曜日や時刻を変えられます</li><li>急ぐときは「結果だけ見る」を押します</li></ul>
+        </div>
+        <div class="stop__photos"><img class="phone" src="img/ride.jpg" width="390" height="780" loading="lazy" alt="月曜の買い物でスーパーに着いた場面。時刻が出ている"><img class="phone" src="img/fit.jpg" width="390" height="780" loading="lazy" alt="火曜の病院に、便の時刻に合わせてひとりで行けた場面"></div>
+      </li>
+      <li class="stop">
+        <div class="stop__text">
+          <span class="stop__no" aria-hidden="true">5</span>
+          <h3>答えを見る</h3>
+          <p>くらせそうか、1週間でいくらかかるか、何に困るかが、最初のカードでわかります。</p>
+          <ul><li>困る理由には「時刻表で確認」のように、もとにしたデータが付きます</li><li>「くわしく見る」を押すと、曜日ごとの時刻・地図・お金の内訳が出ます</li></ul>
+        </div>
+        <div class="stop__photos"><img class="phone" src="img/result.jpg" width="390" height="780" loading="lazy" alt="時刻表に合わせればくらせそう、1週間の移動のお金は14,535円という結果"><img class="phone" src="img/week.jpg" width="390" height="780" loading="lazy" alt="曜日ごとに、行けるか、何時に出て何時に帰るかを並べた画面"></div>
+      </li>
+      <li class="stop">
+        <div class="stop__text">
+          <span class="stop__no" aria-hidden="true">6</span>
+          <h3>良くなる方法と、やることを見る</h3>
+          <p>行けない用事を、何曜日の何時の便に合わせれば行けるかを出します。</p>
+          <ul><li>この例では、病院を午後の便に合わせると、14,535円が1,045円になります</li><li>予約して乗る乗り物や、使える支援の申請方法も出ます</li><li>A4の紙に印刷できます</li></ul>
+        </div>
+        <div class="stop__photos"><img class="phone" src="img/options.jpg" width="390" height="780" loading="lazy" alt="火曜の病院を午後の便に合わせると行けて、1週間1,045円になるという案"><img class="phone" src="img/todo.jpg" width="390" height="780" loading="lazy" alt="返す前にやること。予約して乗る乗り物と、支援の申請が並ぶ"></div>
+      </li>
+    </ol>
+    <h3 class="sub">うまくいかないとき</h3>
+    <dl class="qa">
+      <div><dt>答えが出るまで時間がかかる</dt><dd>はじめての予定では、数秒から20秒ほどかかります。歩ける長さが短いときなどは、1分を超えることもあります。そのまま待ってください。</dd></div>
+      <div><dt>「行けない」と出た</dt><dd>予約して乗る乗合タクシーは計算に入っていません。「返す前にやること」に案内が出たら、使えるか問い合わせてください。</dd></div>
+      <div><dt>実際に出かけるとき</dt><dd>答えは時刻表と公示運賃にもとづく目安です。乗る前に、事業者の時刻表で確かめてください。</dd></div>
+    </dl>
+  </section>
+
+  <section id="data" aria-labelledby="data-t">
+    <h2 id="data-t">使っているデータ</h2>
+    <p class="lead">時刻表や人口などは、前もって取り込んでおきます。使う人が押したときに外から読むのは、地図の絵だけです。</p>
+    <h3>API</h3>
+    <table class="src "><thead><tr><th scope="col">API</th><th scope="col">もらうもの</th><th scope="col">いつ使う</th></tr></thead><tbody>
+<tr><th scope="row"><a href="https://gtfs-data.jp">GTFSデータリポジトリ</a><small>各交通事業者のデータを集めた公開サイト</small></th><td data-h="もらうもの">バス・路面電車・渡船の時刻表と運賃（GTFS）</td><td data-h="いつ使う">準備のとき</td></tr>
+<tr><th scope="row"><a href="https://www.reinfolib.mlit.go.jp/">不動産情報ライブラリ</a><small>国土交通省。医療機関（XKT010）・将来推計人口（XKT013）</small></th><td data-h="もらうもの">病院と診療所の場所、約250m四方ごとの推計人口</td><td data-h="いつ使う">準備のとき</td></tr>
+<tr><th scope="row"><a href="https://maps.gsi.go.jp/development/ichiran.html">地理院タイル（標高）</a><small>国土地理院</small></th><td data-h="もらうもの">地面の高さ</td><td data-h="いつ使う">準備のとき</td></tr>
+<tr><th scope="row"><a href="https://maps.gsi.go.jp/development/ichiran.html">地理院タイル（淡色地図）</a><small>国土地理院</small></th><td data-h="もらうもの">画面に出す地図の絵</td><td data-h="いつ使う">地図を開いたとき</td></tr>
+<tr><th scope="row"><a href="https://www.opentripplanner.org/">OpenTripPlanner</a> の API<small>公開ソフトを、自分のサーバーの中で動かす</small></th><td data-h="もらうもの">バス・列車・歩きの行き方と時刻</td><td data-h="いつ使う">計算するとき</td></tr>
+<tr><th scope="row">この作品の API<small>自作（FastAPI）</small></th><td data-h="もらうもの">1週間の予定、お金、行ける案、やること</td><td data-h="いつ使う">画面を使うとき</td></tr>
+</tbody></table>
+    <h3>データ</h3>
+    <table class="src "><thead><tr><th scope="col">データ</th><th scope="col">何に使う</th><th scope="col">提供元と利用条件</th></tr></thead><tbody>
+<tr><th scope="row">バス・路面電車・渡船の時刻表<small>11件</small></th><td data-h="何に使う">乗れる便、着く時刻、運賃</td><td data-h="提供元と利用条件">各交通事業者（GTFS、CC BY 4.0）</td></tr>
+<tr><th scope="row">鉄道の時刻表と運賃<small>32駅・115本</small></th><td data-h="何に使う">列車の便、着く時刻、運賃</td><td data-h="提供元と利用条件">JR四国・土佐くろしお鉄道の公式サイトを見て自作（公式データではありません）</td></tr>
+<tr><th scope="row">駅の位置</th><td data-h="何に使う">時刻表の駅を地図に置く</td><td data-h="提供元と利用条件">国土数値情報 鉄道データ（国土交通省）を加工</td></tr>
+<tr><th scope="row">道路</th><td data-h="何に使う">停留所まで歩く道、タクシーの道のり</td><td data-h="提供元と利用条件"><a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>（ODbL）</td></tr>
+<tr><th scope="row">標高</th><td data-h="何に使う">上り坂で歩く時間をのばす、急な坂の判定</td><td data-h="提供元と利用条件">国土地理院</td></tr>
+<tr><th scope="row">病院・診療所<small>441か所</small></th><td data-h="何に使う">通院の行き先</td><td data-h="提供元と利用条件">国土数値情報（国土交通省）を、不動産情報ライブラリから取得して加工</td></tr>
+<tr><th scope="row">スーパー・薬局・役場<small>129か所</small></th><td data-h="何に使う">買い物や手続きの行き先</td><td data-h="提供元と利用条件"><a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>（ODbL）と、各店が公開している店舗情報</td></tr>
+<tr><th scope="row">市民センター・公民館<small>238か所</small></th><td data-h="何に使う">集まりや講座の行き先</td><td data-h="提供元と利用条件"><a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P05-2022.html">国土数値情報 公的集会施設</a>（国土交通省）を加工。時間などは市町村の公開情報</td></tr>
+<tr><th scope="row">老人福祉センター<small>31か所</small></th><td data-h="何に使う">集まりや入浴の行き先</td><td data-h="提供元と利用条件"><a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P14-2023.html">国土数値情報 福祉施設</a>（国土交通省）を加工。時間などは市町村の公開情報</td></tr>
+<tr><th scope="row">タクシー運賃</th><td data-h="何に使う">バスで行けない日の費用。はじめの1,000mが650円、あとは298mごとに100円</td><td data-h="提供元と利用条件"><a href="https://wwwtb.mlit.go.jp/shikoku/content/000383211.pdf">四国運輸局の公示運賃</a>（2026年11月30日から）</td></tr>
+<tr><th scope="row">免許返納の支援<small>41件</small></th><td data-h="何に使う">割引の計算と、返す前にやること</td><td data-h="提供元と利用条件">市町村・事業者の公開情報を手で整理。22件は内容を再確認中</td></tr>
+<tr><th scope="row">予約して乗る乗り物<small>4件</small></th><td data-h="何に使う">行けない用事がある人への案内。計算には入れない</td><td data-h="提供元と利用条件">高知市・四万十町・南国市の公開情報</td></tr>
+<tr><th scope="row">75歳以上の推計人口</th><td data-h="何に使う">町の担当者向けの地図</td><td data-h="提供元と利用条件">国土数値情報（国土交通省）の2025年の推計を、不動産情報ライブラリから取得して加工</td></tr>
+<tr><th scope="row">市町村の境界</th><td data-h="何に使う">家がどの市町村かを調べ、使える支援を選ぶ</td><td data-h="提供元と利用条件"><a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2026.html">国土数値情報 行政区域</a>（国土交通省、CC BY 4.0）を加工</td></tr>
+</tbody></table>
+    <p class="note">時刻表11件の提供元：県交北部交通（路線バス）、高知駅前観光（高速バス）、高知県観光コンベンション協会（MY遊バス）、高知西南交通（高速バス）、高知東部交通（路線バス）、高知県（県営渡船）、南国市（NACOバス）、四万十交通（路線バス）、四万十町（コミュニティバス）、とさでん交通（路線バス、路面電車）。空港連絡バス2件は、有効期限のため計算に入れていません。</p>
+    <p class="note">このサービスは、国土交通省の不動産情報ライブラリのAPI機能を使用していますが、提供情報の最新性、正確性、完全性等が保証されたものではありません。</p>
+    <h3>計算のために決めた値</h3>
+    <p>公開データに無いものは、次のように仮に決めています。</p>
+    <div class="pair">
+      <table class="src two"><thead><tr><th scope="col">行き先</th><th scope="col">いる時間（はじめの値）</th></tr></thead><tbody>
+<tr><th scope="row">病院・老人福祉センター</th><td data-h="いる時間（はじめの値）">2時間</td></tr>
+<tr><th scope="row">市民センター・公民館</th><td data-h="いる時間（はじめの値）">1時間30分</td></tr>
+<tr><th scope="row">診療所</th><td data-h="いる時間（はじめの値）">1時間</td></tr>
+<tr><th scope="row">役場</th><td data-h="いる時間（はじめの値）">45分</td></tr>
+<tr><th scope="row">買い物</th><td data-h="いる時間（はじめの値）">40分</td></tr>
+<tr><th scope="row">薬局</th><td data-h="いる時間（はじめの値）">20分</td></tr>
+</tbody></table>
+      <ul class="facts">
+        <li><b>歩く速さ</b>1秒に1.0m。上りは、高さ1mごとに10秒足す</li>
+        <li><b>急な坂</b>10%以上の上りが、20m以上続くところ</li>
+        <li><b>出かける時間</b>朝6時から。夕方6時までに帰る</li>
+        <li><b>用事の数</b>1日に2件まで</li>
+        <li><b>行き先の候補</b>用事ごとに、近い順に3か所。遠くても30kmまで</li>
+        <li><b>計算する週</b>祝日などが入らない、ふつうの1週間（2027年1月18日から）</li>
+      </ul>
+    </div>
+    <h3>データに入っていないもの</h3>
+    <ul class="facts">
+      <li><b>一部の鉄道</b>ごめん・なはり線、土讃線の高知より東、普通列車だけが止まる小さな駅</li>
+      <li><b>予約して乗る乗り物</b>時刻表の形で公開されていないので、案内だけを出す</li>
+      <li><b>当日のようす</b>遅れ・運休・満員・道路の工事</li>
+    </ul>
+  </section>
+
+  <section id="stack" aria-labelledby="stack-t">
+    <h2 id="stack-t">技術スタック</h2>
+    <p class="lead">画面は TypeScript、計算は Python、経路計算は公開ソフトの OpenTripPlanner です。</p>
+    <table class="src "><thead><tr><th scope="col">技術</th><th scope="col">何をしているか</th><th scope="col">なぜ選んだか</th></tr></thead><tbody>
+<tr><th scope="row">React 19・TypeScript・Vite<small>画面</small></th><td data-h="何をしているか">押すだけの入力、1週間の体験、結果の表示</td><td data-h="なぜ選んだか">型で間違いを防ぎ、軽いファイルにまとめて配れる</td></tr>
+<tr><th scope="row">MapLibre GL<small>画面の地図</small></th><td data-h="何をしているか">通る道・急な坂・地区ごとの色分けを地図に描く</td><td data-h="なぜ選んだか">無料で使え、国土地理院の地図をそのまま出せる</td></tr>
+<tr><th scope="row">Python 3.12・FastAPI・Pydantic<small>計算と API</small></th><td data-h="何をしているか">1週間の組み立て、お金の計算、受付と順番待ち</td><td data-h="なぜ選んだか">入力と答えの形を自動で確かめられる</td></tr>
+<tr><th scope="row">Shapely<small>計算と API</small></th><td data-h="何をしているか">家がどの市町村にあるかを、境界の形から調べる</td><td data-h="なぜ選んだか">地図の形の計算に広く使われている</td></tr>
+<tr><th scope="row">OpenTripPlanner 2.10<small>経路計算</small></th><td data-h="何をしているか">時刻表と道路から、バス・列車・歩きの行き方を探す</td><td data-h="なぜ選んだか">GTFS を読める公開ソフト。自分のサーバーで動くので、検索ごとの料金がかからない</td></tr>
+<tr><th scope="row">NumPy・rasterio・osmium・Typer<small>データの準備</small></th><td data-h="何をしているか">標高・道路・時刻表を取り込み、検査して整える</td><td data-h="なぜ選んだか">大きな地図データをまとめて扱える</td></tr>
+<tr><th scope="row">Docker Compose・Caddy<small>動かす土台</small></th><td data-h="何をしているか">4つの部品を1台のサーバーで動かし、HTTPS で配る</td><td data-h="なぜ選んだか">手元と同じものを、そのまま本番に置ける</td></tr>
+<tr><th scope="row">AWS Lightsail<small>サーバー</small></th><td data-h="何をしているか">公開サイトを動かす</td><td data-h="なぜ選んだか">月ごとの決まった料金で、費用が読みやすい</td></tr>
+<tr><th scope="row">pytest・mypy・ruff・Vitest・Playwright・axe<small>品質</small></th><td data-h="何をしているか">計算、画面、使いやすさを自動で検査する</td><td data-h="なぜ選んだか">直したときに、ほかが壊れていないかすぐ分かる</td></tr>
+<tr><th scope="row">GitHub Actions・gitleaks<small>品質</small></th><td data-h="何をしているか">変更のたびに全部の検査を動かし、鍵の混入も調べる</td><td data-h="なぜ選んだか">人が忘れても、必ず検査される</td></tr>
+</tbody></table>
+  </section>
+
+  <section id="arch" aria-labelledby="arch-t">
+    <h2 id="arch-t">アーキテクチャ</h2>
+    <h3>全体の図</h3>
+    <figure class="fig"><p class="fig__hint">図は横に動かせます →</p><div class="fig__scroll" tabindex="0" role="group" aria-label="図（横に動かせます）"><svg viewBox="-3 -3 1126 846" role="img" aria-label="全体の図。準備のパソコンが公開データを取り込み、経路グラフ・整えたデータ・先に計算した結果を作って、データの版としてサーバーへ送る。サーバーでは、入口、計算とAPI、経路計算の3つが順につながり、見張り役が見ている。"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2b2622"/></marker></defs><rect x="0" y="0" width="1120" height="290" rx="20" class="la"/><text x="24" y="36" class="h" text-anchor="start">① 前もって準備する（作る人のパソコン）</text><g class="bx "><rect x="24" y="56" width="250" height="212" rx="12"/><text x="149.0" y="103" class="b" text-anchor="middle">公開データ・API</text><text x="149.0" y="128" class="s" text-anchor="middle">時刻表と運賃（GTFS）</text><text x="149.0" y="150" class="s" text-anchor="middle">道路（OpenStreetMap）</text><text x="149.0" y="172" class="s" text-anchor="middle">標高（地理院タイル）</text><text x="149.0" y="194" class="s" text-anchor="middle">病院・店・公民館など</text><text x="149.0" y="216" class="s" text-anchor="middle">推計人口・市町村の境界</text><text x="149.0" y="238" class="s" text-anchor="middle">返納支援・鉄道（手で整理）</text></g><path d="M274 162H384" class="ln " marker-end="url(#ah)"/><text x="329" y="150" class="lb" text-anchor="middle">取りに行く</text><g class="bx "><rect x="384" y="56" width="250" height="212" rx="12"/><text x="509.0" y="103" class="b" text-anchor="middle">取り込みプログラム</text><text x="509.0" y="128" class="s" text-anchor="middle">Python（pipeline）</text><text x="509.0" y="150" class="s" text-anchor="middle"></text><text x="509.0" y="172" class="s" text-anchor="middle">期限切れを外す</text><text x="509.0" y="194" class="s" text-anchor="middle">時刻表の誤りを検査する</text><text x="509.0" y="216" class="s" text-anchor="middle">坂の計算に使う標高を作る</text><text x="509.0" y="238" class="s" text-anchor="middle">行き先の重複をまとめる</text></g><path d="M634 85H744" class="ln " marker-end="url(#ah)"/><path d="M634 162H744" class="ln " marker-end="url(#ah)"/><path d="M634 239H744" class="ln " marker-end="url(#ah)"/><text x="689" y="150" class="lb" text-anchor="middle">作る</text><g class="bx "><rect x="744" y="56" width="352" height="60" rx="12"/><text x="920.0" y="82" class="b" text-anchor="middle">経路グラフ</text><text x="920.0" y="107" class="s" text-anchor="middle">時刻表＋道路＋標高をつないだもの</text></g><g class="bx "><rect x="744" y="132" width="352" height="60" rx="12"/><text x="920.0" y="158" class="b" text-anchor="middle">整えたデータ</text><text x="920.0" y="183" class="s" text-anchor="middle">行き先・運賃・支援・境界</text></g><g class="bx "><rect x="744" y="208" width="352" height="60" rx="12"/><text x="920.0" y="234" class="b" text-anchor="middle">先に計算した結果</text><text x="920.0" y="259" class="s" text-anchor="middle">見本の家 12か所・地区の地図 1,093マス</text></g><rect x="300" y="372" width="820" height="468" rx="20" class="lb2"/><text x="324" y="406" class="h" text-anchor="start">② サーバー1台（AWS Lightsail・Docker Compose）</text><g class="bx st"><rect x="324" y="424" width="772" height="60" rx="12"/><text x="710.0" y="450" class="b" text-anchor="middle">データの版</text><text x="710.0" y="475" class="s" text-anchor="middle">読むだけ。前の版も残っていて、すぐ戻せる</text></g><path d="M920 290V424" class="ln " marker-end="url(#ah)"/><text x="932" y="336" class="lb" text-anchor="start">日付つきの「データの版」に</text><text x="932" y="356" class="lb" text-anchor="start">まとめて、サーバーへ送る</text><path d="M419 484V570" class="ln " marker-end="url(#ah)"/><text x="429" y="532" class="lb" text-anchor="start">地区の地図</text><path d="M705 484V570" class="ln " marker-end="url(#ah)"/><text x="715" y="532" class="lb" text-anchor="start">行き先・運賃・支援・見本の結果</text><path d="M1003 484V570" class="ln " marker-end="url(#ah)"/><text x="993" y="532" class="lb" text-anchor="end">経路グラフ</text><g class="bx "><rect x="0" y="570" width="200" height="130" rx="12"/><text x="100.0" y="609" class="b" text-anchor="middle">スマホ・パソコン</text><text x="100.0" y="634" class="s" text-anchor="middle">React の画面</text><text x="100.0" y="656" class="s" text-anchor="middle">押すだけの入力</text><text x="100.0" y="678" class="s" text-anchor="middle">体験・結果・地図</text></g><g class="bx "><rect x="324" y="570" width="190" height="130" rx="12"/><text x="419.0" y="609" class="b" text-anchor="middle">入口（proxy）</text><text x="419.0" y="634" class="s" text-anchor="middle">Caddy</text><text x="419.0" y="656" class="s" text-anchor="middle">HTTPS・画面を配る</text><text x="419.0" y="678" class="s" text-anchor="middle">/api だけを奥へ通す</text></g><g class="bx co"><rect x="614" y="570" width="200" height="130" rx="12"/><text x="714.0" y="609" class="b" text-anchor="middle">計算と API（api）</text><text x="714.0" y="634" class="s" text-anchor="middle">FastAPI（Python）</text><text x="714.0" y="656" class="s" text-anchor="middle">順番待ち・1週間の計算</text><text x="714.0" y="678" class="s" text-anchor="middle">結果の控えを使い回す</text></g><g class="bx "><rect x="910" y="570" width="186" height="130" rx="12"/><text x="1003.0" y="609" class="b" text-anchor="middle">経路計算（otp）</text><text x="1003.0" y="634" class="s" text-anchor="middle">OpenTripPlanner</text><text x="1003.0" y="656" class="s" text-anchor="middle">バス・列車・歩きの</text><text x="1003.0" y="678" class="s" text-anchor="middle">行き方を探す</text></g><path d="M200 612H324" class="ln " marker-end="url(#ah)"/><path d="M324 664H200" class="ln " marker-end="url(#ah)"/><text x="262.0" y="602" class="lb" text-anchor="middle">HTTPS</text><text x="262.0" y="684" class="lb" text-anchor="middle">画面・結果</text><path d="M514 612H614" class="ln " marker-end="url(#ah)"/><path d="M614 664H514" class="ln " marker-end="url(#ah)"/><text x="564.0" y="602" class="lb" text-anchor="middle">計算の依頼</text><text x="564.0" y="684" class="lb" text-anchor="middle">結果</text><path d="M814 612H910" class="ln " marker-end="url(#ah)"/><path d="M910 664H814" class="ln " marker-end="url(#ah)"/><text x="862.0" y="602" class="lb" text-anchor="middle">便を聞く</text><text x="862.0" y="684" class="lb" text-anchor="middle">行き方</text><g class="bx "><rect x="324" y="766" width="772" height="56" rx="12"/><text x="710.0" y="790" class="b" text-anchor="middle">見張り役（healer）</text><text x="710.0" y="815" class="s" text-anchor="middle">10秒ごとに調子を確かめ、固まった部品だけを起こす</text></g><path d="M419 766V702" class="ln da" marker-end="url(#ah)"/><path d="M714 766V702" class="ln da" marker-end="url(#ah)"/><path d="M1003 766V702" class="ln da" marker-end="url(#ah)"/><g class="bx st"><rect x="0" y="766" width="200" height="56" rx="12"/><text x="100.0" y="790" class="b" text-anchor="middle">国土地理院</text><text x="100.0" y="815" class="s" text-anchor="middle">地図の絵（地理院タイル）</text></g><path d="M100 766V702" class="ln " marker-end="url(#ah)"/><text x="110" y="740" class="lb" text-anchor="start">地図を開いたときだけ</text></svg></div><figcaption>重い準備（①）を先に済ませておくので、使う人が押したとき（②）は、必要な行き方の計算だけで済みます。</figcaption></figure>
+
+    <h3>押してから、答えが出るまで</h3>
+    <figure class="fig"><p class="fig__hint">図は横に動かせます →</p><div class="fig__scroll" tabindex="0" role="group" aria-label="図（横に動かせます）"><svg viewBox="-3 -3 996 616" role="img" aria-label="押してから答えが出るまでの順番。画面がAPIに条件を送り、控えがなければ計算が経路計算に便を聞き、組み立てた結果を画面に返す。"><path d="M105 60V600" class="life"/><g class="bx "><rect x="10" y="4" width="190" height="56" rx="12"/><text x="105.0" y="28" class="b" text-anchor="middle">画面</text><text x="105.0" y="53" class="s" text-anchor="middle">React</text></g><path d="M365 60V600" class="life"/><g class="bx "><rect x="270" y="4" width="190" height="56" rx="12"/><text x="365.0" y="28" class="b" text-anchor="middle">API</text><text x="365.0" y="53" class="s" text-anchor="middle">FastAPI</text></g><path d="M625 60V600" class="life"/><g class="bx co"><rect x="530" y="4" width="190" height="56" rx="12"/><text x="625.0" y="28" class="b" text-anchor="middle">計算</text><text x="625.0" y="53" class="s" text-anchor="middle">core（Python）</text></g><path d="M885 60V600" class="life"/><g class="bx "><rect x="790" y="4" width="190" height="56" rx="12"/><text x="885.0" y="28" class="b" text-anchor="middle">経路計算</text><text x="885.0" y="53" class="s" text-anchor="middle">OpenTripPlanner</text></g><path d="M111 104H359" class="ln " marker-end="url(#ah)"/><text x="235.0" y="95" class="lb" text-anchor="middle">家・予定・条件を送る</text><g class="bx mi"><rect x="265" y="124" width="200" height="52" rx="12"/><text x="365.0" y="146" class="b" text-anchor="middle">同じ条件の控えは？</text><text x="365.0" y="171" class="s" text-anchor="middle">あれば、すぐ返す</text></g><path d="M359 208H111" class="ln da" marker-end="url(#ah)"/><text x="235.0" y="199" class="lb" text-anchor="middle">受付番号</text><path d="M371 252H619" class="ln " marker-end="url(#ah)"/><text x="495.0" y="243" class="lb" text-anchor="middle">順番が来たら始める</text><path d="M631 296H879" class="ln " marker-end="url(#ah)"/><text x="755.0" y="287" class="lb" text-anchor="middle">7日分の行きと帰り</text><path d="M879 340H631" class="ln da" marker-end="url(#ah)"/><text x="755.0" y="331" class="lb" text-anchor="middle">便・歩く道・標高</text><g class="bx mi"><rect x="515" y="362" width="220" height="120" rx="12"/><text x="625.0" y="396" class="b" text-anchor="middle">1週間を組み立てる</text><text x="625.0" y="421" class="s" text-anchor="middle">行ける・行けないを決める</text><text x="625.0" y="443" class="s" text-anchor="middle">曜日に並べる・お金を足す</text><text x="625.0" y="465" class="s" text-anchor="middle">行ける案を試す</text></g><path d="M111 300H359" class="ln " marker-end="url(#ah)"/><text x="235.0" y="291" class="lb" text-anchor="middle">様子を聞く（1秒ごと）</text><path d="M359 344H111" class="ln da" marker-end="url(#ah)"/><text x="235.0" y="335" class="lb" text-anchor="middle">順番・進み具合</text><path d="M619 520H371" class="ln da" marker-end="url(#ah)"/><text x="495.0" y="511" class="lb" text-anchor="middle">計算の結果</text><path d="M359 564H111" class="ln da" marker-end="url(#ah)"/><text x="235.0" y="555" class="lb" text-anchor="middle">1週間・お金・やること</text></svg></div><figcaption>上から下へ時間が進みます。点線は返事です。待っているあいだ、画面には順番と進み具合が出ます。</figcaption></figure>
+    <ol class="steps">
+      <li><b>行き先を探す</b>用事ごとに、家の近くの候補を選ぶ</li>
+      <li><b>行き方を調べる</b>候補ごとに、7日分の行きと帰りをまとめて探す</li>
+      <li><b>坂と歩く距離を見る</b>行ける・片道だけ・行けないを決める</li>
+      <li><b>1週間に並べる</b>行ける日から順に、用事を入れる</li>
+      <li><b>お金を足す</b>運賃とタクシー代から、使える割引を引く</li>
+      <li><b>案を試す</b>曜日や時刻を便に合わせて計算し直し、行ける案だけ残す</li>
+    </ol>
+
+    <h3>プログラムの分け方</h3>
+    <figure class="fig"><p class="fig__hint">図は横に動かせます →</p><div class="fig__scroll" tabindex="0" role="group" aria-label="図（横に動かせます）"><svg viewBox="-3 -3 1106 396" role="img" aria-label="プログラムの分け方。画面とAPIはOpenAPIの約束でつながり、計算の中心は外と直接つながらず、つなぎ口を通して本物か見本のデータを使う。"><g class="bx "><rect x="0" y="130" width="150" height="150" rx="12"/><text x="75.0" y="190" class="b" text-anchor="middle">画面</text><text x="75.0" y="215" class="s" text-anchor="middle">React</text><text x="75.0" y="237" class="s" text-anchor="middle">TypeScript</text></g><g class="bx mi"><rect x="200" y="70" width="104" height="270" rx="12"/><text x="252.0" y="157" class="b" text-anchor="middle">API の約束</text><text x="252.0" y="182" class="s" text-anchor="middle">OpenAPI</text><text x="252.0" y="204" class="s" text-anchor="middle"></text><text x="252.0" y="226" class="s" text-anchor="middle">型を自動で</text><text x="252.0" y="248" class="s" text-anchor="middle">作り、ずれを</text><text x="252.0" y="270" class="s" text-anchor="middle">テストで検出</text></g><g class="bx"><rect x="354" y="30" width="330" height="350" rx="16"/></g><text x="519" y="60" class="s" text-anchor="middle">api：受付・順番待ち・応答の形</text><g class="bx pa"><rect x="374" y="78" width="290" height="284" rx="14"/></g><text x="519" y="108" class="s" text-anchor="middle">service：データを集めて計算に渡す</text><g class="bx co"><rect x="394" y="130" width="250" height="212" rx="12"/><text x="519.0" y="188" class="b" text-anchor="middle">計算の中心（core）</text><text x="519.0" y="213" class="s" text-anchor="middle">ネットもファイルも時計も</text><text x="519.0" y="235" class="s" text-anchor="middle">使わない、計算だけの部品</text><text x="519.0" y="257" class="s" text-anchor="middle"></text><text x="519.0" y="279" class="s" text-anchor="middle">同じ入力なら</text><text x="519.0" y="301" class="s" text-anchor="middle">いつも同じ答え</text></g><g class="bx mi"><rect x="734" y="70" width="104" height="270" rx="12"/><text x="786.0" y="157" class="b" text-anchor="middle">つなぎ口</text><text x="786.0" y="182" class="s" text-anchor="middle">ports</text><text x="786.0" y="204" class="s" text-anchor="middle"></text><text x="786.0" y="226" class="s" text-anchor="middle">経路・行き先</text><text x="786.0" y="248" class="s" text-anchor="middle">運賃・支援</text><text x="786.0" y="270" class="s" text-anchor="middle">住所・地区</text></g><g class="bx "><rect x="888" y="60" width="212" height="140" rx="12"/><text x="994.0" y="104" class="b" text-anchor="middle">本物</text><text x="994.0" y="129" class="s" text-anchor="middle">OpenTripPlanner</text><text x="994.0" y="151" class="s" text-anchor="middle">国土地理院</text><text x="994.0" y="173" class="s" text-anchor="middle">取り込んだ公開データ</text></g><g class="bx st"><rect x="888" y="214" width="212" height="140" rx="12"/><text x="994.0" y="258" class="b" text-anchor="middle">見本</text><text x="994.0" y="283" class="s" text-anchor="middle">架空の町のデータ</text><text x="994.0" y="305" class="s" text-anchor="middle">鍵もネットもなしで</text><text x="994.0" y="327" class="s" text-anchor="middle">最後まで動く</text></g><path d="M150 205H198" class="ln " marker-end="url(#ah)"/><path d="M304 205H352" class="ln " marker-end="url(#ah)"/><path d="M684 205H732" class="ln " marker-end="url(#ah)"/><path d="M838 170L886 140" class="ln " marker-end="url(#ah)"/><path d="M838 240L886 270" class="ln " marker-end="url(#ah)"/></svg></div><figcaption>外とつながる所は全部「つなぎ口」を通します。本物と見本のどちらを使うかは、設定だけで切り替わります。</figcaption></figure>
+    <p>範囲・時刻表・タクシー運賃など、地域ごとに違うものは設定ファイルに分けました。別の地域は、設定とデータを用意して足します。</p>
+
+    <h3>API の入口</h3>
+    <table class="src two"><thead><tr><th scope="col">入口</th><th scope="col">返すもの</th></tr></thead><tbody>
+<tr><th scope="row"><code>POST /rehearsal/jobs</code></th><td data-h="返すもの">計算を受け付けて、受付番号を返す</td></tr>
+<tr><th scope="row"><code>GET /rehearsal/jobs/{job_id}</code></th><td data-h="返すもの">順番・進み具合・できあがった結果</td></tr>
+<tr><th scope="row"><code>POST /rehearsal</code></th><td data-h="返すもの">計算が終わるまで待って、結果を返す</td></tr>
+<tr><th scope="row"><code>GET /demos</code></th><td data-h="返すもの">見本の家の一覧</td></tr>
+<tr><th scope="row"><code>GET /places</code></th><td data-h="返すもの">近くの行き先</td></tr>
+<tr><th scope="row"><code>GET /geocode</code></th><td data-h="返すもの">住所の文字から場所の候補（いまの入力画面では使っていない）</td></tr>
+<tr><th scope="row"><code>GET /support</code></th><td data-h="返すもの">市町村で使える返納支援</td></tr>
+<tr><th scope="row"><code>GET /feeds</code></th><td data-h="返すもの">使っている時刻表と、期限切れで外した時刻表</td></tr>
+<tr><th scope="row"><code>GET /health</code></th><td data-h="返すもの">動いているか、各部品が本物か見本か</td></tr>
+</tbody></table>
+
+    <h3>守っていること</h3>
+    <ul class="facts">
+      <li><b>家の場所</b>ログに残さない。計算の控えには、約25mの升目に丸めた場所だけを使う</li>
+      <li><b>混んだとき</b>同時に動かす計算の数を絞り、残りは順番待ち。同じ条件の人は、1回の計算を分け合う</li>
+      <li><b>使いすぎ</b>同じ所からの依頼は、5分に300回まで</li>
+      <li><b>データの入れ替え</b>日付つきの版で切り替え、おかしければ前の版に戻す</li>
+      <li><b>計算の正しさ</b>別のプログラムが時刻表と運賃表から計算し直し、47か所の家・141通りで確かめた。便・運賃・時間・金額の間違いは0件。（1件ずつの記録は、公開しない鉄道の時刻を含むため載せていません）に、残った19件の遠回りの行き方も書いた</li>
+    </ul>
+  </section>
+
+  <section id="good" aria-labelledby="good-t">
+    <h2 id="good-t">4つの良いところ</h2>
+    <p class="lead">行き先と時刻を入れて1回の移動を調べる、一般的な乗換検索と比べました。</p>
+
+    <article class="good">
+      <h3>社会への貢献</h3>
+      <p class="claim">「行けない」で終わらせず、次の一手まで出します。</p>
+      <table class="cmp"><thead><tr><td></td><th scope="col">一般的な乗換検索</th><th scope="col" class="ours">この作品</th></tr></thead><tbody><tr><th scope="row">わかること</th><td>1回の移動</td><td class="ours">1週間のくらしが成り立つか</td></tr><tr><th scope="row">お金</th><td>その1回の運賃</td><td class="ours">割引とタクシー代も入れた1週間の合計</td></tr><tr><th scope="row">行けないとき</th><td>「見つかりません」など</td><td class="ours">何曜日の何時の便に合わせれば行けるかの案</td></tr></tbody></table>
+      <div class="contrast">
+        <p>同じ四万十町で、同じ用事でも</p>
+        <div class="contrast__pair">
+          <div class="ok"><span>四万十町役場前</span><strong>1週間 0円</strong><span>3回中3回 行ける</span></div>
+          <div class="ng"><span>下道バス停</span><strong>1週間 57,185円</strong><span>3回中0回 行ける</span></div>
+        </div>
+      </div>
+      <div class="wide">
+        <div>
+          <h4>町の担当者には、地区ごとの地図</h4>
+          <p>約250m四方の1,093地区を、1つずつ同じ方法で計算しました。どこに支援が要るかが見えます。</p>
+          <div class="people" role="img" aria-label="四万十町の75歳以上の推計人口。全部行ける地区に2,124人、片道は手伝いが要る地区に603人、行けない用事がある地区に1,220人">
+            <span class="ok" style="flex:2124"><b>○</b>2,124人</span><span class="mid" style="flex:603"><b>△</b>603人</span><span class="ng" style="flex:1220"><b>×</b>1,220人</span>
+          </div>
+          <p class="note">四万十町の75歳以上（推計人口）。○はバスや列車と歩きで全部行ける地区、△は片道だけ手伝いが要る地区、×は行けない用事がある地区。病院・買い物・薬局へ通う例で計算した目安です。</p>
+        </div>
+        <img class="map" src="img/area.jpg" width="1148" height="440" loading="lazy" alt="四万十町の地区を3色で塗った地図。町の中心の近くは行ける地区、山あいは行けない用事がある地区が多い">
+      </div>
+    </article>
+
+    <article class="good">
+      <h3>オープンデータの活用</h3>
+      <p class="claim">別々に公開されているデータを重ねて、1つの答えにします。</p>
+      <p>時刻表だけなら「行ける」に見える場所も、坂や歩く距離を重ねると「行けない」とわかります。</p>
+      <div class="merge">
+        <ul class="layers"><li><b>時刻表</b><span>その時間に、乗れる便はある？</span></li><li><b>道路の地図</b><span>停留所まで、何分歩く？</span></li><li><b>標高</b><span>途中に、急な坂はない？</span></li><li><b>病院・店・公民館などの場所</b><span>近くの行き先は、どこ？</span></li><li><b>鉄道・バスの運賃</b><span>1週間で、いくらかかる？</span></li><li><b>タクシーの公示運賃</b><span>行けない日は、いくらかかる？</span></li><li><b>自治体の返納支援</b><span>割引で、いくら安くなる？</span></li><li><b>地区ごとの推計人口</b><span>同じことで困る人は、何人いる？</span></li></ul>
+        <div class="merge__out"><p>1つの答え</p><img class="phone " src="img/trouble.jpg" width="390" height="780" loading="lazy" alt="困るのは火曜の病院の行き。時刻表、標高、地図のどれで確かめたかが付いている"></div>
+      </div>
+      <table class="cmp"><thead><tr><td></td><th scope="col">一般的な乗換検索</th><th scope="col" class="ours">この作品</th></tr></thead><tbody><tr><th scope="row">使うデータ</th><td>主に時刻表・運賃・地図</td><td class="ours">上の8種類を重ねる</td></tr><tr><th scope="row">答えの根拠</th><td>経路だけが出る</td><td class="ours">理由ごとに、もとにしたデータが付く</td></tr></tbody></table>
+    </article>
+
+    <article class="good">
+      <h3>技術の完成度</h3>
+      <p class="claim">本物のデータで、最後まで動きます。</p>
+      <dl class="nums">
+        <div><dt>計算した地区</dt><dd>1,093</dd><dd>失敗 0件</dd></div>
+        <div><dt>自動テスト</dt><dd>700件以上</dd><dd>計算・画面・配信設定</dd></div>
+        <div><dt>別のプログラムでの検算</dt><dd>141通り</dd><dd>便・運賃・時間・金額の間違い 0件</dd></div>
+      </dl>
+      <table class="cmp"><thead><tr><td></td><th scope="col">一般的な乗換検索</th><th scope="col" class="ours">この作品</th></tr></thead><tbody><tr><th scope="row">計算する量</th><td>1回の検索</td><td class="ours">行き先の候補ごとに、7日分の行きと帰り</td></tr><tr><th scope="row">坂</th><td>考えないことが多い</td><td class="ours">上り坂で歩く時間をのばし、急な坂は避ける</td></tr><tr><th scope="row">家の場所</th><td>サービスによる</td><td class="ours">記録（ログ）に残さず、保存するときは約25mの升目に丸める</td></tr></tbody></table>
+    </article>
+
+    <article class="good">
+      <h3>UI・UX</h3>
+      <p class="claim">高齢の方が、ひとりでも最後まで進めることを目指しました。</p>
+      <div class="ux">
+        <img class="phone " src="img/place.jpg" width="390" height="780" loading="lazy" alt="大きなボタンで病院を選ぶ画面">
+        <img class="phone " src="img/result.jpg" width="390" height="780" loading="lazy" alt="答えがいちばん上に出る結果の画面">
+        <ul>
+          <li><b>打たない</b>入力は全部ボタン。予定も「よくある予定」を押すだけで入ります。</li>
+          <li><b>大きい</b>文字は標準の約1.25倍。ボタンも指で押しやすい大きさです。</li>
+          <li><b>色だけに頼らない</b>行ける・行けないは、色に○△×と言葉を付けます。</li>
+          <li><b>答えが先</b>結論と金額が先。くわしい時刻や地図は、開いた人にだけ見せます。</li>
+        </ul>
+      </div>
+      <table class="cmp"><thead><tr><td></td><th scope="col">一般的な乗換検索</th><th scope="col" class="ours">この作品</th></tr></thead><tbody><tr><th scope="row">入力</th><td>地名と時刻を打つ</td><td class="ours">選んで押すだけ</td></tr><tr><th scope="row">結果</th><td>便と時刻の一覧</td><td class="ours">「くらせそうです」という言葉と金額</td></tr><tr><th scope="row">伝わり方</th><td>数字を読む</td><td class="ours">1日ずつ体験して、待ち時間や歩く距離を知る</td></tr></tbody></table>
+    </article>
+  </section>
+
+</main>
+<footer>
+  <p>数字と写真は2026年12月29日時点。金額は時刻表と公示運賃にもとづく目安です。乗換検索との比較は、一般的な機能についてのものです。</p>
+  <p>写真の中の地図：<a href="https://maps.gsi.go.jp/development/ichiran.html">国土地理院（地理院タイル）</a>。道路など：© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>（ODbL）。バスなどの時刻表：各交通事業者の GTFS データ（CC BY 4.0）を加工。鉄道の時刻表：各社の公式サイトをもとに作成（各社の公式データではありません）。人口・医療機関・行政区域・集会施設・福祉施設：国土数値情報（国土交通省）を加工して作成。くわしい出典は<a href="https://13-114-67-29.sslip.io/#/about">使っているデータについて</a>。</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,60 @@
+# push ごとのチェック。手元では make ci で同じことを確かめられる。
+# 鍵や本物のデータは使わない（.env なし・偽物とサンプルだけで通る）。
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHONUTF8: "1"
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4.4.0
+      - uses: astral-sh/setup-uv@v6.8.0
+        with:
+          enable-cache: true
+      - uses: actions/setup-node@v4.4.0
+        with:
+          node-version: 22
+          cache: npm
+      - name: 依存を入れる
+        run: |
+          uv sync --locked
+          npm ci
+      - name: リント（整形と、生成した型の古さを含む）
+        run: make lint
+      - name: 型チェック
+        run: make typecheck
+      - name: 単体テスト（Python・画面・infra）
+        run: make test
+      - name: API の契約テスト
+        run: make contract-test
+      - name: 画面のビルド
+        run: make web-build
+      - name: cdk synth（dev / prod）
+        run: |
+          make infra-synth ENV=dev
+          make infra-synth ENV=prod
+      - name: データの健康診断（成果物なしでも作れて、必須の節がそろうこと。var/ci/ に書く）
+        run: |
+          make data-report-check REGION=sample
+          make data-report-check REGION=kochi
+      - name: 作業ツリーが変わっていないこと（CI がファイルを書き換えたら失敗）
+        run: make ci-clean
+      - uses: actions/upload-artifact@v4.6.2
+        if: always()
+        with:
+          name: data-reports
+          path: var/ci/data-report-*.md

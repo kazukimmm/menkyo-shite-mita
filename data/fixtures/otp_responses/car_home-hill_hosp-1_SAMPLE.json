@@ -1,0 +1,23 @@
+{
+ "data": {
+  "car": {
+   "routingErrors": [],
+   "edges": [
+    {
+     "node": {
+      "legs": [
+       {
+        "mode": "CAR",
+        "distance": 760.5,
+        "duration": 76.0,
+        "legGeometry": {
+         "points": "wfvlEs`jlXnAg@~Cy@fElAfEmArDd@SoFz@gJ?A"
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}
